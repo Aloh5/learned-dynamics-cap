@@ -1,0 +1,155 @@
+ 
+===> rounding checked and no errors detected
+ 
+===> rounding checked and no errors detected
+ 
+**** INTLAB: Generation of I/O data
+**** INTLAB: I/O data successfully generated
+ 
+**** Data for rigorous INTLAB standard functions have to be generated, 
+**** takes a minute or so.                                             
+**** The data will be generated _once_ during installation and stored. 
+ 
+Press Enter for unique generation of data. ans = [](0x0)
+ 
+Finished about 0 %
+Check special function values 
+ 
+Finished about 2 %
+Error estimates to be computed:  Log 
+Finished about 3 %
+Finished about 4 %
+Finished about 5 %
+Finished about 6 %
+Finished about 7 %
+Finished about 8 %
+Finished about 9 %
+Finished about 10 %
+Finished about 11 %
+Finished about 12 %
+Finished about 13 %
+Finished about 14 %
+Finished about 15 %
+Finished about 16 %
+Finished about 17 %
+Finished about 18 %
+ 
+Error estimates to be computed:  Atan 
+Finished about 28 %
+Finished about 29 %
+Finished about 31 %
+Finished about 32 %
+Finished about 34 %
+Finished about 35 %
+Finished about 37 %
+Finished about 38 %
+Finished about 40 %
+Finished about 41 %
+Finished about 43 %
+Finished about 44 %
+Finished about 46 %
+Finished about 47 %
+Finished about 49 %
+Finished about 50 %
+Finished about 52 %
+Finished about 53 %
+Finished about 55 %
+Finished about 56 %
+Finished about 58 %
+Finished about 59 %
+Finished about 61 %
+Finished about 62 %
+Finished about 64 %
+Finished about 65 %
+Finished about 67 %
+Finished about 68 %
+Finished about 70 %
+Finished about 71 %
+Finished about 73 %
+Finished about 74 %
+ 
+Error estimates to be computed:  ExpSinCosTanSinhTanh 
+Finished about 76 %
+Finished about 77 %
+Finished about 79 %
+Finished about 80 %
+Finished about 82 %
+Finished about 83 %
+Finished about 85 %
+Finished about 86 %
+Finished about 88 %
+Finished about 89 %
+Finished about 91 %
+Finished about 92 %
+Finished about 94 %
+Finished about 95 %
+Finished about 97 %
+Finished about 98 %
+ 
+===> Data written to /workspace/scratch/a8c1a787e055/private/Intlab_V13/Octave_9.4.0_Intlab_Version_13_x86_64-pc-linux-gnu9_4_0.mat
+ 
+Error estimates in stdfctsdata successfully completed
+ 
+ 
++*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+
++*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+
+:: 
+::  Some references to papers using INTLAB are collected on the     
+::    INTLAB homepage   http://www.ti3.tuhh.de/                     
+::  If you have additional references to add, please send me        
+::  a mail ( rump [at] tuhh.de )                                    
+::                                                                  
+::  In any publication or other material using INTLAB please cite   
+::     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,   
+::       editor, Developments in Reliable Computing, pages 77-104.  
+::       Kluwer Academic Publishers, Dordrecht, 1999.               
+    @incollection{Ru99a,                                            
+       author = {Rump, {S.M.}},                                     
+       title = {{INTLAB - INTerval LABoratory}},                    
+       editor = {Tibor Csendes},                                    
+       booktitle = {{Developments~in~Reliable Computing}},          
+       publisher = {Kluwer Academic Publishers},                    
+       address = {Dordrecht},                                       
+       pages = {77--104},                                           
+       year = {1999}                                                
+    }                                                               
+::                                                                  
+ 
+ 
+To see this reference, please use intvalinit('Reference').
+ 
+Please press Enter to start INTLAB.ans = [](0x0)
+ 
+ 
+ 
+ 
+**************************************************************
+*** Welcome to INTLAB - INTerval LABoratory Version 13     
+***   The Matlab/Octave toolbox for Reliable Computing     
+***   Siegfried M. Rump, Institute for Reliable Computing  
+***   Hamburg University of Technology, Germany            
+ 
+ 
+INTLAB uses several control variables; to check the default values call "intlabsetting"
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+error: no graphics toolkits are available!
+error: called from
+    figure at line 96 column 7
+    gcf at line 67 column 7
+    clf at line 55 column 10
+    intlablogo>showlogo at line 151 column 3
+    intlablogo at line 92 column 11
+    startintlab at line 255 column 3

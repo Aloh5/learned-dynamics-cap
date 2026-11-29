@@ -1,0 +1,9 @@
+L=18.2 frozen candidate (65, 16), period 30.079582, symmetric=True
+ITERATE {"step": 0, "period": 30.07958198172694, "newton_residual_max": 0.2935146133275303, "oversampled_residual_max": 0.2935353598232513, "oversampled_residual_rms": 0.029680308694754503, "distance_to_frozen": 0.0005300956995995509}
+  step 0->1: |dv|_cap = 1.773e-01, 6.3s
+ITERATE {"step": 1, "period": 30.079243183403303, "newton_residual_max": 4.0312525190371176e-05, "oversampled_residual_max": 4.0312343140748105e-05, "oversampled_residual_rms": 3.3113032500811107e-06, "distance_to_frozen": 0.17784459135162511}
+  step 1->2: |dv|_cap = 4.721e-04, 6.9s
+ITERATE {"step": 2, "period": 30.079400385034326, "newton_residual_max": 5.851907847187476e-11, "oversampled_residual_max": 5.851297224523933e-11, "oversampled_residual_rms": 9.855405875119988e-12, "distance_to_frozen": 0.1776119429356222}
+  step 2->3: |dv|_cap = 6.404e-09, 6.4s
+ITERATE {"step": 3, "period": 30.07940038733332, "newton_residual_max": 4.461708780212348e-15, "oversampled_residual_max": 8.609779555968089e-14, "oversampled_residual_rms": 1.1158944072426034e-14, "distance_to_frozen": 0.17761194116582316}
+DONE

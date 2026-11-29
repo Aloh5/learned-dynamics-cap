@@ -1,0 +1,11 @@
+step 0 candidate_seconds 0.22199106216430664 matlab_seconds 14.883100032806396 matlab_rc 0
+Y decomposition: finite 3.529989e-04, tail 9.589619e-18, nonlinear remainder 5.982796e-13
+Y <= 3.5299888112103343e-04, Z0 <= 6.9934747019755106e-02, ||A|| <= 6.46323 (finite 0.0699347, tail 0.0686999)
+Admissible radii with C(r_ball=1e-3)=497.927: r_- <= 4.287493e-04, admissible up to >= 1.000000e-03
+Automatic radius 6.5e-4
+step 1 candidate_seconds 0.2864820957183838 matlab_seconds 13.057061910629272 matlab_rc 0
+Y decomposition: finite 1.476124e-07, tail 1.040147e-17, nonlinear remainder 8.736486e-13
+Y <= 1.4761328813688645e-07, Z0 <= 7.0006447569804037e-02, ||A|| <= 6.45974 (finite 0.0700064, tail 0.0686961)
+Admissible radii with C(r_ball=1e-3)=497.88: r_- <= 1.587318e-07, admissible up to >= 1.000000e-03
+Automatic radius 2.4e-7
+STEPS_DONE

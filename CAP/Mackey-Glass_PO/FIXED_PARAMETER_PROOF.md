@@ -172,3 +172,19 @@ the smaller root. Run the commands below from `CAP/Mackey-Glass_PO`.
 `MG_CANDIDATE_SOURCE` replaces the default waveform, and `MG_PHASE_FROM` takes
 the phase condition from another candidate and shifts the waveform in time to
 satisfy it.
+
+## Proxy coefficients
+
+`python export_proxy_models.py` refits the five-window cubic proxy
+(lambda = 5e-5) and the degree-five proxies for lambda = 1e-9, ..., 1e-4 and
+saves them in `outputs_proxy_models/` with their monomial exponents, column
+scales, ridge weights and data settings. The original model objects were not
+saved, but the fits are deterministic. `waveform_model_check.json` evaluates
+each waveform in `outputs_lambda_sweep/` against the refitted models; against
+its own model it reproduces the residual recorded in `sweep.json` (for
+lambda = 1e-7, 3.8430e-3 against 3.8437e-3). The principal candidate in
+`notebooks/mackey_glass/outputs_zero_correction/` is the lambda = 1e-7 model.
+At lambda = 1e-5 the shooting step did not close (relative closure 7.8e-4),
+so no waveform was exported. This is a failed numerical search, not evidence
+that the proxy has no orbit there.
+

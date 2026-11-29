@@ -1,0 +1,76 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    opnorm at line 2 column 2
+    proof_MG_fixed_parameter at line 30 column 6
+    run at line 78 column 7
+
+Reciprocal defect <= 4.6405e-14, G error <= 6.9638e-14, Gprime error <= 5.9188e-13
+Y decomposition: finite 1.461166e-07, tail 1.063223e-17, nonlinear remainder 8.997411e-13
+Y <= 1.4611752342322181e-07, Z0 <= 7.0006408544737900e-02, ||A|| <= 6.4601 (finite 0.0700064, tail 0.0686961)
+Admissible radii with C(r_ball=1e-3)=497.877: r_- <= 1.571233e-07, admissible up to >= 1.000000e-03
+    proof_success = 1
+    fixed_parameters = 1
+    feedback = 0.2000
+    damping = 0.1000
+    delay = 17
+    exponent = 10
+    nu = 1.0100
+    norm = abs(delta omega) + sum abs(delta u_k)*nu^abs(k)
+    time_scaling = s=t/10; physical angular frequency=omega/10
+    candidate_order = 80
+    inverse_order = 80
+    reciprocal_order = 160
+    derivative_order = 160
+    true_system_newton_steps = 1
+    candidate_physical_period = 46.730
+    Y_upper = 1.4612e-07
+    Z0_upper = 0.070006
+    C_upper = 489.45
+    Z2_upper = 244.73
+    phase_residual_upper = 4.1862e-16
+    tail_inverse = 1.0000
+    G_error_upper = 6.9638e-14
+    Gprime_error_upper = 5.9188e-13
+    AJnorm_upper = 3.0317
+    APnorm_upper = 6.4601
+    radius = 2.4000e-07
+    radius_decimal = 2.4e-7
+    radii_polynomial_upper = -7.7067e-08
+    contraction_upper = 0.070124
+    period_lower = 46.730
+    period_upper = 46.730
+    nonconstant_coefficient_lower = 0.1495
+    reciprocal_defect_upper = 4.6405e-14
+    reciprocal_norm_upper = 5.8059
+    pole_neighborhood_factor = 1.3934e-06
+    finite_inverse_defect_upper = 8.7378e-12
+    state_derivative_bound_upper = 3.5728
+    ball_Gprime_bound_upper = 7.6731
+    ball_Gsecond_bound_upper = 80.721
+    G_phase_derivative_bound_upper = 2.2960
+    Zfinite_upper = 0.070006
+    Ztail_upper = 0.068696
+    Zerrors_upper = 7.6472e-12
+    Y_finite_upper = 1.4612e-07
+    Y_tail_upper = 1.0632e-17
+    Y_nonlinear_remainder_upper = 8.9974e-13
+    radius_lower_root_upper = 1.5712e-07
+    radius_upper_root_lower = 3.7357e-03
+    admissible_radius_upper = 1.0000e-03
+    r_ball_for_roots = 1.0000e-03
+    complete_infinite_tail = 1
+    interval_arithmetic = INTLAB 13

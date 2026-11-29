@@ -1,0 +1,4378 @@
+{
+  "L22-dgesv/step_0": {
+    "Y_interval": [
+      "0x1.c17f40e1cc44ap+6",
+      "0x1.c17f40efddbc7p+6"
+    ],
+    "alpha_interval": [
+      "0x1.c29f8d2aae11cp-1",
+      "0x1.c29f8d2aae120p-1"
+    ],
+    "Z2_interval": [
+      "0x1.cfef01e18ef8bp+6",
+      "0x1.cfef01e18ef8dp+6"
+    ],
+    "validation_radius": [
+      "0x1.a36e2eb1c432bp-14",
+      "0x1.a36e2eb1c432dp-14"
+    ],
+    "radius_polynomial": [
+      "0x1.c17f3e0b27dbfp+6",
+      "0x1.c17f3e193953ep+6"
+    ],
+    "contraction": [
+      "0x1.ce7ffca0466a0p-1",
+      "0x1.ce7ffca0466a5p-1"
+    ],
+    "true_period": [
+      "0x1.2f0413a1b9d92p+6",
+      "0x1.2f07e4244b985p+6"
+    ],
+    "true_frequency": [
+      "0x1.53b6b1dea5038p-4",
+      "0x1.53baf8a4a6145p-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.5b3ce883643aep+1",
+      "0x1.5b3ce883643afp+1"
+    ],
+    "finite_defect": [
+      "0x1.90ebc4f2c150bp-11",
+      "0x1.90ebc4f2c2b01p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.4ad59601468ccp-2",
+      "0x1.4ad59601468dap-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29f8d2aae11cp-1",
+      "0x1.c29f8d2aae120p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.be824db0ef25cp-1",
+      "0x1.be824db0ef25fp-1"
+    ],
+    "operator_build_guard": [
+      "0x1.95f17adfe338ap-21",
+      "0x1.95f17adfe3603p-21"
+    ],
+    "matrix_product_guard": [
+      "0x1.3c27ed10fc074p-27",
+      "0x1.3c27ed10fcfdbp-27"
+    ],
+    "subtraction_guard": [
+      "0x1.93632a8b9a217p-40",
+      "0x1.93632a8b9b5bep-40"
+    ],
+    "interface_guard": [
+      "0x1.03101b84f3d7dp-13",
+      "0x1.03101b84f54c1p-13"
+    ],
+    "quadratic_guard": [
+      "0x1.80d705e7726b4p-18",
+      "0x1.80d705e7739d7p-18"
+    ],
+    "raw_column_guard": [
+      "0x1.201522315d8d4p-16",
+      "0x1.201522315ff2fp-16"
+    ],
+    "core_column_guard": [
+      "0x1.c3b0d54942bbbp-24",
+      "0x1.c3b0d54943b25p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.9873290530ab4p-26",
+      "0x1.98732905318a5p-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.f9a8d391940e5p+9",
+      "0x1.f9a8d39195980p+9"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.c722249412cdap-4",
+      "0x1.c72224a24795fp-4"
+    ],
+    "tail_raw_l1": [
+      "0x1.0f888f7e79be2p-19",
+      "0x1.0f99456464519p-19"
+    ],
+    "iell": [
+      "0x1.6000000000000p+4",
+      "0x1.6000000000000p+4"
+    ],
+    "inu": [
+      "0x1.4e192d12ed589p-6",
+      "0x1.4e192d12ed58fp-6"
+    ],
+    "iq": [
+      "0x1.247426bd47de1p-3",
+      "0x1.247426bd47de5p-3"
+    ],
+    "ifrequency": [
+      "0x1.044f1ff58dd44p+2",
+      "0x1.044f1ff58dd4ap+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.c02e296f573b7p-52"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.263c99813a830p-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.79a4b4365c1d4p-51"
+    ],
+    "symbol_condition": [
+      "0x1.369f386fc48c6p+11",
+      "0x1.369f386fc6793p+11"
+    ],
+    "raw_symbol_min": [
+      "0x1.42f020bdf8400p-5",
+      "0x1.42f020bdfa400p-5"
+    ]
+  },
+  "L22-dgesv/step_1": {
+    "Y_interval": [
+      "0x1.2594903445daap-3",
+      "0x1.2594b68157157p-3"
+    ],
+    "alpha_interval": [
+      "0x1.c29f8c7aafac6p-1",
+      "0x1.c29f8c7aafacbp-1"
+    ],
+    "Z2_interval": [
+      "0x1.cff949f32bc35p+6",
+      "0x1.cff949f32bc37p+6"
+    ],
+    "validation_radius": [
+      "0x1.a36e2eb1c432bp-14",
+      "0x1.a36e2eb1c432dp-14"
+    ],
+    "radius_polynomial": [
+      "0x1.258ee2eed5da7p-3",
+      "0x1.258f093be7156p-3"
+    ],
+    "contraction": [
+      "0x1.ce803f51ceb1cp-1",
+      "0x1.ce803f51ceb22p-1"
+    ],
+    "true_period": [
+      "0x1.2ee37926cad6cp+6",
+      "0x1.2ee748d7433bcp+6"
+    ],
+    "true_frequency": [
+      "0x1.53db43928468ap-4",
+      "0x1.53df8a5885797p-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.5b9622229884ap+1",
+      "0x1.5b9622229884bp+1"
+    ],
+    "finite_defect": [
+      "0x1.943e2b02b5792p-11",
+      "0x1.943e2b02b7181p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.4b336635c4f44p-2",
+      "0x1.4b336635c4f55p-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29f8c7aafac6p-1",
+      "0x1.c29f8c7aafacbp-1"
+    ],
+    "tail_far_bound": [
+      "0x1.bf01f6afc5784p-1",
+      "0x1.bf01f6afc5787p-1"
+    ],
+    "operator_build_guard": [
+      "0x1.9a3ee66a61c16p-21",
+      "0x1.9a3ee66a62265p-21"
+    ],
+    "matrix_product_guard": [
+      "0x1.3b85dad43fee3p-27",
+      "0x1.3b85dad440e4ap-27"
+    ],
+    "subtraction_guard": [
+      "0x1.929464bb10db0p-40",
+      "0x1.929464bb12157p-40"
+    ],
+    "interface_guard": [
+      "0x1.03051b9e9dd15p-13",
+      "0x1.03051b9ea0551p-13"
+    ],
+    "quadratic_guard": [
+      "0x1.7ff9921a27ebap-18",
+      "0x1.7ff9921a291dcp-18"
+    ],
+    "raw_column_guard": [
+      "0x1.209a7c0763b62p-16",
+      "0x1.209a7c07674b0p-16"
+    ],
+    "core_column_guard": [
+      "0x1.c481eab976c2dp-24",
+      "0x1.c481eab979938p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.990433285cc81p-26",
+      "0x1.990433285f537p-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.f88091cd8b121p+9",
+      "0x1.f88091cd8c9bap+9"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.29f17bea0f0cfp-13",
+      "0x1.29f1a2b7656ecp-13"
+    ],
+    "tail_raw_l1": [
+      "0x1.204c9a16dda4dp-24",
+      "0x1.2272b7784da22p-24"
+    ],
+    "iell": [
+      "0x1.6000000000000p+4",
+      "0x1.6000000000000p+4"
+    ],
+    "inu": [
+      "0x1.4e192d12ed589p-6",
+      "0x1.4e192d12ed58fp-6"
+    ],
+    "iq": [
+      "0x1.247426bd47de1p-3",
+      "0x1.247426bd47de5p-3"
+    ],
+    "ifrequency": [
+      "0x1.046b2548a754cp+2",
+      "0x1.046b2548a7552p+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.c02e296f573b7p-52"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.263c99813a830p-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.797c11e2ea474p-51"
+    ],
+    "symbol_condition": [
+      "0x1.369f386fc48c6p+11",
+      "0x1.369f386fc6793p+11"
+    ],
+    "raw_symbol_min": [
+      "0x1.42f020bdf8400p-5",
+      "0x1.42f020bdfa400p-5"
+    ]
+  },
+  "L22-dgesv/step_2": {
+    "Y_interval": [
+      "0x1.d9d4a7cdf2814p-20",
+      "0x1.0bad2c9cb5097p-19"
+    ],
+    "alpha_interval": [
+      "0x1.c29f8c42efe6dp-1",
+      "0x1.c29f8c42efe71p-1"
+    ],
+    "Z2_interval": [
+      "0x1.cff67d4b0c2d4p+6",
+      "0x1.cff67d4b0c2d6p+6"
+    ],
+    "validation_radius": [
+      "0x1.a36e2eb1c432bp-14",
+      "0x1.a36e2eb1c432dp-14"
+    ],
+    "radius_polynomial": [
+      "-0x1.30170491b8919p-17",
+      "-0x1.28664e64499d6p-17"
+    ],
+    "contraction": [
+      "0x1.ce802cc160719p-1",
+      "0x1.ce802cc16071ep-1"
+    ],
+    "true_period": [
+      "0x1.2ee3631c88adap+6",
+      "0x1.2ee732cc73132p+6"
+    ],
+    "true_frequency": [
+      "0x1.53db5c4dbd180p-4",
+      "0x1.53dfa313be28cp-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.5b96de740384bp+1",
+      "0x1.5b96de740384cp+1"
+    ],
+    "finite_defect": [
+      "0x1.9437a713a4654p-11",
+      "0x1.9437a713a6044p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.4b33514dfd308p-2",
+      "0x1.4b33514dfd319p-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29f8c42efe6dp-1",
+      "0x1.c29f8c42efe71p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.bf01ec9b755f7p-1",
+      "0x1.bf01ec9b755fap-1"
+    ],
+    "operator_build_guard": [
+      "0x1.9a3eb86bcf9edp-21",
+      "0x1.9a3eb86bd003dp-21"
+    ],
+    "matrix_product_guard": [
+      "0x1.3b80f8cd24dcbp-27",
+      "0x1.3b80f8cd25d33p-27"
+    ],
+    "subtraction_guard": [
+      "0x1.928e29ed9acbbp-40",
+      "0x1.928e29ed9c062p-40"
+    ],
+    "interface_guard": [
+      "0x1.03019fa2441bfp-13",
+      "0x1.03019fa2469fcp-13"
+    ],
+    "quadratic_guard": [
+      "0x1.7ff3a85a42327p-18",
+      "0x1.7ff3a85a43649p-18"
+    ],
+    "raw_column_guard": [
+      "0x1.209a7f450395ep-16",
+      "0x1.209a7f45072adp-16"
+    ],
+    "core_column_guard": [
+      "0x1.c481efce3ff2fp-24",
+      "0x1.c481efce42c3bp-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.990419fcb6d1fp-26",
+      "0x1.990419fcb95d5p-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.f878a8b4c397ap+9",
+      "0x1.f878a8b4c5214p+9"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.e0d24718d00aep-30",
+      "0x1.0f9003c381c9bp-29"
+    ],
+    "tail_raw_l1": [
+      "0x1.45a1a1af63782p-32",
+      "0x1.b69ac3d0864e4p-31"
+    ],
+    "iell": [
+      "0x1.6000000000000p+4",
+      "0x1.6000000000000p+4"
+    ],
+    "inu": [
+      "0x1.4e192d12ed589p-6",
+      "0x1.4e192d12ed58fp-6"
+    ],
+    "iq": [
+      "0x1.247426bd47de1p-3",
+      "0x1.247426bd47de5p-3"
+    ],
+    "ifrequency": [
+      "0x1.046b383be5dedp+2",
+      "0x1.046b383be5df2p+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.c02e296f573b7p-52"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.263c99813a830p-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.797bf66ae54f5p-51"
+    ],
+    "symbol_condition": [
+      "0x1.369f386fc48c6p+11",
+      "0x1.369f386fc6793p+11"
+    ],
+    "raw_symbol_min": [
+      "0x1.42f020bdf8400p-5",
+      "0x1.42f020bdfa400p-5"
+    ],
+    "D": [
+      "0x1.43086fd9b64a5p-2",
+      "0x1.43086fd9b7158p-2"
+    ],
+    "D_real_ifft": [
+      "0x1.43086fd9b64b5p-2",
+      "0x1.43086fd9b7198p-2"
+    ],
+    "approximation_error": [
+      "0x1.42ee38f6cb2e0p-2",
+      "0x1.4322a6bca231dp-2"
+    ],
+    "approximation_error_real_ifft": [
+      "0x1.42ee38f6cb2f0p-2",
+      "0x1.4322a6bca235dp-2"
+    ],
+    "projection_part": [
+      "0x1.3e326bd68404fp-4",
+      "0x1.3e326bd68422ep-4"
+    ],
+    "reality_convention_difference": [
+      "0x1.adde19fa3c941p-46",
+      "0x1.adde19fa3c96cp-46"
+    ],
+    "frequency_part": [
+      "0x1.c1846580a2000p-10",
+      "0x1.c1846580ae000p-10"
+    ]
+  },
+  "L22-dgesv/common_3": {
+    "Y_interval": [
+      "0x1.1e4843c7a604cp-26",
+      "0x1.67da75c5865e9p-23"
+    ],
+    "alpha_interval": [
+      "0x1.c29f8c42efbcbp-1",
+      "0x1.c29f8c42efbd0p-1"
+    ],
+    "Z2_interval": [
+      "0x1.cff67d4a8e7e4p+6",
+      "0x1.cff67d4a8e7e6p+6"
+    ],
+    "validation_radius": [
+      "0x1.4f8b588e368efp-17",
+      "0x1.4f8b588e368f1p-17"
+    ],
+    "radius_polynomial": [
+      "-0x1.3a344a26016b7p-20",
+      "-0x1.11b21c7c6f35cp-20"
+    ],
+    "contraction": [
+      "0x1.c3cf9c4f9444fp-1",
+      "0x1.c3cf9c4f94455p-1"
+    ],
+    "true_period": [
+      "0x1.2ee51a2883e1fp+6",
+      "0x1.2ee57bba1b525p+6"
+    ],
+    "true_frequency": [
+      "0x1.53dd48f3ccd3ap-4",
+      "0x1.53ddb66e0022fp-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.5b99d16eba10cp+1",
+      "0x1.5b99d16eba10dp+1"
+    ],
+    "finite_defect": [
+      "0x1.9437a70d580d0p-11",
+      "0x1.9437a70d59ac1p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.4b33514e412cbp-2",
+      "0x1.4b33514e412dcp-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29f8c42efbcbp-1",
+      "0x1.c29f8c42efbd0p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.bf01ec9bc842dp-1",
+      "0x1.bf01ec9bc8430p-1"
+    ],
+    "operator_build_guard": [
+      "0x1.9a3eb86c46578p-21",
+      "0x1.9a3eb86c46bc7p-21"
+    ],
+    "matrix_product_guard": [
+      "0x1.3b80f8c91f863p-27",
+      "0x1.3b80f8c9207ccp-27"
+    ],
+    "subtraction_guard": [
+      "0x1.928e29e8798d6p-40",
+      "0x1.928e29e87ac7fp-40"
+    ],
+    "interface_guard": [
+      "0x1.03019f9fa2acfp-13",
+      "0x1.03019f9fa530ep-13"
+    ],
+    "quadratic_guard": [
+      "0x1.7ff3a85561d8ap-18",
+      "0x1.7ff3a855630aep-18"
+    ],
+    "raw_column_guard": [
+      "0x1.209a7f454b86ap-16",
+      "0x1.209a7f454f1b9p-16"
+    ],
+    "core_column_guard": [
+      "0x1.c481efceb0beep-24",
+      "0x1.c481efceb38fbp-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.990419fceb9b9p-26",
+      "0x1.990419fcee271p-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "-0x1.1b212fdeaf46fp-36",
+      "-0x1.152a9197103dbp-36"
+    ],
+    "iBnorm": [
+      "0x1.f878a8ae3d8c5p+9",
+      "0x1.f878a8ae3f161p+9"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.0732c8f5ddb3bp-41",
+      "0x1.4818164053cb6p-33"
+    ],
+    "tail_raw_l1": [
+      "0x1.459ac2434d0b7p-32",
+      "0x1.b6819bb771a01p-31"
+    ],
+    "iell": [
+      "0x1.6000000000000p+4",
+      "0x1.6000000000000p+4"
+    ],
+    "inu": [
+      "0x1.4e192d12ed589p-6",
+      "0x1.4e192d12ed58fp-6"
+    ],
+    "iq": [
+      "0x1.247426bd47de1p-3",
+      "0x1.247426bd47de5p-3"
+    ],
+    "ifrequency": [
+      "0x1.046b383c052cep+2",
+      "0x1.046b383c052d3p+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.c02e296f573b7p-52"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.263c99813a830p-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.797bf66ab7eecp-51"
+    ],
+    "symbol_condition": [
+      "0x1.369f386fc48c6p+11",
+      "0x1.369f386fc6793p+11"
+    ],
+    "raw_symbol_min": [
+      "0x1.42f020bdf8400p-5",
+      "0x1.42f020bdfa400p-5"
+    ],
+    "iCenterDistance": [
+      "0x1.4f450fa8f11a0p-26",
+      "0x1.4f45cfc210eb2p-26"
+    ],
+    "containment": [
+      "0x1.5032fb160b077p-17",
+      "0x1.5032fb7617979p-17"
+    ],
+    "ref_radius": [
+      "0x1.a36e2eb1c432bp-14",
+      "0x1.a36e2eb1c432dp-14"
+    ],
+    "D": [
+      "0x1.430870f8d642fp-2",
+      "0x1.430870f8d70f5p-2"
+    ],
+    "D_real_ifft": [
+      "0x1.430870f8d643ep-2",
+      "0x1.430870f8d7135p-2"
+    ],
+    "approximation_error": [
+      "0x1.4305d1e225268p-2",
+      "0x1.430b100f882bcp-2"
+    ],
+    "approximation_error_real_ifft": [
+      "0x1.4305d1e225277p-2",
+      "0x1.430b100f882fcp-2"
+    ],
+    "projection_part": [
+      "0x1.3e326bd68404fp-4",
+      "0x1.3e326bd68422ep-4"
+    ],
+    "reality_convention_difference": [
+      "0x1.adde19fa3c941p-46",
+      "0x1.adde19fa3c96cp-46"
+    ],
+    "frequency_part": [
+      "0x1.c184677583000p-10",
+      "0x1.c18467758f000p-10"
+    ]
+  },
+  "L18.2/step_0": {
+    "Y_interval": [
+      "0x1.9a319ae24bf97p+4",
+      "0x1.9a319ae382cb6p+4"
+    ],
+    "alpha_interval": [
+      "0x1.c2910507f6e17p-1",
+      "0x1.c2910507f6e19p-1"
+    ],
+    "Z2_interval": [
+      "0x1.d54c9c4087b35p+3",
+      "0x1.d54c9c4087b37p+3"
+    ],
+    "validation_radius": [
+      "0x1.4f8b588e368efp-17",
+      "0x1.4f8b588e368f1p-17"
+    ],
+    "radius_polynomial": [
+      "0x1.9a3199a09a15ap+4",
+      "0x1.9a3199a1d0e7bp+4"
+    ],
+    "contraction": [
+      "0x1.c2b776f32d669p-1",
+      "0x1.c2b776f32d66cp-1"
+    ],
+    "true_period": [
+      "0x1.e145cac402202p+4",
+      "0x1.e14624bf22109p+4"
+    ],
+    "true_frequency": [
+      "0x1.abcbf2e2be367p-3",
+      "0x1.abcc42de59f29p-3"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.358801ee17be1p+2",
+      "0x1.358801ee17be2p+2"
+    ],
+    "finite_defect": [
+      "0x1.28194aca98867p-15",
+      "0x1.28194aca98ddep-15"
+    ],
+    "finite_input_bound": [
+      "0x1.3762767bdab51p-2",
+      "0x1.3762767bdab54p-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c2910507f6e17p-1",
+      "0x1.c2910507f6e19p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.581daf706f5f7p-1",
+      "0x1.581daf706f5fap-1"
+    ],
+    "operator_build_guard": [
+      "0x1.3cfb2bac8b76cp-22",
+      "0x1.3cfb2bac8b85fp-22"
+    ],
+    "matrix_product_guard": [
+      "0x1.217e8b6e17404p-32",
+      "0x1.217e8b6e17881p-32"
+    ],
+    "subtraction_guard": [
+      "0x1.31b3faa68ac00p-43",
+      "0x1.31b3faa68b0bdp-43"
+    ],
+    "interface_guard": [
+      "0x1.a8df011ee7cdap-17",
+      "0x1.a8df011ee8651p-17"
+    ],
+    "quadratic_guard": [
+      "0x1.89ea7f257bcdap-22",
+      "0x1.89ea7f257c2f7p-22"
+    ],
+    "raw_column_guard": [
+      "0x1.4454671eb3235p-23",
+      "0x1.4454671eb34dfp-23"
+    ],
+    "core_column_guard": [
+      "0x1.c158758b48f14p-24",
+      "0x1.c158758b49237p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.42ac7a623ee8bp-27",
+      "0x1.42ac7a623f0ccp-27"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.de44381d0b820p+6",
+      "0x1.de44381d0bf82p+6"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.b7203c7e34ea1p-3",
+      "0x1.b7203c7f7bf39p-3"
+    ],
+    "tail_raw_l1": [
+      "0x1.d793da389099dp-51",
+      "0x1.3bc7fc35502bcp-34"
+    ],
+    "iell": [
+      "0x1.2333333333333p+4",
+      "0x1.2333333333334p+4"
+    ],
+    "inu": [
+      "0x1.e82d32008364ep-6",
+      "0x1.e82d320083657p-6"
+    ],
+    "iq": [
+      "0x1.6183f69067c07p-3",
+      "0x1.6183f69067c0cp-3"
+    ],
+    "ifrequency": [
+      "0x1.c0ac96f794636p+2",
+      "0x1.c0ac96f79463fp+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.1613550dcf246p-51"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.92bd52ea4d97ap-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.b6329d7992facp-51"
+    ],
+    "symbol_condition": [
+      "0x1.c872505837deap+4",
+      "0x1.c872505837e8ap+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.f0be966ffbe4dp-1",
+      "0x1.f0be966ffbe4ep-1"
+    ]
+  },
+  "L18.2/step_1": {
+    "Y_interval": [
+      "0x1.1ed1766717836p-7",
+      "0x1.1ed180ee7b9fep-7"
+    ],
+    "alpha_interval": [
+      "0x1.c29105a3f91f5p-1",
+      "0x1.c29105a3f91f8p-1"
+    ],
+    "Z2_interval": [
+      "0x1.d512e6433e081p+3",
+      "0x1.d512e6433e083p+3"
+    ],
+    "validation_radius": [
+      "0x1.4f8b588e368efp-17",
+      "0x1.4f8b588e368f1p-17"
+    ],
+    "radius_polynomial": [
+      "0x1.1ec768d7b0489p-7",
+      "0x1.1ec7735f14653p-7"
+    ],
+    "contraction": [
+      "0x1.c2b772d4e6a0dp-1",
+      "0x1.c2b772d4e6a11p-1"
+    ],
+    "true_period": [
+      "0x1.e1446782c906ap+4",
+      "0x1.e144c17d64202p+4"
+    ],
+    "true_frequency": [
+      "0x1.abcd2eabda5ecp-3",
+      "0x1.abcd7ea7761aep-3"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.3589994b68fedp+2",
+      "0x1.3589994b68feep+2"
+    ],
+    "finite_defect": [
+      "0x1.290d38ed66cf1p-15",
+      "0x1.290d38ed674fep-15"
+    ],
+    "finite_input_bound": [
+      "0x1.375748087c8e3p-2",
+      "0x1.375748087c8e6p-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29105a3f91f5p-1",
+      "0x1.c29105a3f91f8p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.5844473084f40p-1",
+      "0x1.5844473084f43p-1"
+    ],
+    "operator_build_guard": [
+      "0x1.3e32367dffd89p-22",
+      "0x1.3e32367e0013cp-22"
+    ],
+    "matrix_product_guard": [
+      "0x1.214f7129177e4p-32",
+      "0x1.214f712917c61p-32"
+    ],
+    "subtraction_guard": [
+      "0x1.318247a7775aap-43",
+      "0x1.318247a777a66p-43"
+    ],
+    "interface_guard": [
+      "0x1.a97b035ccf134p-17",
+      "0x1.a97b035cd04bap-17"
+    ],
+    "quadratic_guard": [
+      "0x1.89ad1dbff312fp-22",
+      "0x1.89ad1dbff374cp-22"
+    ],
+    "raw_column_guard": [
+      "0x1.44fde02d762a1p-23",
+      "0x1.44fde02d76cf8p-23"
+    ],
+    "core_column_guard": [
+      "0x1.c24341c4bfd83p-24",
+      "0x1.c24341c4c0b49p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.43542741a8795p-27",
+      "0x1.43542741a9178p-27"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.ddf935032774ap+6",
+      "0x1.ddf9350327eacp+6"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.333c55fe806c2p-14",
+      "0x1.333c611888e71p-14"
+    ],
+    "tail_raw_l1": [
+      "0x1.ad103956e693cp-26",
+      "0x1.ae6216532faffp-26"
+    ],
+    "iell": [
+      "0x1.2333333333333p+4",
+      "0x1.2333333333334p+4"
+    ],
+    "inu": [
+      "0x1.e82d32008364ep-6",
+      "0x1.e82d320083657p-6"
+    ],
+    "iq": [
+      "0x1.6183f69067c07p-3",
+      "0x1.6183f69067c0cp-3"
+    ],
+    "ifrequency": [
+      "0x1.c0ade229cf091p+2",
+      "0x1.c0ade229cf09ap+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.1613550dcf246p-51"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.92bd52ea4d97ap-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.b6315a0405724p-51"
+    ],
+    "symbol_condition": [
+      "0x1.c872505837deap+4",
+      "0x1.c872505837e8ap+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.f0be966ffbe4dp-1",
+      "0x1.f0be966ffbe4ep-1"
+    ]
+  },
+  "L18.2/step_2": {
+    "Y_interval": [
+      "0x1.4f88fb1ad6087p-23",
+      "0x1.588d29063e2cdp-23"
+    ],
+    "alpha_interval": [
+      "0x1.c29105a5ceb47p-1",
+      "0x1.c29105a5ceb49p-1"
+    ],
+    "Z2_interval": [
+      "0x1.d515a3af7ecb3p+3",
+      "0x1.d515a3af7ecb5p+3"
+    ],
+    "validation_radius": [
+      "0x1.a36e2eb1c432bp-14",
+      "0x1.a36e2eb1c432dp-14"
+    ],
+    "radius_polynomial": [
+      "-0x1.8872fe3bba52bp-17",
+      "-0x1.884eed840cb10p-17"
+    ],
+    "contraction": [
+      "0x1.c4114bcdb0ccdp-1",
+      "0x1.c4114bcdb0cd0p-1"
+    ],
+    "true_period": [
+      "0x1.e1437771f91b1p+4",
+      "0x1.e146fb3e706ecp+4"
+    ],
+    "true_frequency": [
+      "0x1.abcb34394d874p-3",
+      "0x1.abce540d62d5ep-3"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.3587915a3988dp+2",
+      "0x1.3587915a3988ep+2"
+    ],
+    "finite_defect": [
+      "0x1.290eafae62a34p-15",
+      "0x1.290eafae63242p-15"
+    ],
+    "finite_input_bound": [
+      "0x1.37577f395a749p-2",
+      "0x1.37577f395a74cp-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29105a5ceb47p-1",
+      "0x1.c29105a5ceb49p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.584476ab927d6p-1",
+      "0x1.584476ab927d9p-1"
+    ],
+    "operator_build_guard": [
+      "0x1.3e3245b8c052ap-22",
+      "0x1.3e3245b8c08dep-22"
+    ],
+    "matrix_product_guard": [
+      "0x1.2150aca2f17f2p-32",
+      "0x1.2150aca2f1c6fp-32"
+    ],
+    "subtraction_guard": [
+      "0x1.3183948569e7ap-43",
+      "0x1.318394856a336p-43"
+    ],
+    "interface_guard": [
+      "0x1.a97cd8f1e2359p-17",
+      "0x1.a97cd8f1e36e0p-17"
+    ],
+    "quadratic_guard": [
+      "0x1.89aef87e00bf6p-22",
+      "0x1.89aef87e01213p-22"
+    ],
+    "raw_column_guard": [
+      "0x1.44fdc12d00dddp-23",
+      "0x1.44fdc12d01837p-23"
+    ],
+    "core_column_guard": [
+      "0x1.c24316d11c631p-24",
+      "0x1.c24316d11d3f9p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.43547727da156p-27",
+      "0x1.43547727dab3cp-27"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.ddfb791ebeb65p+6",
+      "0x1.ddfb791ebf2c7p+6"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.676a0a665990ep-30",
+      "0x1.70e558566c55cp-30"
+    ],
+    "tail_raw_l1": [
+      "0x1.4741eeeffbf76p-42",
+      "0x1.5274348a94befp-34"
+    ],
+    "iell": [
+      "0x1.2333333333333p+4",
+      "0x1.2333333333334p+4"
+    ],
+    "inu": [
+      "0x1.e82d32008364ep-6",
+      "0x1.e82d320083657p-6"
+    ],
+    "iq": [
+      "0x1.6183f69067c07p-3",
+      "0x1.6183f69067c0cp-3"
+    ],
+    "ifrequency": [
+      "0x1.c0ad487cf57b5p+2",
+      "0x1.c0ad487cf57bep+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.1613550dcf246p-51"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.92bd52ea4d97ap-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.b631f0199abcap-51"
+    ],
+    "symbol_condition": [
+      "0x1.c872505837deap+4",
+      "0x1.c872505837e8ap+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.f0be966ffbe4dp-1",
+      "0x1.f0be966ffbe4ep-1"
+    ],
+    "D": [
+      "0x1.6bbfcf724c39dp-3",
+      "0x1.6bbfcf724d656p-3"
+    ],
+    "D_real_ifft": [
+      "0x1.6bbfcf724c3abp-3",
+      "0x1.6bbfcf724d6dap-3"
+    ],
+    "approximation_error": [
+      "0x1.6b8b61ac76014p-3",
+      "0x1.6bf43d38239dfp-3"
+    ],
+    "approximation_error_real_ifft": [
+      "0x1.6b8b61ac76022p-3",
+      "0x1.6bf43d3823a63p-3"
+    ],
+    "projection_part": [
+      "0x1.15ec3d8be7f2ep-11",
+      "0x1.15ec3d8be8038p-11"
+    ],
+    "reality_convention_difference": [
+      "0x1.dc71b92750fe2p-46",
+      "0x1.dc71b92751008p-46"
+    ],
+    "frequency_part": [
+      "0x1.630ac22e80000p-15",
+      "0x1.630ac23100000p-15"
+    ]
+  },
+  "L18.2/common_3": {
+    "Y_interval": [
+      "0x1.3d7562cef37ecp-33",
+      "0x1.9d4068beb7b87p-29"
+    ],
+    "alpha_interval": [
+      "0x1.c29105a5ceb5cp-1",
+      "0x1.c29105a5ceb5ep-1"
+    ],
+    "Z2_interval": [
+      "0x1.d515a3b197a51p+3",
+      "0x1.d515a3b197a53p+3"
+    ],
+    "validation_radius": [
+      "0x1.4f8b588e368efp-17",
+      "0x1.4f8b588e368f1p-17"
+    ],
+    "radius_polynomial": [
+      "-0x1.41a8009c02302p-20",
+      "-0x1.40e34c12b94afp-20"
+    ],
+    "contraction": [
+      "0x1.c2b77310324a9p-1",
+      "0x1.c2b77310324acp-1"
+    ],
+    "true_period": [
+      "0x1.e1450c59c604cp+4",
+      "0x1.e14566549ec19p+4"
+    ],
+    "true_frequency": [
+      "0x1.abcc9c24fde1bp-3",
+      "0x1.abccec20999ddp-3"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.35890ad6a8d56p+2",
+      "0x1.35890ad6a8d57p+2"
+    ],
+    "finite_defect": [
+      "0x1.290eafb673124p-15",
+      "0x1.290eafb673930p-15"
+    ],
+    "finite_input_bound": [
+      "0x1.37577f39806edp-2",
+      "0x1.37577f39806f0p-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c29105a5ceb5cp-1",
+      "0x1.c29105a5ceb5ep-1"
+    ],
+    "tail_far_bound": [
+      "0x1.584476abbac00p-1",
+      "0x1.584476abbac03p-1"
+    ],
+    "operator_build_guard": [
+      "0x1.3e3245b8bf918p-22",
+      "0x1.3e3245b8bfccap-22"
+    ],
+    "matrix_product_guard": [
+      "0x1.2150aca3f8cdap-32",
+      "0x1.2150aca3f9157p-32"
+    ],
+    "subtraction_guard": [
+      "0x1.318394867fba0p-43",
+      "0x1.318394868005cp-43"
+    ],
+    "interface_guard": [
+      "0x1.a97cd8f33d634p-17",
+      "0x1.a97cd8f33e9bfp-17"
+    ],
+    "quadratic_guard": [
+      "0x1.89aef87f6e843p-22",
+      "0x1.89aef87f6ee62p-22"
+    ],
+    "raw_column_guard": [
+      "0x1.44fdc12cddd35p-23",
+      "0x1.44fdc12cde790p-23"
+    ],
+    "core_column_guard": [
+      "0x1.c24316d0ebd6cp-24",
+      "0x1.c24316d0ecb37p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.43547728215c3p-27",
+      "0x1.4354772821fabp-27"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x1.31a5879b9b514p-42",
+      "0x1.0f0014fc2aac1p-41"
+    ],
+    "iBnorm": [
+      "0x1.ddfb79207da5bp+6",
+      "0x1.ddfb79207e1bdp+6"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.06fa379987f34p-40",
+      "0x1.a6d6c98715e4ep-36"
+    ],
+    "tail_raw_l1": [
+      "0x1.3ccd5cf112e39p-42",
+      "0x1.5335470b4db8bp-34"
+    ],
+    "iell": [
+      "0x1.2333333333333p+4",
+      "0x1.2333333333334p+4"
+    ],
+    "inu": [
+      "0x1.e82d32008364ep-6",
+      "0x1.e82d320083657p-6"
+    ],
+    "iq": [
+      "0x1.6183f69067c07p-3",
+      "0x1.6183f69067c0cp-3"
+    ],
+    "ifrequency": [
+      "0x1.c0ad487c62321p+2",
+      "0x1.c0ad487c6232ap+2"
+    ],
+    "q_error": [
+      "0x0.0p+0",
+      "0x1.1613550dcf246p-51"
+    ],
+    "nu_error": [
+      "0x0.0p+0",
+      "0x1.92bd52ea4d97ap-51"
+    ],
+    "frequency_error": [
+      "0x0.0p+0",
+      "0x1.b631f01a2a951p-51"
+    ],
+    "symbol_condition": [
+      "0x1.c872505837deap+4",
+      "0x1.c872505837e8ap+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.f0be966ffbe4dp-1",
+      "0x1.f0be966ffbe4ep-1"
+    ],
+    "iCenterDistance": [
+      "0x1.b80ef455f7218p-28",
+      "0x1.b811392a09146p-28"
+    ],
+    "containment": [
+      "0x1.4fc25a6cc14ddp-17",
+      "0x1.4fc25ab55bd04p-17"
+    ],
+    "ref_radius": [
+      "0x1.a36e2eb1c432bp-14",
+      "0x1.a36e2eb1c432dp-14"
+    ],
+    "D": [
+      "0x1.6bbfcf357ce81p-3",
+      "0x1.6bbfcf357e178p-3"
+    ],
+    "D_real_ifft": [
+      "0x1.6bbfcf357ce8ep-3",
+      "0x1.6bbfcf357e1fbp-3"
+    ],
+    "approximation_error": [
+      "0x1.6bba91081aaf3p-3",
+      "0x1.6bc50d62e0506p-3"
+    ],
+    "approximation_error_real_ifft": [
+      "0x1.6bba91081ab00p-3",
+      "0x1.6bc50d62e0589p-3"
+    ],
+    "projection_part": [
+      "0x1.15ec3d8be7f2ep-11",
+      "0x1.15ec3d8be8038p-11"
+    ],
+    "reality_convention_difference": [
+      "0x1.dc71b92750fe2p-46",
+      "0x1.dc71b92751008p-46"
+    ],
+    "frequency_part": [
+      "0x1.63099b9c00000p-15",
+      "0x1.63099b9e80000p-15"
+    ]
+  },
+  "L9.024/step_0": {
+    "Y_interval": [
+      "0x1.046e0ae33811ap+0",
+      "0x1.046e0d32b71b6p+0"
+    ],
+    "alpha_interval": [
+      "0x1.c2a58712737fdp-1",
+      "0x1.c2a5871273800p-1"
+    ],
+    "Z2_interval": [
+      "0x1.032b5ca6a02b2p+10",
+      "0x1.032b5ca6a02b4p+10"
+    ],
+    "validation_radius": [
+      "0x1.4f8b588e368efp-17",
+      "0x1.4f8b588e368f1p-17"
+    ],
+    "radius_polynomial": [
+      "0x1.046df885c5920p+0",
+      "0x1.046dfad5449bep+0"
+    ],
+    "contraction": [
+      "0x1.cd431d95f5596p-1",
+      "0x1.cd431d95f559bp-1"
+    ],
+    "true_period": [
+      "0x1.9cee08943f17ap+5",
+      "0x1.9cf0237943688p+5"
+    ],
+    "true_frequency": [
+      "0x1.f2976f8468a24p-4",
+      "0x1.f299fa346b9bcp-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.bcaf29cb14d47p+1",
+      "0x1.bcaf29cb14d48p+1"
+    ],
+    "finite_defect": [
+      "0x1.0932a55d54b4bp-11",
+      "0x1.0932a55d55254p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.56a32e300fcd4p-2",
+      "0x1.56a32e300fcdbp-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c2a58712737fdp-1",
+      "0x1.c2a5871273800p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.527a881cd6539p-1",
+      "0x1.527a881cd653cp-1"
+    ],
+    "operator_build_guard": [
+      "0x1.aff15ea5d0769p-23",
+      "0x1.aff15ea5d0aecp-23"
+    ],
+    "matrix_product_guard": [
+      "0x1.5601ef1c63f4cp-28",
+      "0x1.5601ef1c6459bp-28"
+    ],
+    "subtraction_guard": [
+      "0x1.533526aa3a391p-39",
+      "0x1.533526aa3a9d1p-39"
+    ],
+    "interface_guard": [
+      "0x1.62ae97dbd4e24p-13",
+      "0x1.62ae97dbd5c1cp-13"
+    ],
+    "quadratic_guard": [
+      "0x1.150ecde769abdp-15",
+      "0x1.150ecde769fdfp-15"
+    ],
+    "raw_column_guard": [
+      "0x1.99dfed9d60b42p-24",
+      "0x1.99dfed9d6140ap-24"
+    ],
+    "core_column_guard": [
+      "0x1.20ae91dbede1ep-24",
+      "0x1.20ae91dbee42dp-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.bca9e06b0c532p-26",
+      "0x1.bca9e06b0ce8ap-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.3a58d73ca1233p+11",
+      "0x1.3a58d73ca17f9p+11"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.a82e318560b2fp-12",
+      "0x1.a82e35487b1fbp-12"
+    ],
+    "tail_raw_l1": [
+      "0x1.c4248225cd918p-20",
+      "0x1.c42788d5f8ea5p-20"
+    ],
+    "iell": [
+      "0x1.20c484d20703cp+3",
+      "0x1.20c484d20703fp+3"
+    ],
+    "inu": [
+      "0x1.f06f69446737fp-4",
+      "0x1.f06f694467383p-4"
+    ],
+    "iq": [
+      "0x1.647e433bbd651p-2",
+      "0x1.647e433bbd653p-2"
+    ],
+    "ifrequency": [
+      "0x1.011d52484365bp+0",
+      "0x1.011d52484365ep+0"
+    ],
+    "q_error": [
+      "0x1.2cf42e94ced73p-38",
+      "0x1.2cf9ed434a700p-38"
+    ],
+    "nu_error": [
+      "0x1.2cf6346201b08p-37",
+      "0x1.2cfa547d0afbfp-37"
+    ],
+    "frequency_error": [
+      "0x1.2cf492fd1129bp-37",
+      "0x1.2cfa8c548f34fp-37"
+    ],
+    "symbol_condition": [
+      "0x1.706c43aa4a6dbp+4",
+      "0x1.706c43aa4a708p+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.a26809d495160p-1",
+      "0x1.a26809d495190p-1"
+    ]
+  },
+  "L9.024/step_1": {
+    "Y_interval": [
+      "0x1.1ff6e459e0ca2p-19",
+      "0x1.3103033f3792fp-19"
+    ],
+    "alpha_interval": [
+      "0x1.c2a586d5aaaedp-1",
+      "0x1.c2a586d5aaaf1p-1"
+    ],
+    "Z2_interval": [
+      "0x1.0326574822df6p+10",
+      "0x1.0326574822df8p+10"
+    ],
+    "validation_radius": [
+      "0x1.a36e2eb1c432bp-15",
+      "0x1.a36e2eb1c432dp-15"
+    ],
+    "radius_polynomial": [
+      "-0x1.50c39fd275a1cp-20",
+      "-0x1.2eab6207c807ep-20"
+    ],
+    "contraction": [
+      "0x1.f7b87028d7eaep-1",
+      "0x1.f7b87028d7eb3p-1"
+    ],
+    "true_period": [
+      "0x1.9ce9dbbfcecd0p+5",
+      "0x1.9cf4623958e20p+5"
+    ],
+    "true_frequency": [
+      "0x1.f2924f669dac7p-4",
+      "0x1.f29f04d6ac88fp-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.bcadd8dbbd8bfp+1",
+      "0x1.bcadd8dbbd8c0p+1"
+    ],
+    "finite_defect": [
+      "0x1.0931046eb5aa8p-11",
+      "0x1.0931046eb63e3p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.56a39e3c8bbffp-2",
+      "0x1.56a39e3c8bc06p-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c2a586d5aaaedp-1",
+      "0x1.c2a586d5aaaf1p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.527ba07207105p-1",
+      "0x1.527ba07207108p-1"
+    ],
+    "operator_build_guard": [
+      "0x1.aff4c0d48bd6fp-23",
+      "0x1.aff4c0d48c486p-23"
+    ],
+    "matrix_product_guard": [
+      "0x1.55fd2e3d848a6p-28",
+      "0x1.55fd2e3d84ef4p-28"
+    ],
+    "subtraction_guard": [
+      "0x1.53306fcfeab7ap-39",
+      "0x1.53306fcfeb1bap-39"
+    ],
+    "interface_guard": [
+      "0x1.62aacb4ec4cf0p-13",
+      "0x1.62aacb4ec6394p-13"
+    ],
+    "quadratic_guard": [
+      "0x1.150aeee9127e0p-15",
+      "0x1.150aeee912d02p-15"
+    ],
+    "raw_column_guard": [
+      "0x1.99e14324c2452p-24",
+      "0x1.99e14324c3720p-24"
+    ],
+    "core_column_guard": [
+      "0x1.20af826760315p-24",
+      "0x1.20af826761034p-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.bcab5c83afda2p-26",
+      "0x1.bcab5c83b11dap-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "iBnorm": [
+      "0x1.3a5472b983ed7p+11",
+      "0x1.3a5472b98449dp+11"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.d509080b4acfap-31",
+      "0x1.f0cb1798c6c83p-31"
+    ],
+    "tail_raw_l1": [
+      "0x1.7eeb5652af021p-34",
+      "0x1.2148db269e8cdp-33"
+    ],
+    "iell": [
+      "0x1.20c484d20703cp+3",
+      "0x1.20c484d20703fp+3"
+    ],
+    "inu": [
+      "0x1.f06f69446737fp-4",
+      "0x1.f06f694467383p-4"
+    ],
+    "iq": [
+      "0x1.647e433bbd651p-2",
+      "0x1.647e433bbd653p-2"
+    ],
+    "ifrequency": [
+      "0x1.011d4cbe45828p+0",
+      "0x1.011d4cbe4582bp+0"
+    ],
+    "q_error": [
+      "0x1.2cf42e94ced73p-38",
+      "0x1.2cf9ed434a700p-38"
+    ],
+    "nu_error": [
+      "0x1.2cf6346201b08p-37",
+      "0x1.2cfa547d0afbfp-37"
+    ],
+    "frequency_error": [
+      "0x1.2cf49978d7a69p-37",
+      "0x1.2cfa92d076a42p-37"
+    ],
+    "symbol_condition": [
+      "0x1.706c43aa4a6dbp+4",
+      "0x1.706c43aa4a708p+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.a26809d495160p-1",
+      "0x1.a26809d495190p-1"
+    ],
+    "D": [
+      "0x1.00030f8633e1bp-11",
+      "0x1.00030f866863fp-11"
+    ],
+    "D_real_ifft": [
+      "0x1.00030f86337eep-11",
+      "0x1.00030f86690ddp-11"
+    ],
+    "approximation_error": [
+      "0x1.cb9859362f3d0p-12",
+      "0x1.1a39f27184a72p-11"
+    ],
+    "approximation_error_real_ifft": [
+      "0x1.cb9859362e776p-12",
+      "0x1.1a39f27185510p-11"
+    ],
+    "projection_part": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "reality_convention_difference": [
+      "0x1.55cd1badf9836p-47",
+      "0x1.55cd1badf984fp-47"
+    ],
+    "frequency_part": [
+      "0x1.627f78bc00000p-22",
+      "0x1.627f78dc00000p-22"
+    ]
+  },
+  "L9.024/common_2": {
+    "Y_interval": [
+      "0x1.abdbaf78f28e2p-22",
+      "0x1.063990b40186bp-21"
+    ],
+    "alpha_interval": [
+      "0x1.c2a586d5ad8bdp-1",
+      "0x1.c2a586d5ad8c0p-1"
+    ],
+    "Z2_interval": [
+      "0x1.03265784f5158p+10",
+      "0x1.03265784f515ap+10"
+    ],
+    "validation_radius": [
+      "0x1.4f8b588e368efp-17",
+      "0x1.4f8b588e368f1p-17"
+    ],
+    "radius_polynomial": [
+      "-0x1.75c18eadb0442p-21",
+      "-0x1.4575d5b628020p-21"
+    ],
+    "contraction": [
+      "0x1.cd42e8b59abfbp-1",
+      "0x1.cd42e8b59abffp-1"
+    ],
+    "true_period": [
+      "0x1.9cee117892f7dp+5",
+      "0x1.9cf02c5dae7e3p+5"
+    ],
+    "true_frequency": [
+      "0x1.f29764c7ce62ep-4",
+      "0x1.f299ef77d15c6p-4"
+    ],
+    "time_dependent_coefficient": [
+      "0x1.bcaf2867b23dep+1",
+      "0x1.bcaf2867b23dfp+1"
+    ],
+    "finite_defect": [
+      "0x1.09310489f782cp-11",
+      "0x1.09310489f8167p-11"
+    ],
+    "finite_input_bound": [
+      "0x1.56a39e34cb315p-2",
+      "0x1.56a39e34cb31cp-2"
+    ],
+    "tail_interface_bound": [
+      "0x1.c2a586d5ad8bdp-1",
+      "0x1.c2a586d5ad8c0p-1"
+    ],
+    "tail_far_bound": [
+      "0x1.527ba06bb81c9p-1",
+      "0x1.527ba06bb81ccp-1"
+    ],
+    "operator_build_guard": [
+      "0x1.aff4c0d1ffd6dp-23",
+      "0x1.aff4c0d200483p-23"
+    ],
+    "matrix_product_guard": [
+      "0x1.55fd2e6eebb6dp-28",
+      "0x1.55fd2e6eec1bap-28"
+    ],
+    "subtraction_guard": [
+      "0x1.53307000e9c60p-39",
+      "0x1.53307000ea2a0p-39"
+    ],
+    "interface_guard": [
+      "0x1.62aacb7c94012p-13",
+      "0x1.62aacb7c956b6p-13"
+    ],
+    "quadratic_guard": [
+      "0x1.150aef11c31aep-15",
+      "0x1.150aef11c36d0p-15"
+    ],
+    "raw_column_guard": [
+      "0x1.99e1431d86d49p-24",
+      "0x1.99e1431d88017p-24"
+    ],
+    "core_column_guard": [
+      "0x1.20af826248311p-24",
+      "0x1.20af82624902fp-24"
+    ],
+    "frequency_tail_guard": [
+      "0x1.bcab5c7accd00p-26",
+      "0x1.bcab5c7ace137p-26"
+    ],
+    "iuf": [
+      "0x1.0000000000000p-80",
+      "0x1.0000000000000p-80"
+    ],
+    "iPhaseResidual": [
+      "-0x1.80f39454f1e5dp-48",
+      "0x1.e424a2bf10de0p-46"
+    ],
+    "iBnorm": [
+      "0x1.3a5472e7afff1p+11",
+      "0x1.3a5472e7b05b7p+11"
+    ],
+    "finite_smoothed_l1": [
+      "0x1.5c631c3d9e631p-33",
+      "0x1.aaf4d6e76b247p-33"
+    ],
+    "tail_raw_l1": [
+      "0x1.731f0aa8be0f5p-34",
+      "0x1.1b31886afd88dp-33"
+    ],
+    "iell": [
+      "0x1.20c484d20703cp+3",
+      "0x1.20c484d20703fp+3"
+    ],
+    "inu": [
+      "0x1.f06f69446737fp-4",
+      "0x1.f06f694467383p-4"
+    ],
+    "iq": [
+      "0x1.647e433bbd651p-2",
+      "0x1.647e433bbd653p-2"
+    ],
+    "ifrequency": [
+      "0x1.011d4cbedf940p+0",
+      "0x1.011d4cbedf943p+0"
+    ],
+    "q_error": [
+      "0x1.2cf42e94ced73p-38",
+      "0x1.2cf9ed434a700p-38"
+    ],
+    "nu_error": [
+      "0x1.2cf6346201b08p-37",
+      "0x1.2cfa547d0afbfp-37"
+    ],
+    "frequency_error": [
+      "0x1.2cf49978234fdp-37",
+      "0x1.2cfa92cfc249dp-37"
+    ],
+    "symbol_condition": [
+      "0x1.706c43aa4a6dbp+4",
+      "0x1.706c43aa4a708p+4"
+    ],
+    "raw_symbol_min": [
+      "0x1.a26809d495160p-1",
+      "0x1.a26809d495190p-1"
+    ],
+    "iCenterDistance": [
+      "0x1.23ba2b308a52fp-25",
+      "0x1.23ba3791020cdp-25"
+    ],
+    "containment": [
+      "0x1.50af12b967194p-17",
+      "0x1.50af12c5c7912p-17"
+    ],
+    "ref_radius": [
+      "0x1.a36e2eb1c432bp-15",
+      "0x1.a36e2eb1c432dp-15"
+    ],
+    "D": [
+      "0x1.ffff7a68ddb30p-12",
+      "0x1.ffff7a6946e30p-12"
+    ],
+    "D_real_ifft": [
+      "0x1.ffff7a68dced6p-12",
+      "0x1.ffff7a694836cp-12"
+    ],
+    "approximation_error": [
+      "0x1.f5831fa46bfe8p-12",
+      "0x1.053dea96dc4bcp-11"
+    ],
+    "approximation_error_real_ifft": [
+      "0x1.f5831fa46b38ep-12",
+      "0x1.053dea96dcf5ap-11"
+    ],
+    "projection_part": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "reality_convention_difference": [
+      "0x1.55cd1badf9836p-47",
+      "0x1.55cd1badf984fp-47"
+    ],
+    "frequency_part": [
+      "0x1.6258f45c00000p-22",
+      "0x1.6258f47c00000p-22"
+    ]
+  },
+  "MG/first": {
+    "Y": [
+      "0x1.b7da438db1040p-12",
+      "0x1.b7da439c1b304p-12"
+    ],
+    "Yfinite": [
+      "0x1.b7da438ccc633p-12",
+      "0x1.b7da43914587ep-12"
+    ],
+    "Ytail": [
+      "0x1.6bc894d7c5175p-57",
+      "0x1.6bc894d7c5b52p-57"
+    ],
+    "Yrem": [
+      "0x1.c92fff49a4334p-45",
+      "0x1.5ab34fee3101dp-41"
+    ],
+    "Z0": [
+      "0x1.1ea40dcde4b3ep-4",
+      "0x1.1ea40dce3e859p-4"
+    ],
+    "Z2": [
+      "0x1.ee357dac4c2fcp+7",
+      "0x1.ee357dac4c9ecp+7"
+    ],
+    "C": [
+      "0x1.ee357dac4c2fcp+8",
+      "0x1.ee357dac4c9ecp+8"
+    ],
+    "r": [
+      "0x1.3a92a30553260p-11",
+      "0x1.3a92a30553262p-11"
+    ],
+    "polynomial": [
+      "-0x1.9fe3a72745194p-15",
+      "-0x1.9fe3a6b384abep-15"
+    ],
+    "contraction": [
+      "0x1.774d5c2225526p-2",
+      "0x1.774d5c223c0b4p-2"
+    ],
+    "period": [
+      "0x1.75ae6a3210584p+5",
+      "0x1.7603d4d105dd4p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.310fb5c5e1052p-3",
+      "0x1.310fb5c5e1054p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.675e770948095p-49",
+        "0x1.704c365f8bcfap-46"
+      ],
+      [
+        "0x1.8fd3ebf4084d6p-50",
+        "0x1.22ec924582669p-46"
+      ],
+      [
+        "0x1.47efca7a626cdp-50",
+        "0x1.28d1315376c47p-46"
+      ],
+      [
+        "0x1.9720f82f422c0p-50",
+        "0x1.1fc39e9b969ffp-46"
+      ],
+      [
+        "0x1.3cd5a59d14714p-50",
+        "0x1.118c53caec935p-46"
+      ],
+      [
+        "0x1.6857ab33da6c1p-50",
+        "0x1.0ff35d237fd6dp-46"
+      ],
+      [
+        "0x1.7da141ed4fbedp-50",
+        "0x1.1c07ede6c5322p-46"
+      ],
+      [
+        "0x1.464776c5f4466p-50",
+        "0x1.1fdcf446a9e25p-46"
+      ],
+      [
+        "0x1.af955c0055652p-50",
+        "0x1.64b78a6fb9839p-46"
+      ],
+      [
+        "0x1.61dc5714fd3b9p-49",
+        "0x1.5ab5d5015157ap-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.73917c54d5944p+2",
+        "0x1.73917c54d5a60p+2"
+      ],
+      [
+        "0x1.a58d116cc0030p+0",
+        "0x1.a58d116cc0143p+0"
+      ],
+      [
+        "0x1.f39d0d7ff2d98p-1",
+        "0x1.f39d0d7ff2ec4p-1"
+      ],
+      [
+        "0x1.7da8159126d0ep-1",
+        "0x1.7da8159126e15p-1"
+      ],
+      [
+        "0x1.52d6baea55c05p-1",
+        "0x1.52d6baea55cfdp-1"
+      ],
+      [
+        "0x1.52d6baea55c0cp-1",
+        "0x1.52d6baea55d03p-1"
+      ],
+      [
+        "0x1.7da8159126d13p-1",
+        "0x1.7da8159126e17p-1"
+      ],
+      [
+        "0x1.f39d0d7ff2d98p-1",
+        "0x1.f39d0d7ff2ebfp-1"
+      ],
+      [
+        "0x1.a58d116cc0033p+0",
+        "0x1.a58d116cc0160p+0"
+      ],
+      [
+        "0x1.73917c54d5937p+2",
+        "0x1.73917c54d5acap+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.c8954816530a6p-9",
+      "0x1.c895481653289p-9"
+    ],
+    "gerror": [
+      "0x1.1b2190ce12979p-48",
+      "0x1.ad6a59dd5ccffp-45"
+    ],
+    "gperror": [
+      "0x1.4412d0ee9e107p-45",
+      "0x1.e354c24ae065ep-42"
+    ],
+    "Zfinite": [
+      "0x1.1ea40dcddc86bp-4",
+      "0x1.1ea40dcddcf6cp-4"
+    ],
+    "Ztail": [
+      "0x1.1968d053a0b98p-4",
+      "0x1.1968d053a0e98p-4"
+    ],
+    "Zerrors": [
+      "0x1.05a6538c64293p-41",
+      "0x1.863b1180b7d6bp-38"
+    ],
+    "finite_inverse_defect": [
+      "0x1.05f2cb0131239p-41",
+      "0x1.d3c92c50fc1c8p-38"
+    ],
+    "tailA": [
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0"
+    ],
+    "Anorm": [
+      "0x1.9d609b9950a57p+2",
+      "0x1.9d609b9950a8ep+2"
+    ],
+    "AJnorm": [
+      "0x1.83de379f2ccb1p+1",
+      "0x1.83de379f2cce1p+1"
+    ],
+    "APnorm": [
+      "0x1.9d609b9950a57p+2",
+      "0x1.9d609b9950a8ep+2"
+    ],
+    "Lbar": [
+      "0x1.c95c48dd95939p+1",
+      "0x1.c95c48dd961c4p+1"
+    ],
+    "Lball": [
+      "0x1.ee2d4dd1625c1p+2",
+      "0x1.ee2d4dd162a90p+2"
+    ],
+    "W": [
+      "0x1.462fdbd0c13ecp+6",
+      "0x1.462fdbd0c1857p+6"
+    ],
+    "Hbar": [
+      "0x1.25be0edaed559p+1",
+      "0x1.25be0edaedb01p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.1477a94b055e3p-51"
+    ],
+    "D_exact_period": [
+      "0x0.0p+0",
+      "0x1.0000000000000p-51"
+    ],
+    "D_dyadic_frequency": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "approximation_error_exact_period": [
+      "0x0.0p+0",
+      "0x1.3a92a30554262p-11"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x0.0p+0",
+      "0x1.3a92a30553262p-11"
+    ],
+    "waveform_part": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ]
+  },
+  "MG/refined": {
+    "Y": [
+      "0x1.e061ca98570a9p-45",
+      "0x1.20d1cb67d0239p-40"
+    ],
+    "Yfinite": [
+      "0x1.79dbbee84f25ep-57",
+      "0x1.34bd90432d69bp-43"
+    ],
+    "Ytail": [
+      "0x1.7644b41572157p-57",
+      "0x1.7644b41572b65p-57"
+    ],
+    "Yrem": [
+      "0x1.e032c891272e8p-45",
+      "0x1.f472bc7a20d6fp-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0ec9ad8bbp-4",
+      "0x1.1ebf0eca2af93p-4"
+    ],
+    "Z2": [
+      "0x1.e972cdc5dc32fp+7",
+      "0x1.e972cdc5dcb0dp+7"
+    ],
+    "C": [
+      "0x1.e972cdc5dc32fp+8",
+      "0x1.e972cdc5dcb0dp+8"
+    ],
+    "r": [
+      "0x1.51c51ce3718e0p-40",
+      "0x1.51c51ce3718e3p-40"
+    ],
+    "polynomial": [
+      "-0x1.2b1ca9cf6c608p-40",
+      "-0x1.94decbc549d06p-44"
+    ],
+    "contraction": [
+      "0x1.1ebf0ef20a1b8p-4",
+      "0x1.1ebf0ef287891p-4"
+    ],
+    "period": [
+      "0x1.75d618e37f7d1p+5",
+      "0x1.75d618e3825b2p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f14bfcd49bp-3",
+      "0x1.323f14bfcd49dp-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.79e47e02a58ffp-49",
+        "0x1.300e86bcb4977p-45"
+      ],
+      [
+        "0x1.d699738ac87c7p-50",
+        "0x1.0acc68d1ae7acp-45"
+      ],
+      [
+        "0x1.63f74be7ac1d6p-50",
+        "0x1.003760acb7e80p-45"
+      ],
+      [
+        "0x1.74ea7126ab419p-50",
+        "0x1.ea39d18c581edp-46"
+      ],
+      [
+        "0x1.50e5e6247603ap-50",
+        "0x1.cd8dadb7b21e9p-46"
+      ],
+      [
+        "0x1.3e7032f0d97b8p-50",
+        "0x1.e5fe617485044p-46"
+      ],
+      [
+        "0x1.86cc3fb4eaa48p-50",
+        "0x1.e8fdd71e15b49p-46"
+      ],
+      [
+        "0x1.850d80ce67a8fp-50",
+        "0x1.fca7561ce95dfp-46"
+      ],
+      [
+        "0x1.d475bcafdac00p-50",
+        "0x1.0c389420f6633p-45"
+      ],
+      [
+        "0x1.6c33ccb1d1af7p-49",
+        "0x1.98f7835e0468dp-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393490d91c8bp+2",
+        "0x1.7393490d91dfep+2"
+      ],
+      [
+        "0x1.a5863d7d1096dp+0",
+        "0x1.a5863d7d10ae2p+0"
+      ],
+      [
+        "0x1.f39f5c53f7990p-1",
+        "0x1.f39f5c53f7b25p-1"
+      ],
+      [
+        "0x1.7dac531c42951p-1",
+        "0x1.7dac531c42aa3p-1"
+      ],
+      [
+        "0x1.52db42a285f1bp-1",
+        "0x1.52db42a286050p-1"
+      ],
+      [
+        "0x1.52db42a285f1ap-1",
+        "0x1.52db42a286058p-1"
+      ],
+      [
+        "0x1.7dac531c42957p-1",
+        "0x1.7dac531c42aa9p-1"
+      ],
+      [
+        "0x1.f39f5c53f798ep-1",
+        "0x1.f39f5c53f7b1fp-1"
+      ],
+      [
+        "0x1.a5863d7d10972p+0",
+        "0x1.a5863d7d10ae8p+0"
+      ],
+      [
+        "0x1.7393490d91c81p+2",
+        "0x1.7393490d91e3fp+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.ea42fd7050c3cp-38",
+      "0x1.ea42fd7050e80p-38"
+    ],
+    "gerror": [
+      "0x1.2955046404562p-48",
+      "0x1.35ded91723410p-44"
+    ],
+    "gperror": [
+      "0x1.523d97caa0139p-45",
+      "0x1.4aaf4f84cc258p-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0ec9a502ap-4",
+      "0x1.1ebf0ec9a5751p-4"
+    ],
+    "Ztail": [
+      "0x1.19610fd655a5ep-4",
+      "0x1.19610fd655d6ep-4"
+    ],
+    "Zerrors": [
+      "0x1.11221edcdefe5p-41",
+      "0x1.0b082a2a44efap-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.116ab2b98321bp-41",
+      "0x1.317f23a9bf881p-37"
+    ],
+    "tailA": [
+      "0x1.fffbe1cfefda3p-1",
+      "0x1.fffbe1cfefda3p-1"
+    ],
+    "Anorm": [
+      "0x1.9d7230c0c6f0fp+2",
+      "0x1.9d7230c0c6f46p+2"
+    ],
+    "AJnorm": [
+      "0x1.840fecc54a4f5p+1",
+      "0x1.840fecc54a528p+1"
+    ],
+    "APnorm": [
+      "0x1.9d7230c0c6f0fp+2",
+      "0x1.9d7230c0c6f46p+2"
+    ],
+    "Lbar": [
+      "0x1.c952f1c93ca1dp+1",
+      "0x1.c952f1c93d409p+1"
+    ],
+    "Lball": [
+      "0x1.eb133b6ae7d6bp+2",
+      "0x1.eb133b6ae82dep+2"
+    ],
+    "W": [
+      "0x1.42e21f998b708p+6",
+      "0x1.42e21f998bc0ep+6"
+    ],
+    "Hbar": [
+      "0x1.25e463497b75ep+1",
+      "0x1.25e463497be0cp+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.0ae0769649f48p-51"
+    ],
+    "D_exact_period": [
+      "0x1.b7de2e0cb4e12p-12",
+      "0x1.b7de2e0cb6e76p-12"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.b7de2e0cb6e12p-12",
+      "0x1.b7de2e0cb6e76p-12"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.b7de2df7988f5p-12",
+      "0x1.b7de2e21d3393p-12"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.b7de2df79a8f5p-12",
+      "0x1.b7de2e21d3393p-12"
+    ],
+    "waveform_part": [
+      "0x1.8b929def04e12p-12",
+      "0x1.8b929def04e76p-12"
+    ],
+    "distance_endpoints": [
+      "0x1.b7de2e0cb6e12p-12",
+      "0x1.b7de2e0cb6e75p-12"
+    ],
+    "containment_endpoints": [
+      "0x1.b7de2e21d332ep-12",
+      "0x1.b7de2e21d3392p-12"
+    ]
+  },
+  "MG/step_1": {
+    "Y": [
+      "0x1.39c85a85e1e95p-23",
+      "0x1.39c8f54054378p-23"
+    ],
+    "Yfinite": [
+      "0x1.39c852c7a7bf9p-23",
+      "0x1.39c8769f5b8a2p-23"
+    ],
+    "Ytail": [
+      "0x1.88428a1ff8712p-57",
+      "0x1.88428a1ff9193p-57"
+    ],
+    "Yrem": [
+      "0x1.ef760694544c2p-45",
+      "0x1.fa825a6daa7ecp-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0a32de628p-4",
+      "0x1.1ebf0a335c6c5p-4"
+    ],
+    "Z2": [
+      "0x1.e97365aa671dfp+7",
+      "0x1.e97365aa679b8p+7"
+    ],
+    "C": [
+      "0x1.e97365aa671dfp+8",
+      "0x1.e97365aa679b8p+8"
+    ],
+    "r": [
+      "0x1.01b2b29a4692ap-22",
+      "0x1.01b2b29a4692cp-22"
+    ],
+    "polynomial": [
+      "-0x1.4b01191c6a822p-24",
+      "-0x1.4affe3a7662d1p-24"
+    ],
+    "contraction": [
+      "0x1.1f3a36d30fdfcp-4",
+      "0x1.1f3a36d38de9cp-4"
+    ],
+    "period": [
+      "0x1.75d6150a0ed23p+5",
+      "0x1.75d61dc90f103p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323ef58a5793cp-3",
+      "0x1.323ef58a5793ep-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.859946ba5d57bp-49",
+        "0x1.2a1796fbe14a2p-45"
+      ],
+      [
+        "0x1.bb0782af88f17p-50",
+        "0x1.088cf2036358cp-45"
+      ],
+      [
+        "0x1.663105904324dp-50",
+        "0x1.ebd5d52bc451cp-46"
+      ],
+      [
+        "0x1.8b2eb1c74a303p-50",
+        "0x1.d8852fad359f2p-46"
+      ],
+      [
+        "0x1.6e3c433e15f15p-50",
+        "0x1.d1117bb64b6a4p-46"
+      ],
+      [
+        "0x1.8c957090292f9p-50",
+        "0x1.e57eda4c6f82fp-46"
+      ],
+      [
+        "0x1.5dadef0bf28cbp-50",
+        "0x1.e75cedc8f6e3bp-46"
+      ],
+      [
+        "0x1.58b6b29d71499p-50",
+        "0x1.08f3339094f98p-45"
+      ],
+      [
+        "0x1.9f53d4cde5e67p-50",
+        "0x1.34df5b4272919p-45"
+      ],
+      [
+        "0x1.8b1e1133feffep-49",
+        "0x1.a1fb65b9f5c81p-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393497d5bb70p+2",
+        "0x1.7393497d5bcddp+2"
+      ],
+      [
+        "0x1.a5863e1ae08a0p+0",
+        "0x1.a5863e1ae0a14p+0"
+      ],
+      [
+        "0x1.f39f5d3c54409p-1",
+        "0x1.f39f5d3c54593p-1"
+      ],
+      [
+        "0x1.7dac53dcce4f5p-1",
+        "0x1.7dac53dcce641p-1"
+      ],
+      [
+        "0x1.52db435e7665ap-1",
+        "0x1.52db435e7678fp-1"
+      ],
+      [
+        "0x1.52db435e76660p-1",
+        "0x1.52db435e7679cp-1"
+      ],
+      [
+        "0x1.7dac53dcce4f7p-1",
+        "0x1.7dac53dcce649p-1"
+      ],
+      [
+        "0x1.f39f5d3c54408p-1",
+        "0x1.f39f5d3c545a4p-1"
+      ],
+      [
+        "0x1.a5863e1ae08a9p+0",
+        "0x1.a5863e1ae0a42p+0"
+      ],
+      [
+        "0x1.7393497d5bb68p+2",
+        "0x1.7393497d5bd2cp+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.760a3c6c485efp-20",
+      "0x1.760a3c6c487b2p-20"
+    ],
+    "gerror": [
+      "0x1.32c84901cdf92p-48",
+      "0x1.399f8b854766fp-44"
+    ],
+    "gperror": [
+      "0x1.628ce3db78cd1p-45",
+      "0x1.4d3350ae1d152p-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0a32d5702p-4",
+      "0x1.1ebf0a32d5e43p-4"
+    ],
+    "Ztail": [
+      "0x1.1961114dcb2c8p-4",
+      "0x1.1961114dcb5d5p-4"
+    ],
+    "Zerrors": [
+      "0x1.1e4dc2dc2455dp-41",
+      "0x1.0d103e10c4396p-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.1e982f41b6982p-41",
+      "0x1.336f0d416521bp-37"
+    ],
+    "tailA": [
+      "0x1.fffbe28787b1dp-1",
+      "0x1.fffbe28787b1dp-1"
+    ],
+    "Anorm": [
+      "0x1.9d723f17e181cp+2",
+      "0x1.9d723f17e1855p+2"
+    ],
+    "AJnorm": [
+      "0x1.840ffbec61627p+1",
+      "0x1.840ffbec61659p+1"
+    ],
+    "APnorm": [
+      "0x1.9d723f17e181cp+2",
+      "0x1.9d723f17e1855p+2"
+    ],
+    "Lbar": [
+      "0x1.c952f39c77032p+1",
+      "0x1.c952f39c77a21p+1"
+    ],
+    "Lball": [
+      "0x1.eb138de2c605bp+2",
+      "0x1.eb138de2c65cdp+2"
+    ],
+    "W": [
+      "0x1.42e27731a41e4p+6",
+      "0x1.42e27731a46e7p+6"
+    ],
+    "Hbar": [
+      "0x1.25e4716d2ada4p+1",
+      "0x1.25e4716d2b453p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.e2a271c2c782bp-52"
+    ],
+    "D_exact_period": [
+      "0x1.b7da438f08837p-12",
+      "0x1.b7da438f0a89bp-12"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.b7da438f0a837p-12",
+      "0x1.b7da438f0a89bp-12"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.b799d6e261f1cp-12",
+      "0x1.b81ab03bb11b6p-12"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.b799d6e263f1cp-12",
+      "0x1.b81ab03bb11b6p-12"
+    ],
+    "waveform_part": [
+      "0x1.8b966a5b9a837p-12",
+      "0x1.8b966a5b9a89bp-12"
+    ]
+  },
+  "MG/step_2": {
+    "Y": [
+      "0x1.13402f6ec5a0ap-44",
+      "0x1.291a7236c45b9p-40"
+    ],
+    "Yfinite": [
+      "0x1.b9f1ef8ccf260p-49",
+      "0x1.77b2d609d770cp-43"
+    ],
+    "Ytail": [
+      "0x1.88d6816125b12p-57",
+      "0x1.88d6816126593p-57"
+    ],
+    "Yrem": [
+      "0x1.0564593e541e6p-44",
+      "0x1.f446a61491797p-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0ec9ae982p-4",
+      "0x1.1ebf0eca29f2dp-4"
+    ],
+    "Z2": [
+      "0x1.e972cdc5f1712p+7",
+      "0x1.e972cdc5f1edep+7"
+    ],
+    "C": [
+      "0x1.e972cdc5f1712p+8",
+      "0x1.e972cdc5f1edep+8"
+    ],
+    "r": [
+      "0x1.faa7ab552a550p-40",
+      "0x1.faa7ab552a553p-40"
+    ],
+    "polynomial": [
+      "-0x1.c5fb913e1aa45p-40",
+      "-0x1.5c2a43fc66c08p-41"
+    ],
+    "contraction": [
+      "0x1.1ebf0f06396fep-4",
+      "0x1.1ebf0f06b4caap-4"
+    ],
+    "period": [
+      "0x1.75d618e37ec24p+5",
+      "0x1.75d618e3830f1p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f14bfc8111p-3",
+      "0x1.323f14bfc8113p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.a1a7ac017f857p-49",
+        "0x1.2c6cf92b9b7b5p-45"
+      ],
+      [
+        "0x1.c2bb3c1de5170p-50",
+        "0x1.149ee468d04e1p-45"
+      ],
+      [
+        "0x1.6a2494ea2e39bp-50",
+        "0x1.00809fbaea768p-45"
+      ],
+      [
+        "0x1.7807b0414d8f3p-50",
+        "0x1.f64482725e9b1p-46"
+      ],
+      [
+        "0x1.4da6a5c8e366dp-50",
+        "0x1.d94595c37e920p-46"
+      ],
+      [
+        "0x1.652053435fa8ep-50",
+        "0x1.001319cc5ee8dp-45"
+      ],
+      [
+        "0x1.95c0d8d98abf7p-50",
+        "0x1.ea15713144bf8p-46"
+      ],
+      [
+        "0x1.7ebd8d609b487p-50",
+        "0x1.f49465b28c55dp-46"
+      ],
+      [
+        "0x1.f6bd536728450p-50",
+        "0x1.17b2b093e2f22p-45"
+      ],
+      [
+        "0x1.9a0fb30762601p-49",
+        "0x1.93d18d46dbca0p-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393490d91cc2p+2",
+        "0x1.7393490d91e30p+2"
+      ],
+      [
+        "0x1.a5863d7d109a0p+0",
+        "0x1.a5863d7d10b1dp+0"
+      ],
+      [
+        "0x1.f39f5c53f79d0p-1",
+        "0x1.f39f5c53f7b64p-1"
+      ],
+      [
+        "0x1.7dac531c4297cp-1",
+        "0x1.7dac531c42ad3p-1"
+      ],
+      [
+        "0x1.52db42a285f38p-1",
+        "0x1.52db42a286073p-1"
+      ],
+      [
+        "0x1.52db42a285f39p-1",
+        "0x1.52db42a286080p-1"
+      ],
+      [
+        "0x1.7dac531c42980p-1",
+        "0x1.7dac531c42ad3p-1"
+      ],
+      [
+        "0x1.f39f5c53f79cfp-1",
+        "0x1.f39f5c53f7b5dp-1"
+      ],
+      [
+        "0x1.a5863d7d109a5p+0",
+        "0x1.a5863d7d10b25p+0"
+      ],
+      [
+        "0x1.7393490d91cbcp+2",
+        "0x1.7393490d91e75p+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.6fb23e143c963p-37",
+      "0x1.6fb23e143cb15p-37"
+    ],
+    "gerror": [
+      "0x1.43b3544a38d36p-48",
+      "0x1.35c38cb639915p-44"
+    ],
+    "gperror": [
+      "0x1.76d275d6d7f19p-45",
+      "0x1.47d186eef1289p-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0ec9a522cp-4",
+      "0x1.1ebf0ec9a596fp-4"
+    ],
+    "Ztail": [
+      "0x1.19610fd6559f1p-4",
+      "0x1.19610fd655d01p-4"
+    ],
+    "Zerrors": [
+      "0x1.2eac5c9ae56f9p-41",
+      "0x1.08b7a035db29dp-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.2ef66af096823p-41",
+      "0x1.2f6cb8b8435afp-37"
+    ],
+    "tailA": [
+      "0x1.fffbe1cfefd57p-1",
+      "0x1.fffbe1cfefd57p-1"
+    ],
+    "Anorm": [
+      "0x1.9d7230c0c6ab6p+2",
+      "0x1.9d7230c0c6aebp+2"
+    ],
+    "AJnorm": [
+      "0x1.840fecc54a163p+1",
+      "0x1.840fecc54a199p+1"
+    ],
+    "APnorm": [
+      "0x1.9d7230c0c6ab6p+2",
+      "0x1.9d7230c0c6aebp+2"
+    ],
+    "Lbar": [
+      "0x1.c952f1c93c9b1p+1",
+      "0x1.c952f1c93d38bp+1"
+    ],
+    "Lball": [
+      "0x1.eb133b6af5301p+2",
+      "0x1.eb133b6af5868p+2"
+    ],
+    "W": [
+      "0x1.42e21f9999a39p+6",
+      "0x1.42e21f9999f30p+6"
+    ],
+    "Hbar": [
+      "0x1.25e463497b76bp+1",
+      "0x1.25e463497be0dp+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.e84edf22c782bp-52"
+    ],
+    "D_exact_period": [
+      "0x1.b7de2e0cd671ap-12",
+      "0x1.b7de2e0cd877fp-12"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.b7de2e0cd871ap-12",
+      "0x1.b7de2e0cd877fp-12"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.b7de2ded2bf6ep-12",
+      "0x1.b7de2e2c82f2bp-12"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.b7de2ded2df6ep-12",
+      "0x1.b7de2e2c82f2bp-12"
+    ],
+    "waveform_part": [
+      "0x1.8b929deef371ap-12",
+      "0x1.8b929deef377fp-12"
+    ]
+  },
+  "MG/step_3": {
+    "Y": [
+      "0x1.d848d9bbfd46ap-45",
+      "0x1.206b6d7318a9ap-40"
+    ],
+    "Yfinite": [
+      "0x1.f5c12cbdd4949p-57",
+      "0x1.356280bb744f2p-43"
+    ],
+    "Ytail": [
+      "0x1.76ea9ccefa440p-57",
+      "0x1.76ea9ccefae66p-57"
+    ],
+    "Yrem": [
+      "0x1.d8120eff6479cp-45",
+      "0x1.f37cc3ccb7702p-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0ec9ad5b1p-4",
+      "0x1.1ebf0eca2a784p-4"
+    ],
+    "Z2": [
+      "0x1.e972cdc5ee17dp+7",
+      "0x1.e972cdc5ee961p+7"
+    ],
+    "C": [
+      "0x1.e972cdc5ee17dp+8",
+      "0x1.e972cdc5ee961p+8"
+    ],
+    "r": [
+      "0x1.de81e8ece0de8p-40",
+      "0x1.de81e8ece0debp-40"
+    ],
+    "polynomial": [
+      "-0x1.ae3ffe0f1204cp-40",
+      "-0x1.392daed3954e9p-41"
+    ],
+    "contraction": [
+      "0x1.1ebf0f02db26dp-4",
+      "0x1.1ebf0f0358441p-4"
+    ],
+    "period": [
+      "0x1.75d618e37ee44p+5",
+      "0x1.75d618e382f42p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f14bfc8eefp-3",
+      "0x1.323f14bfc8ef1p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.6cb0eab094c49p-49",
+        "0x1.2b6b9ac2b7fdep-45"
+      ],
+      [
+        "0x1.bbbb1ec390059p-50",
+        "0x1.0bdb01172e797p-45"
+      ],
+      [
+        "0x1.6de15dac05453p-50",
+        "0x1.f0454b048c135p-46"
+      ],
+      [
+        "0x1.8898371a4d358p-50",
+        "0x1.d785c74866bbep-46"
+      ],
+      [
+        "0x1.8c8f5e130d379p-50",
+        "0x1.0296a39760899p-45"
+      ],
+      [
+        "0x1.620df3d14406fp-50",
+        "0x1.f818af1306a12p-46"
+      ],
+      [
+        "0x1.973c1ce92967bp-50",
+        "0x1.f9dfd3dec7522p-46"
+      ],
+      [
+        "0x1.645c09376482cp-50",
+        "0x1.e21385c5c603dp-46"
+      ],
+      [
+        "0x1.bbfcadc395472p-50",
+        "0x1.0c920d6d85bb6p-45"
+      ],
+      [
+        "0x1.6983510437616p-49",
+        "0x1.9aa952552fb76p-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393490d91c89p+2",
+        "0x1.7393490d91df9p+2"
+      ],
+      [
+        "0x1.a5863d7d1096dp+0",
+        "0x1.a5863d7d10ae2p+0"
+      ],
+      [
+        "0x1.f39f5c53f7990p-1",
+        "0x1.f39f5c53f7b1cp-1"
+      ],
+      [
+        "0x1.7dac531c42952p-1",
+        "0x1.7dac531c42a9bp-1"
+      ],
+      [
+        "0x1.52db42a285f1ap-1",
+        "0x1.52db42a286062p-1"
+      ],
+      [
+        "0x1.52db42a285f1cp-1",
+        "0x1.52db42a28605fp-1"
+      ],
+      [
+        "0x1.7dac531c42957p-1",
+        "0x1.7dac531c42aaep-1"
+      ],
+      [
+        "0x1.f39f5c53f798cp-1",
+        "0x1.f39f5c53f7b12p-1"
+      ],
+      [
+        "0x1.a5863d7d10970p+0",
+        "0x1.a5863d7d10ae6p+0"
+      ],
+      [
+        "0x1.7393490d91c81p+2",
+        "0x1.7393490d91e42p+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.5b44c8da39353p-37",
+      "0x1.5b44c8da394f2p-37"
+    ],
+    "gerror": [
+      "0x1.244ca957167f2p-48",
+      "0x1.35468bc4b6760p-44"
+    ],
+    "gperror": [
+      "0x1.4adc82fde9cc7p-45",
+      "0x1.496e17f645703p-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0ec9a501bp-4",
+      "0x1.1ebf0ec9a575dp-4"
+    ],
+    "Ztail": [
+      "0x1.19610fd655a5fp-4",
+      "0x1.19610fd655d6ep-4"
+    ],
+    "Zerrors": [
+      "0x1.0b2caa443b28ep-41",
+      "0x1.0a04c735d863ep-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.0b731b088555ep-41",
+      "0x1.3086f4fac07e4p-37"
+    ],
+    "tailA": [
+      "0x1.fffbe1cfefda5p-1",
+      "0x1.fffbe1cfefda5p-1"
+    ],
+    "Anorm": [
+      "0x1.9d7230c0c6f1cp+2",
+      "0x1.9d7230c0c6f53p+2"
+    ],
+    "AJnorm": [
+      "0x1.840fecc54a503p+1",
+      "0x1.840fecc54a539p+1"
+    ],
+    "APnorm": [
+      "0x1.9d7230c0c6f1cp+2",
+      "0x1.9d7230c0c6f53p+2"
+    ],
+    "Lbar": [
+      "0x1.c952f1c93ca19p+1",
+      "0x1.c952f1c93d401p+1"
+    ],
+    "Lball": [
+      "0x1.eb133b6af2eebp+2",
+      "0x1.eb133b6af345fp+2"
+    ],
+    "W": [
+      "0x1.42e21f99973dcp+6",
+      "0x1.42e21f99978e3p+6"
+    ],
+    "Hbar": [
+      "0x1.25e463497b75ap+1",
+      "0x1.25e463497be05p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.01c2496781fc9p-51"
+    ],
+    "D_exact_period": [
+      "0x1.b7de2e0cb4ad1p-12",
+      "0x1.b7de2e0cb6b36p-12"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.b7de2e0cb6ad1p-12",
+      "0x1.b7de2e0cb6b36p-12"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.b7de2deecc8e8p-12",
+      "0x1.b7de2e2a9ed1fp-12"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.b7de2deece8e8p-12",
+      "0x1.b7de2e2a9ed1fp-12"
+    ],
+    "waveform_part": [
+      "0x1.8b929def05ad1p-12",
+      "0x1.8b929def05b36p-12"
+    ]
+  },
+  "MG/step_4": {
+    "Y": [
+      "0x1.dd74285bafb8cp-45",
+      "0x1.1eb66dab8fde2p-40"
+    ],
+    "Yfinite": [
+      "0x1.856e09e61af5bp-57",
+      "0x1.34cfeb1b4372ep-43"
+    ],
+    "Ytail": [
+      "0x1.6c80dd1e6318dp-57",
+      "0x1.6c80dd1e63b45p-57"
+    ],
+    "Yrem": [
+      "0x1.dd45096d3f70ep-45",
+      "0x1.f037740f71c0dp-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0ec9ad7d1p-4",
+      "0x1.1ebf0eca299fdp-4"
+    ],
+    "Z2": [
+      "0x1.e972cdc5ee178p+7",
+      "0x1.e972cdc5ee952p+7"
+    ],
+    "C": [
+      "0x1.e972cdc5ee178p+8",
+      "0x1.e972cdc5ee952p+8"
+    ],
+    "r": [
+      "0x1.de81e8ece0de8p-40",
+      "0x1.de81e8ece0debp-40"
+    ],
+    "polynomial": [
+      "-0x1.ae16a39a146d4p-40",
+      "-0x1.3c97ae62a7183p-41"
+    ],
+    "contraction": [
+      "0x1.1ebf0f02db48dp-4",
+      "0x1.1ebf0f03576bap-4"
+    ],
+    "period": [
+      "0x1.75d618e37ee43p+5",
+      "0x1.75d618e382f40p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f14bfc8eefp-3",
+      "0x1.323f14bfc8ef1p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.6a571a905aeacp-49",
+        "0x1.2c6e10a409f18p-45"
+      ],
+      [
+        "0x1.cc01c9be70920p-50",
+        "0x1.0e0a35d83a19bp-45"
+      ],
+      [
+        "0x1.73f8870c489dfp-50",
+        "0x1.f99af3f51bc5dp-46"
+      ],
+      [
+        "0x1.93500ede705b6p-50",
+        "0x1.dc59b0c67f920p-46"
+      ],
+      [
+        "0x1.70cc346ca45aep-50",
+        "0x1.ef6efbb27e48fp-46"
+      ],
+      [
+        "0x1.6540909008f48p-50",
+        "0x1.e865b9f172becp-46"
+      ],
+      [
+        "0x1.953666043c30bp-50",
+        "0x1.e1ca84c5c3e44p-46"
+      ],
+      [
+        "0x1.59534dd7e72f1p-50",
+        "0x1.e91269350aa20p-46"
+      ],
+      [
+        "0x1.af709b53d11a4p-50",
+        "0x1.097ea26322f25p-45"
+      ],
+      [
+        "0x1.77ae90cfa6aa1p-49",
+        "0x1.94ed166c6fbeap-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393490d91c89p+2",
+        "0x1.7393490d91dfbp+2"
+      ],
+      [
+        "0x1.a5863d7d1096ep+0",
+        "0x1.a5863d7d10ae5p+0"
+      ],
+      [
+        "0x1.f39f5c53f7990p-1",
+        "0x1.f39f5c53f7b20p-1"
+      ],
+      [
+        "0x1.7dac531c42952p-1",
+        "0x1.7dac531c42a9ep-1"
+      ],
+      [
+        "0x1.52db42a285f1bp-1",
+        "0x1.52db42a28605cp-1"
+      ],
+      [
+        "0x1.52db42a285f1cp-1",
+        "0x1.52db42a28605ap-1"
+      ],
+      [
+        "0x1.7dac531c42957p-1",
+        "0x1.7dac531c42aa5p-1"
+      ],
+      [
+        "0x1.f39f5c53f798bp-1",
+        "0x1.f39f5c53f7b15p-1"
+      ],
+      [
+        "0x1.a5863d7d1096fp+0",
+        "0x1.a5863d7d10ae3p+0"
+      ],
+      [
+        "0x1.7393490d91c83p+2",
+        "0x1.7393490d91e3ep+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.5b44c8da39353p-37",
+      "0x1.5b44c8da394eep-37"
+    ],
+    "gerror": [
+      "0x1.2784c8d7f15bap-48",
+      "0x1.3340182d6dcbbp-44"
+    ],
+    "gperror": [
+      "0x1.4ff78b5ad0139p-45",
+      "0x1.4758355fa5e9fp-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0ec9a502bp-4",
+      "0x1.1ebf0ec9a574fp-4"
+    ],
+    "Ztail": [
+      "0x1.19610fd655a60p-4",
+      "0x1.19610fd655d70p-4"
+    ],
+    "Zerrors": [
+      "0x1.0f4c1c047c801p-41",
+      "0x1.0855a8dd0ee9fp-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.0f950f3a810b0p-41",
+      "0x1.2ef15c046a8a3p-37"
+    ],
+    "tailA": [
+      "0x1.fffbe1cfefda3p-1",
+      "0x1.fffbe1cfefda3p-1"
+    ],
+    "Anorm": [
+      "0x1.9d7230c0c6f18p+2",
+      "0x1.9d7230c0c6f50p+2"
+    ],
+    "AJnorm": [
+      "0x1.840fecc54a4fbp+1",
+      "0x1.840fecc54a52fp+1"
+    ],
+    "APnorm": [
+      "0x1.9d7230c0c6f18p+2",
+      "0x1.9d7230c0c6f50p+2"
+    ],
+    "Lbar": [
+      "0x1.c952f1c93ca1ep+1",
+      "0x1.c952f1c93d3fep+1"
+    ],
+    "Lball": [
+      "0x1.eb133b6af2eeep+2",
+      "0x1.eb133b6af345cp+2"
+    ],
+    "W": [
+      "0x1.42e21f99973dfp+6",
+      "0x1.42e21f99978e1p+6"
+    ],
+    "Hbar": [
+      "0x1.25e463497b75bp+1",
+      "0x1.25e463497be03p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.f3dc211c03c17p-52"
+    ],
+    "D_exact_period": [
+      "0x1.b7de2e0cb5712p-12",
+      "0x1.b7de2e0cb7776p-12"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.b7de2e0cb7712p-12",
+      "0x1.b7de2e0cb7776p-12"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.b7de2deecd529p-12",
+      "0x1.b7de2e2a9f95fp-12"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.b7de2deecf529p-12",
+      "0x1.b7de2e2a9f95fp-12"
+    ],
+    "waveform_part": [
+      "0x1.8b929def05712p-12",
+      "0x1.8b929def05776p-12"
+    ]
+  },
+  "MG/cubic_0": {
+    "Y": [
+      "0x1.86497444b28f3p-8",
+      "0x1.864974458d593p-8"
+    ],
+    "Yfinite": [
+      "0x1.86497444a3cb9p-8",
+      "0x1.86497444ea30dp-8"
+    ],
+    "Ytail": [
+      "0x1.5c43df07b052cp-57",
+      "0x1.5c43df07b0e9bp-57"
+    ],
+    "Yrem": [
+      "0x1.d869352c470ecp-45",
+      "0x1.4645ed64acfb0p-41"
+    ],
+    "Z0": [
+      "0x1.1e88c9935425fp-4",
+      "0x1.1e88c993a7737p-4"
+    ],
+    "Z2": [
+      "0x1.e416bea9f1aeep+7",
+      "0x1.e416bea9f2187p+7"
+    ],
+    "C": [
+      "0x1.e416bea9f1aeep+8",
+      "0x1.e416bea9f2187p+8"
+    ],
+    "r": [
+      "0x1.4f8b588e368efp-13",
+      "0x1.4f8b588e368f1p-13"
+    ],
+    "polynomial": [
+      "0x1.7cf0d70cae9f2p-8",
+      "0x1.7cf0d70d899fep-8"
+    ],
+    "contraction": [
+      "0x1.2de4b59d53ca4p-3",
+      "0x1.2de4b59d7d93cp-3"
+    ],
+    "period": [
+      "0x1.75c7ff29c1218p+5",
+      "0x1.75dec59055cd5p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.3284900a6d7d9p-3",
+      "0x1.3284900a6d7dbp-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.7e089ed7b121cp-49",
+        "0x1.45e7e1faf512ap-46"
+      ],
+      [
+        "0x1.9c3e2936086b5p-50",
+        "0x1.1b8919b1af53ap-46"
+      ],
+      [
+        "0x1.8ca60294021f0p-50",
+        "0x1.12dad53ebc7e7p-46"
+      ],
+      [
+        "0x1.9d3a0c8745694p-50",
+        "0x1.2fad8efa37e87p-46"
+      ],
+      [
+        "0x1.47a0dc074839fp-50",
+        "0x1.0f80dd6fa325cp-46"
+      ],
+      [
+        "0x1.5aacb90c1740ep-50",
+        "0x1.27e044c47e63dp-46"
+      ],
+      [
+        "0x1.a41b5cc398728p-50",
+        "0x1.2989a234f80d7p-46"
+      ],
+      [
+        "0x1.6888cd1c23dc5p-50",
+        "0x1.23f9559e479dfp-46"
+      ],
+      [
+        "0x1.c745e65066dd6p-50",
+        "0x1.47bb130696a83p-46"
+      ],
+      [
+        "0x1.719135a47c357p-49",
+        "0x1.574d78d9ec78ep-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7452f81365ba7p+2",
+        "0x1.7452f81365cb3p+2"
+      ],
+      [
+        "0x1.a63dbb486229fp+0",
+        "0x1.a63dbb48623aep+0"
+      ],
+      [
+        "0x1.f47a40e9dd41cp-1",
+        "0x1.f47a40e9dd53cp-1"
+      ],
+      [
+        "0x1.7e420e445bb13p-1",
+        "0x1.7e420e445bc21p-1"
+      ],
+      [
+        "0x1.53579a4829251p-1",
+        "0x1.53579a4829349p-1"
+      ],
+      [
+        "0x1.53579a4829252p-1",
+        "0x1.53579a4829350p-1"
+      ],
+      [
+        "0x1.7e420e445bb12p-1",
+        "0x1.7e420e445bc1cp-1"
+      ],
+      [
+        "0x1.f47a40e9dd416p-1",
+        "0x1.f47a40e9dd53ep-1"
+      ],
+      [
+        "0x1.a63dbb48622a7p+0",
+        "0x1.a63dbb48623c8p+0"
+      ],
+      [
+        "0x1.7452f81365ba6p+2",
+        "0x1.7452f81365d35p+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.e8033c796f4cdp-11",
+      "0x1.e8033c796f6dbp-11"
+    ],
+    "gerror": [
+      "0x1.2ba05c139dcfbp-48",
+      "0x1.9de08cca7fb83p-45"
+    ],
+    "gperror": [
+      "0x1.56f4af3a4c71ep-45",
+      "0x1.cf5331ee5a839p-42"
+    ],
+    "Zfinite": [
+      "0x1.1e88c9934bb31p-4",
+      "0x1.1e88c9934c232p-4"
+    ],
+    "Ztail": [
+      "0x1.190a25c13c7ccp-4",
+      "0x1.190a25c13caccp-4"
+    ],
+    "Zerrors": [
+      "0x1.0e5d0da45f738p-41",
+      "0x1.6d4128c3de842p-38"
+    ],
+    "finite_inverse_defect": [
+      "0x1.0ea774a2328a0p-41",
+      "0x1.b8f01ac91f560p-38"
+    ],
+    "tailA": [
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0"
+    ],
+    "Anorm": [
+      "0x1.93a06d5cc3425p+2",
+      "0x1.93a06d5cc3457p+2"
+    ],
+    "AJnorm": [
+      "0x1.7c79277606aabp+1",
+      "0x1.7c79277606ad8p+1"
+    ],
+    "APnorm": [
+      "0x1.93a06d5cc3425p+2",
+      "0x1.93a06d5cc3457p+2"
+    ],
+    "Lbar": [
+      "0x1.c8c282e71abb7p+1",
+      "0x1.c8c282e71b416p+1"
+    ],
+    "Lball": [
+      "0x1.edd8a36aab4c1p+2",
+      "0x1.edd8a36aab971p+2"
+    ],
+    "W": [
+      "0x1.45b7a4d21e672p+6",
+      "0x1.45b7a4d21eabbp+6"
+    ],
+    "Hbar": [
+      "0x1.271c1a1e14dadp+1",
+      "0x1.271c1a1e15341p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.eca2750a345dcp-52"
+    ],
+    "D_exact_period": [
+      "0x0.0p+0",
+      "0x1.0000000000000p-51"
+    ],
+    "D_dyadic_frequency": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "waveform_part": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ]
+  },
+  "MG/cubic_1": {
+    "Y": [
+      "0x1.7bad9a9fc5b69p-14",
+      "0x1.7bad9aeb48874p-14"
+    ],
+    "Yfinite": [
+      "0x1.7bad9a9c49861p-14",
+      "0x1.7bad9aae2f8dcp-14"
+    ],
+    "Ytail": [
+      "0x1.3ffc7fc865893p-57",
+      "0x1.3ffc7fc866142p-57"
+    ],
+    "Yrem": [
+      "0x1.be04dc3d8a294p-45",
+      "0x1.e8c681fc68c22p-41"
+    ],
+    "Z0": [
+      "0x1.1edef660a1f95p-4",
+      "0x1.1edef6611b27bp-4"
+    ],
+    "Z2": [
+      "0x1.ea73fcea3bfd2p+7",
+      "0x1.ea73fcea3c78ep+7"
+    ],
+    "C": [
+      "0x1.ea73fcea3bfd2p+8",
+      "0x1.ea73fcea3c78ep+8"
+    ],
+    "r": [
+      "0x1.4f8b588e368efp-13",
+      "0x1.4f8b588e368f1p-13"
+    ],
+    "polynomial": [
+      "-0x1.b4283994a716ap-15",
+      "-0x1.b42838fd79b19p-15"
+    ],
+    "contraction": [
+      "0x1.3025aad69bdbap-3",
+      "0x1.3025aad6d89b7p-3"
+    ],
+    "period": [
+      "0x1.75c7bb65524a5p+5",
+      "0x1.75de81c3a495dp+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.31ed3dccd663cp-3",
+      "0x1.31ed3dccd663ep-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.4f2fa49ec3e96p-49",
+        "0x1.2b3215b2186d7p-45"
+      ],
+      [
+        "0x1.a74bd3fdada5fp-50",
+        "0x1.0953cca3cc5bbp-45"
+      ],
+      [
+        "0x1.47f004f2ebb3fp-50",
+        "0x1.e62f21d5dec76p-46"
+      ],
+      [
+        "0x1.650bc3771319bp-50",
+        "0x1.fa3595721ec5fp-46"
+      ],
+      [
+        "0x1.7600bc5d69719p-50",
+        "0x1.d15907803b652p-46"
+      ],
+      [
+        "0x1.9088c5dcb51dcp-50",
+        "0x1.ed9313185cb12p-46"
+      ],
+      [
+        "0x1.646fca5ef63e2p-50",
+        "0x1.d84899d739a8cp-46"
+      ],
+      [
+        "0x1.645cd0cce38d8p-50",
+        "0x1.f5dbe7ccab347p-46"
+      ],
+      [
+        "0x1.c3d73bcd59abbp-50",
+        "0x1.2aa61ddfdb993p-45"
+      ],
+      [
+        "0x1.583ff6a1a81d9p-49",
+        "0x1.7e81b33098f96p-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.739586f40c488p+2",
+        "0x1.739586f40c5f9p+2"
+      ],
+      [
+        "0x1.a587f46103e5ap+0",
+        "0x1.a587f46103fcep+0"
+      ],
+      [
+        "0x1.f3a1127a2b409p-1",
+        "0x1.f3a1127a2b593p-1"
+      ],
+      [
+        "0x1.7dad67ac6dffap-1",
+        "0x1.7dad67ac6e153p-1"
+      ],
+      [
+        "0x1.52dc210870006p-1",
+        "0x1.52dc21087013cp-1"
+      ],
+      [
+        "0x1.52dc210870001p-1",
+        "0x1.52dc21087013fp-1"
+      ],
+      [
+        "0x1.7dad67ac6dffcp-1",
+        "0x1.7dad67ac6e149p-1"
+      ],
+      [
+        "0x1.f3a1127a2b40ap-1",
+        "0x1.f3a1127a2b599p-1"
+      ],
+      [
+        "0x1.a587f46103e5cp+0",
+        "0x1.a587f46103feap+0"
+      ],
+      [
+        "0x1.739586f40c480p+2",
+        "0x1.739586f40c62dp+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.e70aee53751b4p-11",
+      "0x1.e70aee53753e0p-11"
+    ],
+    "gerror": [
+      "0x1.141267b229f50p-48",
+      "0x1.2e896bb6fc5bdp-44"
+    ],
+    "gperror": [
+      "0x1.368ec4487439bp-45",
+      "0x1.3e50ab4a87783p-41"
+    ],
+    "Zfinite": [
+      "0x1.1edef6609a227p-4",
+      "0x1.1edef6609a969p-4"
+    ],
+    "Ztail": [
+      "0x1.195ef5b414eedp-4",
+      "0x1.195ef5b4151fdp-4"
+    ],
+    "Zerrors": [
+      "0x1.f5bbdf77cbce1p-42",
+      "0x1.012223712960cp-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.f65fc64151f1fp-42",
+      "0x1.279f5266e3079p-37"
+    ],
+    "tailA": [
+      "0x1.ffffa3298bc07p-1",
+      "0x1.ffffa3298bc07p-1"
+    ],
+    "Anorm": [
+      "0x1.9d974dfac0278p+2",
+      "0x1.9d974dfac02b0p+2"
+    ],
+    "AJnorm": [
+      "0x1.83c603301da5cp+1",
+      "0x1.83c603301da8fp+1"
+    ],
+    "APnorm": [
+      "0x1.9d974dfac0278p+2",
+      "0x1.9d974dfac02b0p+2"
+    ],
+    "Lbar": [
+      "0x1.c9532ee234e8dp+1",
+      "0x1.c9532ee23584fp+1"
+    ],
+    "Lball": [
+      "0x1.ebecc80511f6dp+2",
+      "0x1.ebecc805124cep+2"
+    ],
+    "W": [
+      "0x1.43c97478597b3p+6",
+      "0x1.43c9747859ca3p+6"
+    ],
+    "Hbar": [
+      "0x1.25e837b4ba412p+1",
+      "0x1.25e837b4baaa8p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.0b0550d0e42d2p-51"
+    ],
+    "D_exact_period": [
+      "0x1.86497444c64f2p-8",
+      "0x1.86497444c674bp-8"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.86497444c66f2p-8",
+      "0x1.86497444c674bp-8"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.7bcd1980549aap-8",
+      "0x1.90c5cf0938293p-8"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.7bcd198054baap-8",
+      "0x1.90c5cf0938293p-8"
+    ],
+    "waveform_part": [
+      "0x1.860b09c233df2p-8",
+      "0x1.860b09c233e4bp-8"
+    ]
+  },
+  "MG/cubic_2": {
+    "Y": [
+      "0x1.5a5f8d6928242p-26",
+      "0x1.5a645c27537c1p-26"
+    ],
+    "Yfinite": [
+      "0x1.5a5f5593fd470p-26",
+      "0x1.5a6073fe52974p-26"
+    ],
+    "Ytail": [
+      "0x1.534e4470836fdp-57",
+      "0x1.534e447084007p-57"
+    ],
+    "Yrem": [
+      "0x1.be94220fd7b52p-45",
+      "0x1.f4132d2382691p-41"
+    ],
+    "Z0": [
+      "0x1.1ebf10205b8e0p-4",
+      "0x1.1ebf1020d8a4bp-4"
+    ],
+    "Z2": [
+      "0x1.e940cca6fcd7bp+7",
+      "0x1.e940cca6fd55bp+7"
+    ],
+    "C": [
+      "0x1.e940cca6fcd7bp+8",
+      "0x1.e940cca6fd55bp+8"
+    ],
+    "r": [
+      "0x1.1b77c47680d47p-25",
+      "0x1.1b77c47680d4ap-25"
+    ],
+    "polynomial": [
+      "-0x1.69bcc7bab2f71p-27",
+      "-0x1.69b32a3e39a55p-27"
+    ],
+    "contraction": [
+      "0x1.1ecffe1c922c8p-4",
+      "0x1.1ecffe1d0f435p-4"
+    ],
+    "period": [
+      "0x1.75d618263f31fp+5",
+      "0x1.75d6195a1c067p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f1052fb91bp-3",
+      "0x1.323f1052fb91dp-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.5b7fca322be32p-49",
+        "0x1.28155787833fep-45"
+      ],
+      [
+        "0x1.efd70dc850196p-50",
+        "0x1.1763b8dcff21dp-45"
+      ],
+      [
+        "0x1.6a3528b0998c5p-50",
+        "0x1.046e8c3a2f4a5p-45"
+      ],
+      [
+        "0x1.8c978b0defde2p-50",
+        "0x1.ec65e91a43018p-46"
+      ],
+      [
+        "0x1.4acbfc0c3cd4fp-50",
+        "0x1.e22b583648d8bp-46"
+      ],
+      [
+        "0x1.62ff40571b875p-50",
+        "0x1.f2a2051fcf622p-46"
+      ],
+      [
+        "0x1.a2e68e58d4501p-50",
+        "0x1.fc55d7bc4b117p-46"
+      ],
+      [
+        "0x1.46ae5a3396f79p-50",
+        "0x1.f589431c4074dp-46"
+      ],
+      [
+        "0x1.cb5e9378f9344p-50",
+        "0x1.0ca8b62d4baacp-45"
+      ],
+      [
+        "0x1.3f9abfa2d56aap-49",
+        "0x1.9855fd3f6ffadp-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393492f06849p+2",
+        "0x1.7393492f069b8p+2"
+      ],
+      [
+        "0x1.a5863d9793eefp+0",
+        "0x1.a5863d979406dp+0"
+      ],
+      [
+        "0x1.f39f5c74675d8p-1",
+        "0x1.f39f5c7467771p-1"
+      ],
+      [
+        "0x1.7dac5332d4407p-1",
+        "0x1.7dac5332d455cp-1"
+      ],
+      [
+        "0x1.52db42b4c5912p-1",
+        "0x1.52db42b4c5a50p-1"
+      ],
+      [
+        "0x1.52db42b4c590ep-1",
+        "0x1.52db42b4c5a50p-1"
+      ],
+      [
+        "0x1.7dac5332d4406p-1",
+        "0x1.7dac5332d455fp-1"
+      ],
+      [
+        "0x1.f39f5c74675d8p-1",
+        "0x1.f39f5c7467767p-1"
+      ],
+      [
+        "0x1.a5863d9793eefp+0",
+        "0x1.a5863d9794067p+0"
+      ],
+      [
+        "0x1.7393492f06841p+2",
+        "0x1.7393492f06a03p+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.9b71a886c5fa4p-23",
+      "0x1.9b71a886c6193p-23"
+    ],
+    "gerror": [
+      "0x1.1453b9e78f57ap-48",
+      "0x1.356dbbefc6c40p-44"
+    ],
+    "gperror": [
+      "0x1.32525233e182dp-45",
+      "0x1.47a449a63892fp-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf102053d1dp-4",
+      "0x1.1ebf102054441p-4"
+    ],
+    "Ztail": [
+      "0x1.19610f9734c7dp-4",
+      "0x1.19610f9734f8cp-4"
+    ],
+    "Zerrors": [
+      "0x1.ef0db0cea57aap-42",
+      "0x1.08c13825dbf37p-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.efa2f8a6f7795p-42",
+      "0x1.2f169adaa5e99p-37"
+    ],
+    "tailA": [
+      "0x1.0001dbc2fb174p+0",
+      "0x1.0001dbc2fb174p+0"
+    ],
+    "Anorm": [
+      "0x1.9dba44d8bff29p+2",
+      "0x1.9dba44d8bff5fp+2"
+    ],
+    "AJnorm": [
+      "0x1.83e838a394d03p+1",
+      "0x1.83e838a394d3ap+1"
+    ],
+    "APnorm": [
+      "0x1.9dba44d8bff29p+2",
+      "0x1.9dba44d8bff5fp+2"
+    ],
+    "Lbar": [
+      "0x1.c952f18b0e4c6p+1",
+      "0x1.c952f18b0eeacp+1"
+    ],
+    "Lball": [
+      "0x1.eb1346ec1ca1cp+2",
+      "0x1.eb1346ec1cf8dp+2"
+    ],
+    "W": [
+      "0x1.42e22bd2ac68ap+6",
+      "0x1.42e22bd2acb8ep+6"
+    ],
+    "Hbar": [
+      "0x1.25e46392317c3p+1",
+      "0x1.25e4639231e6dp+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.f09f42dca381ep-52"
+    ],
+    "D_exact_period": [
+      "0x1.8b75de5342fa6p-8",
+      "0x1.8b75de5343200p-8"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.8b75de5342fa6p-8",
+      "0x1.8b75de5343000p-8"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.8b75509760bf1p-8",
+      "0x1.8b766c0f255b5p-8"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.8b75509760bf1p-8",
+      "0x1.8b766c0f253b5p-8"
+    ],
+    "waveform_part": [
+      "0x1.88f62a94b9ba6p-8",
+      "0x1.88f62a94b9c00p-8"
+    ]
+  },
+  "MG/cubic_3": {
+    "Y": [
+      "0x1.d7d645fea47d6p-45",
+      "0x1.21a8b16fc837dp-40"
+    ],
+    "Yfinite": [
+      "0x1.c864dbfb2232fp-57",
+      "0x1.3556ad0a2c541p-43"
+    ],
+    "Ytail": [
+      "0x1.731eed391e8d5p-57",
+      "0x1.731eed391f2acp-57"
+    ],
+    "Yrem": [
+      "0x1.d7a28dc211396p-45",
+      "0x1.f5fa447e18211p-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0ec9ad6b5p-4",
+      "0x1.1ebf0eca2b7bdp-4"
+    ],
+    "Z2": [
+      "0x1.e940bb3185118p+7",
+      "0x1.e940bb31858f5p+7"
+    ],
+    "C": [
+      "0x1.e940bb3185118p+8",
+      "0x1.e940bb31858f5p+8"
+    ],
+    "r": [
+      "0x1.de81e8ece0de8p-40",
+      "0x1.de81e8ece0debp-40"
+    ],
+    "polynomial": [
+      "-0x1.ae4392acfd20bp-40",
+      "-0x1.36b326da36a48p-41"
+    ],
+    "contraction": [
+      "0x1.1ebf0f02d55d9p-4",
+      "0x1.1ebf0f03536e2p-4"
+    ],
+    "period": [
+      "0x1.75d618e37ee43p+5",
+      "0x1.75d618e382f3fp+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f14bfc8eefp-3",
+      "0x1.323f14bfc8ef1p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.69365294993ffp-49",
+        "0x1.2bc1894d13d13p-45"
+      ],
+      [
+        "0x1.edacdc9559a85p-50",
+        "0x1.14bcf77d0aa0dp-45"
+      ],
+      [
+        "0x1.418889cea9ea1p-50",
+        "0x1.f24a64fe37f6cp-46"
+      ],
+      [
+        "0x1.5831285faad55p-50",
+        "0x1.e02582644a47bp-46"
+      ],
+      [
+        "0x1.4ed276ccf9248p-50",
+        "0x1.ddc337cb7a759p-46"
+      ],
+      [
+        "0x1.6dc8db78e81cep-50",
+        "0x1.ece0d70194e18p-46"
+      ],
+      [
+        "0x1.8123575e70c73p-50",
+        "0x1.f47e99bb8a1f5p-46"
+      ],
+      [
+        "0x1.5ded87ba55532p-50",
+        "0x1.da951b67e44cdp-46"
+      ],
+      [
+        "0x1.a9764e0887c82p-50",
+        "0x1.0d0f84170509ap-45"
+      ],
+      [
+        "0x1.7290fa2a6f400p-49",
+        "0x1.9f635a20b0c05p-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393490d91c8cp+2",
+        "0x1.7393490d91dfbp+2"
+      ],
+      [
+        "0x1.a5863d7d1096ep+0",
+        "0x1.a5863d7d10aebp+0"
+      ],
+      [
+        "0x1.f39f5c53f7990p-1",
+        "0x1.f39f5c53f7b1ep-1"
+      ],
+      [
+        "0x1.7dac531c42951p-1",
+        "0x1.7dac531c42a9fp-1"
+      ],
+      [
+        "0x1.52db42a285f1bp-1",
+        "0x1.52db42a286056p-1"
+      ],
+      [
+        "0x1.52db42a285f1cp-1",
+        "0x1.52db42a28605cp-1"
+      ],
+      [
+        "0x1.7dac531c42957p-1",
+        "0x1.7dac531c42aaep-1"
+      ],
+      [
+        "0x1.f39f5c53f798dp-1",
+        "0x1.f39f5c53f7b10p-1"
+      ],
+      [
+        "0x1.a5863d7d10971p+0",
+        "0x1.a5863d7d10ae9p+0"
+      ],
+      [
+        "0x1.7393490d91c84p+2",
+        "0x1.7393490d91e46p+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.5b44c8da39356p-37",
+      "0x1.5b44c8da394f6p-37"
+    ],
+    "gerror": [
+      "0x1.23d4bd21a02b1p-48",
+      "0x1.369b1ff68ec07p-44"
+    ],
+    "gperror": [
+      "0x1.4d0d0b448277fp-45",
+      "0x1.4bb8671ae5568p-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0ec9a5025p-4",
+      "0x1.1ebf0ec9a5755p-4"
+    ],
+    "Ztail": [
+      "0x1.19610fd655a61p-4",
+      "0x1.19610fd655d70p-4"
+    ],
+    "Zerrors": [
+      "0x1.0d20310425359p-41",
+      "0x1.0c0ceeaa3600bp-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.0d67445accd96p-41",
+      "0x1.3238bb853c0e9p-37"
+    ],
+    "tailA": [
+      "0x1.0001dbdb2c0d5p+0",
+      "0x1.0001dbdb2c0d5p+0"
+    ],
+    "Anorm": [
+      "0x1.9dba463cbb915p+2",
+      "0x1.9dba463cbb94ep+2"
+    ],
+    "AJnorm": [
+      "0x1.83e8397b2b41dp+1",
+      "0x1.83e8397b2b44fp+1"
+    ],
+    "APnorm": [
+      "0x1.9dba463cbb915p+2",
+      "0x1.9dba463cbb94ep+2"
+    ],
+    "Lbar": [
+      "0x1.c952f1c93ca21p+1",
+      "0x1.c952f1c93d412p+1"
+    ],
+    "Lball": [
+      "0x1.eb133b6af2ef2p+2",
+      "0x1.eb133b6af3466p+2"
+    ],
+    "W": [
+      "0x1.42e21f99973e4p+6",
+      "0x1.42e21f99978eap+6"
+    ],
+    "Hbar": [
+      "0x1.25e463497b765p+1",
+      "0x1.25e463497be17p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.1c2b407a08a19p-51"
+    ],
+    "D_exact_period": [
+      "0x1.8b7618dc449f9p-8",
+      "0x1.8b7618dc44c50p-8"
+    ],
+    "D_dyadic_frequency": [
+      "0x1.8b7618dc449f9p-8",
+      "0x1.8b7618dc44a50p-8"
+    ],
+    "approximation_error_exact_period": [
+      "0x1.8b7618da661dap-8",
+      "0x1.8b7618de2346fp-8"
+    ],
+    "approximation_error_dyadic_frequency": [
+      "0x1.8b7618da661dap-8",
+      "0x1.8b7618de2326fp-8"
+    ],
+    "waveform_part": [
+      "0x1.88f6449700df9p-8",
+      "0x1.88f6449700e50p-8"
+    ]
+  },
+  "MG/cubic_aligned": {
+    "Y": [
+      "0x1.f2e220cbbeafep-45",
+      "0x1.230c710dfbeabp-40"
+    ],
+    "Yfinite": [
+      "0x1.c2b7f2e693d13p-57",
+      "0x1.3405ede35ea74p-43"
+    ],
+    "Ytail": [
+      "0x1.8ac5f206f380fp-57",
+      "0x1.8ac5f206f427dp-57"
+    ],
+    "Yrem": [
+      "0x1.f2ad48ed6fd77p-45",
+      "0x1.f915dbdd2e244p-41"
+    ],
+    "Z0": [
+      "0x1.1ebf0ec9adfb4p-4",
+      "0x1.1ebf0eca2c8cfp-4"
+    ],
+    "Z2": [
+      "0x1.e972cdc5ee188p+7",
+      "0x1.e972cdc5ee970p+7"
+    ],
+    "C": [
+      "0x1.e972cdc5ee188p+8",
+      "0x1.e972cdc5ee970p+8"
+    ],
+    "r": [
+      "0x1.de81e8ece0de8p-40",
+      "0x1.de81e8ece0debp-40"
+    ],
+    "polynomial": [
+      "-0x1.ad6b33d693e6dp-40",
+      "-0x1.33eba79dce501p-41"
+    ],
+    "contraction": [
+      "0x1.1ebf0f02dbc70p-4",
+      "0x1.1ebf0f035a58cp-4"
+    ],
+    "period": [
+      "0x1.75d618e37ee43p+5",
+      "0x1.75d618e382f40p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.323f14bfc8eefp-3",
+      "0x1.323f14bfc8ef1p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.8cd7ca68b5685p-49",
+        "0x1.2b1c2191d7cc4p-45"
+      ],
+      [
+        "0x1.cebbf3e806171p-50",
+        "0x1.0e5faac624089p-45"
+      ],
+      [
+        "0x1.6b46bcec553fbp-50",
+        "0x1.f4b8b7c8f85c6p-46"
+      ],
+      [
+        "0x1.6cbd2f131a099p-50",
+        "0x1.e5e3e6f004164p-46"
+      ],
+      [
+        "0x1.5b604139acf03p-50",
+        "0x1.e1f4d49740709p-46"
+      ],
+      [
+        "0x1.5c5346e7e10aap-50",
+        "0x1.f7b246d86042dp-46"
+      ],
+      [
+        "0x1.8d27a4b5746f9p-50",
+        "0x1.f96819d97a1d9p-46"
+      ],
+      [
+        "0x1.aa3de158a0d4bp-50",
+        "0x1.f2c118e2a0607p-46"
+      ],
+      [
+        "0x1.a4414e9c6e542p-50",
+        "0x1.061e3b945fe34p-45"
+      ],
+      [
+        "0x1.82a8f9e4b4f9cp-49",
+        "0x1.a75b3f824a257p-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.7393490d91c8ep+2",
+        "0x1.7393490d91dfbp+2"
+      ],
+      [
+        "0x1.a5863d7d1096dp+0",
+        "0x1.a5863d7d10ae6p+0"
+      ],
+      [
+        "0x1.f39f5c53f7992p-1",
+        "0x1.f39f5c53f7b20p-1"
+      ],
+      [
+        "0x1.7dac531c42952p-1",
+        "0x1.7dac531c42aa1p-1"
+      ],
+      [
+        "0x1.52db42a285f1ap-1",
+        "0x1.52db42a286056p-1"
+      ],
+      [
+        "0x1.52db42a285f1bp-1",
+        "0x1.52db42a28605fp-1"
+      ],
+      [
+        "0x1.7dac531c42957p-1",
+        "0x1.7dac531c42aafp-1"
+      ],
+      [
+        "0x1.f39f5c53f798fp-1",
+        "0x1.f39f5c53f7b1ap-1"
+      ],
+      [
+        "0x1.a5863d7d10971p+0",
+        "0x1.a5863d7d10ae3p+0"
+      ],
+      [
+        "0x1.7393490d91c87p+2",
+        "0x1.7393490d91e4dp+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.5b44c8da39358p-37",
+      "0x1.5b44c8da394fcp-37"
+    ],
+    "gerror": [
+      "0x1.34c39808115b7p-48",
+      "0x1.38bb61e1f7514p-44"
+    ],
+    "gperror": [
+      "0x1.634d0ddeca4d3p-45",
+      "0x1.4e9b8e3c2785dp-41"
+    ],
+    "Zfinite": [
+      "0x1.1ebf0ec9a503fp-4",
+      "0x1.1ebf0ec9a5724p-4"
+    ],
+    "Ztail": [
+      "0x1.19610fd655a5ep-4",
+      "0x1.19610fd655d5ep-4"
+    ],
+    "Zerrors": [
+      "0x1.1eeb346e6d132p-41",
+      "0x1.0e354713cdcd1p-37"
+    ],
+    "finite_inverse_defect": [
+      "0x1.1f3567bfd7eedp-41",
+      "0x1.34a302d70bc00p-37"
+    ],
+    "tailA": [
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0"
+    ],
+    "Anorm": [
+      "0x1.9d75840c81d54p+2",
+      "0x1.9d75840c81d89p+2"
+    ],
+    "AJnorm": [
+      "0x1.840fecc54a4fbp+1",
+      "0x1.840fecc54a530p+1"
+    ],
+    "APnorm": [
+      "0x1.9d75840c81d54p+2",
+      "0x1.9d75840c81d89p+2"
+    ],
+    "Lbar": [
+      "0x1.c952f1c93ca21p+1",
+      "0x1.c952f1c93d419p+1"
+    ],
+    "Lball": [
+      "0x1.eb133b6af2ef8p+2",
+      "0x1.eb133b6af346ep+2"
+    ],
+    "W": [
+      "0x1.42e21f99973eap+6",
+      "0x1.42e21f99978f4p+6"
+    ],
+    "Hbar": [
+      "0x1.25e463497b766p+1",
+      "0x1.25e463497be1bp+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.ed1da8f6beeafp-52"
+    ],
+    "distance_endpoints": [
+      "0x1.b7de2e0cb7cf3p-12",
+      "0x1.b7de2e0cb7d58p-12"
+    ],
+    "containment_endpoints": [
+      "0x1.b7de2e2a9fedbp-12",
+      "0x1.b7de2e2a9ff41p-12"
+    ]
+  },
+  "MG/cubic_phase_transfer": {
+    "shift": [
+      "-0x1.1c2d776f66ddfp-8",
+      "-0x1.1c2a1c7113862p-8"
+    ],
+    "phase_left": [
+      "-0x1.abce5efd6f600p-24",
+      "-0x1.abc56d5a90a00p-24"
+    ],
+    "phase_right": [
+      "0x1.abc56d4f4b094p-24",
+      "0x1.abce5ee4b4f6cp-24"
+    ],
+    "first_ball_radius": [
+      "0x1.4f8b588e368efp-13",
+      "0x1.4f8b588e368f1p-13"
+    ],
+    "iteration3_contained_radius": [
+      "0x1.7bbbce44365b6p-14",
+      "0x1.7bbbce44365e4p-14"
+    ],
+    "translated_aligned_contained_radius": [
+      "0x1.7b76cdaa18097p-14",
+      "0x1.7c00cede5c8d7p-14"
+    ]
+  },
+  "MG/exact_period_bridge": {
+    "Y": [
+      "0x1.b7da438db1040p-12",
+      "0x1.b7da439c1b304p-12"
+    ],
+    "Yfinite": [
+      "0x1.b7da438ccc633p-12",
+      "0x1.b7da43914587ep-12"
+    ],
+    "Ytail": [
+      "0x1.6bc894d7c5175p-57",
+      "0x1.6bc894d7c5b52p-57"
+    ],
+    "Yrem": [
+      "0x1.c92fff49a4334p-45",
+      "0x1.5ab34fee3101dp-41"
+    ],
+    "Z0": [
+      "0x1.1ea40dcde4b3ep-4",
+      "0x1.1ea40dce3e859p-4"
+    ],
+    "Z2": [
+      "0x1.ee357dac4c38fp+7",
+      "0x1.ee357dac4ca7fp+7"
+    ],
+    "C": [
+      "0x1.ee357dac4c38fp+8",
+      "0x1.ee357dac4ca7fp+8"
+    ],
+    "r": [
+      "0x1.3a92a30555667p-11",
+      "0x1.3a92a3055566ap-11"
+    ],
+    "polynomial": [
+      "-0x1.9fe3a7275bdeap-15",
+      "-0x1.9fe3a6b39b70ep-15"
+    ],
+    "contraction": [
+      "0x1.774d5c2227846p-2",
+      "0x1.774d5c223e3d5p-2"
+    ],
+    "period": [
+      "0x1.75ae6a321057fp+5",
+      "0x1.7603d4d105dd8p+5"
+    ],
+    "nonconstant_bound": [
+      "0x1.310fb5c5e102ep-3",
+      "0x1.310fb5c5e1030p-3"
+    ],
+    "epsilons": [
+      [
+        "0x1.675e770948095p-49",
+        "0x1.704c365f8bcfap-46"
+      ],
+      [
+        "0x1.8fd3ebf4084d6p-50",
+        "0x1.22ec924582669p-46"
+      ],
+      [
+        "0x1.47efca7a626cdp-50",
+        "0x1.28d1315376c47p-46"
+      ],
+      [
+        "0x1.9720f82f422c0p-50",
+        "0x1.1fc39e9b969ffp-46"
+      ],
+      [
+        "0x1.3cd5a59d14714p-50",
+        "0x1.118c53caec935p-46"
+      ],
+      [
+        "0x1.6857ab33da6c1p-50",
+        "0x1.0ff35d237fd6dp-46"
+      ],
+      [
+        "0x1.7da141ed4fbedp-50",
+        "0x1.1c07ede6c5322p-46"
+      ],
+      [
+        "0x1.464776c5f4466p-50",
+        "0x1.1fdcf446a9e25p-46"
+      ],
+      [
+        "0x1.af955c0055652p-50",
+        "0x1.64b78a6fb9839p-46"
+      ],
+      [
+        "0x1.61dc5714fd3b9p-49",
+        "0x1.5ab5d5015157ap-45"
+      ]
+    ],
+    "inverse_norms": [
+      [
+        "0x1.73917c54d5944p+2",
+        "0x1.73917c54d5a60p+2"
+      ],
+      [
+        "0x1.a58d116cc0030p+0",
+        "0x1.a58d116cc0143p+0"
+      ],
+      [
+        "0x1.f39d0d7ff2d98p-1",
+        "0x1.f39d0d7ff2ec4p-1"
+      ],
+      [
+        "0x1.7da8159126d0ep-1",
+        "0x1.7da8159126e15p-1"
+      ],
+      [
+        "0x1.52d6baea55c05p-1",
+        "0x1.52d6baea55cfdp-1"
+      ],
+      [
+        "0x1.52d6baea55c0cp-1",
+        "0x1.52d6baea55d03p-1"
+      ],
+      [
+        "0x1.7da8159126d13p-1",
+        "0x1.7da8159126e17p-1"
+      ],
+      [
+        "0x1.f39d0d7ff2d98p-1",
+        "0x1.f39d0d7ff2ebfp-1"
+      ],
+      [
+        "0x1.a58d116cc0033p+0",
+        "0x1.a58d116cc0160p+0"
+      ],
+      [
+        "0x1.73917c54d5937p+2",
+        "0x1.73917c54d5acap+2"
+      ]
+    ],
+    "pole_neighborhood_factor": [
+      "0x1.c8954816564f1p-9",
+      "0x1.c8954816566d5p-9"
+    ],
+    "gerror": [
+      "0x1.1b2190ce12979p-48",
+      "0x1.ad6a59dd5ccffp-45"
+    ],
+    "gperror": [
+      "0x1.4412d0ee9e107p-45",
+      "0x1.e354c24ae065ep-42"
+    ],
+    "Zfinite": [
+      "0x1.1ea40dcddc86bp-4",
+      "0x1.1ea40dcddcf6cp-4"
+    ],
+    "Ztail": [
+      "0x1.1968d053a0b98p-4",
+      "0x1.1968d053a0e98p-4"
+    ],
+    "Zerrors": [
+      "0x1.05a6538c64293p-41",
+      "0x1.863b1180b7d6bp-38"
+    ],
+    "finite_inverse_defect": [
+      "0x1.05f2cb0131239p-41",
+      "0x1.d3c92c50fc1c8p-38"
+    ],
+    "tailA": [
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0"
+    ],
+    "Anorm": [
+      "0x1.9d609b9950a57p+2",
+      "0x1.9d609b9950a8ep+2"
+    ],
+    "AJnorm": [
+      "0x1.83de379f2ccb1p+1",
+      "0x1.83de379f2cce1p+1"
+    ],
+    "APnorm": [
+      "0x1.9d609b9950a57p+2",
+      "0x1.9d609b9950a8ep+2"
+    ],
+    "Lbar": [
+      "0x1.c95c48dd95939p+1",
+      "0x1.c95c48dd961c4p+1"
+    ],
+    "Lball": [
+      "0x1.ee2d4dd16261dp+2",
+      "0x1.ee2d4dd162aebp+2"
+    ],
+    "W": [
+      "0x1.462fdbd0c144dp+6",
+      "0x1.462fdbd0c18b8p+6"
+    ],
+    "Hbar": [
+      "0x1.25be0edaed559p+1",
+      "0x1.25be0edaedb01p+1"
+    ],
+    "phase_residual_abs": [
+      "0x0.0p+0",
+      "0x1.1477a94b055e3p-51"
+    ]
+  }
+}

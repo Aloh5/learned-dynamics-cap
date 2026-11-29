@@ -1,0 +1,45 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mrdivide at line 14 column 7
+    ks_verification_parameters at line 18 column 14
+    proof_KS_general at line 66 column 45
+    run at line 78 column 7
+
+Domain length enclosure [9.0239891149614, 9.02398911496141], nu in [0.1212, 0.1212], symmetric=0
+Common phase slice: |phase residual| <= 2.687534e-14, center distance in [3.396151837906e-08, 3.396154036472e-08]
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    cos at line 61 column 32
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+Neumann KS ordinary orbit: T = 51.61675818593098, omega = 0.1217276235083701
+Finite block: dimension = 2065, (M,K)=(64,16), symmetric=0
+CAP transfer Newton corrections: 2
+PDE radii data: Y <= 4.8843187139335347e-07, alpha <= 8.8016911848423973e-01, Z2 <= 1.0365990917580989e+03
+Discriminant >= 1.2334208027755939e-02, radius in [4.2308554489207076e-06, 1.1136917012366973e-04]
+Chosen radius = 1.0000000000000001e-05, radii polynomial <= -6.0621703458843884e-07
+True period enclosure = [51.61624426077376, 51.61727212132225]
+finite_galerkin_proof_success=1
+tail_bound_complete=1
+pde_proof_success=1
+Ball contained in the reference ball of radius 5e-05: 1

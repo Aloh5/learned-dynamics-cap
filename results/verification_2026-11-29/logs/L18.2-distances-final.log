@@ -1,0 +1,23 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mrdivide at line 14 column 7
+    ks_verification_parameters at line 12 column 13
+    proof_KS_distance_general at line 10 column 23
+    run at line 78 column 7
+
+/workspace/scratch/a8c1a787e055/runs/L18.2/step_2/ks_neumann_cap_candidate.mat: D in [0.1776119429355533, 0.17761194293568633], projection part <= 0.0005300956995490996
+/workspace/scratch/a8c1a787e055/runs/L18.2/common_3/ks_neumann_cap_candidate.mat: D in [0.17761194116575399, 0.17761194116588874], projection part <= 0.0005300956995490996

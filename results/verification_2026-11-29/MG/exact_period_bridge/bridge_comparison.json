@@ -1,0 +1,9 @@
+{
+  "first_radius_exact_decimal": "0.0006",
+  "auxiliary_radius_exact_decimal": "0.000600000000001",
+  "shift_upper_exact_binary64": "0x1.0000000000000p-51",
+  "auxiliary_radius_lower_exact_binary64": "0x1.3a92a30555667p-11",
+  "r_plus_shift_exact_decimal": "0.000600000000000444089209850062616169452667236328125",
+  "refined_approximation_error_upper_exact_binary64": "0x1.b7de2e21d3393p-12",
+  "both_inclusions_strict": true
+}

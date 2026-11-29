@@ -1,0 +1,4 @@
+MG step 1 radius=2.4e-7 exit=0
+MG step 2 radius=1.8e-12 exit=0
+MG step 3 radius=1.7e-12 exit=0
+MG step 4 radius=1.7e-12 exit=0

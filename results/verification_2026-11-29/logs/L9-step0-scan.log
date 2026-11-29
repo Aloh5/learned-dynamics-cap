@@ -1,0 +1,22 @@
+Core: SkylakeX
+Core: SkylakeX
+[{"user_api": "blas", "internal_api": "openblas", "num_threads": 1, "prefix": "libscipy_openblas", "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so", "version": "0.3.30", "threading_layer": "pthreads", "architecture": "SkylakeX"}, {"user_api": "blas", "internal_api": "openblas", "num_threads": 1, "prefix": "libscipy_openblas", "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so", "version": "0.3.30", "threading_layer": "pthreads", "architecture": "SkylakeX"}]
+Before scan: MXCSR=0x1fa2 (RN=1)
+dimension=2065
+range checks: physical_coeff_max=1.1683976914773415, finite_operator_max=6.9482111166694729, min_raw_symbol=0.81719999991602243, core_max=0.055985609683110879, inverse_state_norm_max=2514.7762740278977, largest_direct_column=37824
+finite_defect=4.7975006160438381e-12
+inverse_norm_1=2.5147762740278977e+03
+maximum_finite_to_tail=3.3410093874441005e-01,mode=(64, 'cos', 1)
+maximum_coarse_tail_column=1.1070947056608631e+00,mode=(65, 'cos', 1, 0.6315281048457767, 0.4755666008150863)
+refined_column_count=16
+maximum_refined_tail_column=8.5601804974123463e-01,mode=(65, 'sin', 1, 0.38045144892614835, 0.4755666008150863)
+scanned_tail_halo=time<= 160,space<= 40
+frequency=1.0043536592973794e+00
+nu=1.2119999999896323e-01
+maximum_temporal_gap=4.3152635051442334e-01,mode=(161, 'sin', 7)
+maximum_temporal_far=6.6109090081163868e-01,space=8,input_time>=200
+maximum_spatial_far=3.4765988084771659e-03,space=41
+residual_finite=4.8614362077894786e-04
+residual_tail=1.6843628057964291e-06
+quadratic_bound=1.0366774969331607e+03
+After scan: MXCSR=0x1fa2 (RN=1)

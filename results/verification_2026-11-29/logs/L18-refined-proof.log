@@ -1,0 +1,45 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mrdivide at line 14 column 7
+    ks_verification_parameters at line 12 column 13
+    proof_KS_general at line 66 column 45
+    run at line 78 column 7
+
+Domain length enclosure [18.2, 18.2], nu in [0.0297959316540555, 0.0297959316540556], symmetric=1
+Common phase slice: |phase residual| <= 4.813933e-13, center distance in [6.403692761792e-09, 6.403821731604e-09]
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    cos at line 61 column 32
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+Neumann KS ordinary orbit: T = 30.07940038733332, omega = 0.2088866541975846
+Finite block: dimension = 1941, (M,K)=(48,40), symmetric=1
+CAP transfer Newton corrections: 3
+PDE radii data: Y <= 3.0068011130913565e-09, alpha <= 8.8001268052117232e-01, Z2 <= 1.4658891531810843e+01
+Discriminant >= 1.4396780530228760e-02, radius in [2.5059400706241117e-08, 8.1852677520268553e-03]
+Chosen radius = 1.0000000000000001e-05, radii polynomial <= -1.1954005045220039e-06
+True period enclosure = [30.07935748164918, 30.07944329313986]
+finite_galerkin_proof_success=1
+tail_bound_complete=1
+pde_proof_success=1
+Ball contained in the reference ball of radius 0.0001: 1

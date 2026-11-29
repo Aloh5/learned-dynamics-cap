@@ -1,0 +1,7 @@
+L=9.023989115 frozen candidate (65, 12), period 51.616741, symmetric=False
+ITERATE {"step": 0, "period": 51.616741225630705, "newton_residual_max": 0.01113114103122299, "oversampled_residual_max": 0.011170873877584645, "oversampled_residual_rms": 0.0010699619122690842, "distance_to_frozen": 7.558439788420864e-14}
+  step 0->1: |dv|_cap = 4.883e-04, 1.8s
+ITERATE {"step": 1, "period": 51.61675819313239, "newton_residual_max": 2.881221732552175e-10, "oversampled_residual_max": 2.881690825632527e-10, "oversampled_residual_rms": 3.0431262308637595e-11, "distance_to_frozen": 0.0004883040535698239}
+  step 1->2: |dv|_cap = 3.396e-08, 1.6s
+ITERATE {"step": 2, "period": 51.616758185930976, "newton_residual_max": 4.829470157119431e-15, "oversampled_residual_max": 1.3539169785303784e-13, "oversampled_residual_rms": 2.413717100604268e-14, "distance_to_frozen": 0.00048827930601791673}
+DONE

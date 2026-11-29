@@ -92,7 +92,32 @@ Paths below are relative to the repository root. Run shell entry points with `ba
 | Table 7 / Figure 7 | `CAP/Kuramoto_PO/sensor_convergence.py` and `CAP/Kuramoto_PO/summarize_sensor_convergence.py` |
 
 The exact commands are in `CAP/Mackey-Glass_PO/FIXED_PARAMETER_PROOF.md` and
-`CAP/Kuramoto_PO/README.md`.
+`CAP/Kuramoto_PO/README.md`. The eight principal validations can be rerun in
+one pass with `verification/reproduce_principal.sh` (Octave and INTLAB v13);
+see `verification/README.md`. Its output from 29 November 2026 is in
+`results/verification_2026-11-29/`.
+
+### Fitted models and training data
+
+| Model | Coefficients | Training data | Original diagnostics |
+|---|---|---|---|
+| MG cubic, one window | `results/equilibria/mackey_glass_model.npz` | regenerated (deterministic Euler run) | `CAP/Mackey-Glass_PO/outputs_cubic_candidate/` |
+| MG cubic, five windows; degree five, all lambda | `CAP/Mackey-Glass_PO/outputs_proxy_models/` (deterministic refits, see `export_proxy_models.py`) | regenerated (deterministic Euler run) | `CAP/Mackey-Glass_PO/outputs_lambda_sweep/sweep.json` |
+| KS, ell = 18.2 (16 stations, FD4, quadratic) | `CAP/Kuramoto_PO/outputs_numerics_L18.2/model.npz` | `CAP/Kuramoto_PO/outputs_sensor_convergence_L18.2/truth.npz` | `outputs_sensor_convergence_L18.2/fd4/M16.json` |
+| KS, ell = pi/sqrt(0.1212) (12 stations, FD4, cubic) | `CAP/Kuramoto_PO/outputs_numerics_L9.024/model.npz` | `CAP/Kuramoto_PO/outputs_sensor_convergence_L9.024/truth.npz` | `outputs_sensor_convergence_L9.024/fd4_deg3/M12.json` |
+| KS, ell = 22 (24 stations, FD2, quadratic) | not saved | not saved | `CAP/Kuramoto_PO/outputs_sensor_proof/original_logs/` |
+
+Each `model.npz` holds `coefficients` (outputs x features, unscaled) and
+`powers` (one exponent row per monomial, in the order of
+`dpsr.polynomial.polynomial_exponents`). All models were fitted with
+RMS-normalized, degree-weighted ridge regression (`normalize=True`); the ridge
+parameter is in the diagnostics listed. The ell = 22 proof model and its
+trajectory were not written to disk; the original run logs record its
+selection (ridge 1e-10, held-out derivative error 6.4423e-4) and the frozen
+orbit (period 75.7558436384), and the frozen candidate itself is
+`outputs_sensor_proof/sensor_frozen_candidate.npz`. A later rerun of the same
+script did not reproduce that trajectory, so no regenerated model is offered
+in its place.
 
 ### INTLAB configuration
 

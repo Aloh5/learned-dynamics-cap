@@ -1,0 +1,9 @@
+frozen candidate: (65, 24), period 75.755844
+ITERATE {"step": 0, "period": 75.75584363844284, "newton_residual_max": 0.0852854408358934, "padded_residual_max": 0.08540095627757709, "padded_residual_rms": 0.005620803744350512}
+  step 0->1: |dv|_cap = 2.374e-01
+ITERATE {"step": 1, "period": 75.72400277790805, "newton_residual_max": 6.221437913435379e-06, "padded_residual_max": 6.230389235577227e-06, "padded_residual_rms": 5.069168268649807e-07}
+  step 1->2: |dv|_cap = 7.151e-04
+ITERATE {"step": 2, "period": 75.723918697573, "newton_residual_max": 5.3943516320487106e-11, "padded_residual_max": 5.4145576910968884e-11, "padded_residual_rms": 6.361097215414624e-12}
+  step 2->3: |dv|_cap = 1.952e-08
+ITERATE {"step": 3, "period": 75.72391869545359, "newton_residual_max": 4.579669976578771e-15, "padded_residual_max": 7.467984564080155e-13, "padded_residual_rms": 9.032134136257388e-14}
+DONE

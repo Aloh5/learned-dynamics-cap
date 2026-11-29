@@ -1,0 +1,47 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mg_cubic_phase_transfer at line 39 column 5
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    exp at line 72 column 9
+    mg_cubic_phase_transfer at line 43 column 11
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    cos at line 61 column 32
+    exp at line 72 column 9
+    mg_cubic_phase_transfer at line 43 column 11
+    run at line 78 column 7
+
+    bounds =
+      scalar structure containing the fields:
+        shift =
+          -4.3362e-03  -4.3360e-03
+        phase_left =
+          -9.9606e-08  -9.9598e-08
+        phase_right =
+           9.9598e-08   9.9606e-08
+        first_ball_radius =
+           1.6000e-04   1.6000e-04
+        iteration3_contained_radius =
+           9.0536e-05   9.0536e-05
+        translated_aligned_contained_radius =
+           9.0471e-05   9.0600e-05
+    phase_transfer_verified = 1

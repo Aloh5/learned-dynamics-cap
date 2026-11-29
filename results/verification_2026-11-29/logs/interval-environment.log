@@ -1,0 +1,53 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mrdivide at line 14 column 7
+    interval_environment at line 5 column 8
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    sin at line 48 column 32
+    interval_environment at line 5 column 8
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    interval_environment at line 5 column 8
+    run at line 78 column 7
+
+CAP_DIAGNOSTIC decimal 3fb9999999999998 3fb999999999999a
+CAP_DIAGNOSTIC pi 400921fb54442d18 400921fb54442d19
+CAP_DIAGNOSTIC one_third 3fd5555555555555 3fd5555555555556
+CAP_DIAGNOSTIC sqrt_two 3ff6a09e667f3bcc 3ff6a09e667f3bcd
+CAP_DIAGNOSTIC tiny_product 0008000000000000 0008000000000000
+CAP_DIAGNOSTIC real_power 4001bbd530132844 4001bbd5301328e3
+CAP_DIAGNOSTIC sin 3fdffffffffffffe 3fe0000000000001
+CAP_DIAGNOSTIC cos 3fdffffffffffffc 3fe0000000000002
+CAP_DIAGNOSTIC exp 4005bf0a8b145768 4005bf0a8b14576b
+CAP_DIAGNOSTIC complex_product_real 3fc0000000000000 3fc0000000000000
+CAP_DIAGNOSTIC complex_product_imag bfb8000000000000 bfb8000000000000
+CAP_DIAGNOSTIC complex_reciprocal_real 3fbeb851eb851eb6 3fbeb851eb851ebc
+CAP_DIAGNOSTIC complex_reciprocal_imag bfc47ae147ae147c bfc47ae147ae1478
+CAP_DIAGNOSTIC complex_exp_real 3fdfffffffffffea 3fe0000000000006
+CAP_DIAGNOSTIC complex_exp_imag 3febb67ae8584ca4 3febb67ae8584cb6
+CAP_DIAGNOSTIC complex_abs 4014000000000000 4014000000000000
+CAP_DIAGNOSTIC matrix_product 4001999999999951 40019999999999a8
+CAP_DIAGNOSTIC real_norm 4035ffffffffffce 403600000000003f
+CAP_DIAGNOSTIC real_sum 4035ffffffffffce 403600000000003f
+CAP_DIAGNOSTIC complex_matrix_real c01a6666666666c8 c01a6666666665ae
+CAP_DIAGNOSTIC complex_matrix_imag 4021999999999936 40219999999999c4
+CAP_ENVIRONMENT octave 9.4.0, OpenBLAS (config: OpenBLAS 0.3.29 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Cooperlake SINGLE_THREADED)

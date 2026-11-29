@@ -3,7 +3,9 @@
 # that its ball lies inside the earlier ball (so both proofs give the same orbit).
 #
 # usage: run_identification.sh SRC_DIR REF_DIR OUT_DIR TEMPORAL SPATIAL SYM RADIUS REF_RADIUS
-#   SRC_DIR, REF_DIR  step directories containing ks_neumann_cap_candidate.mat
+#   SRC_DIR, REF_DIR  step directories containing ks_neumann_cap_candidate.mat;
+#                     REF_DIR must also hold the scan data and certificate of a
+#                     first proof run with proof_KS_general.m (no phase reference)
 #   TEMPORAL, SPATIAL finite-inverse truncation
 #   SYM               1 for the n+k even subspace, 0 for the full space
 #   RADIUS            proof radius for SRC; REF_RADIUS is the radius proved for REF
@@ -22,7 +24,8 @@ flag=""; [ "$sym" = "0" ] && flag="--no-symmetry"
   --candidate "$out/ks_neumann_cap_candidate.mat" \
   --output "$out/ks_neumann_fourier_proof_data.mat" \
   --temporal-modes "$nt" --spatial-modes "$nk" $flag \
-  --phase-reference "$ref/ks_neumann_cap_candidate.mat" > "$out/scan.log" 2>&1 || { echo "scan failed, see $out/scan.log"; exit 1; }
+  --phase-reference "$ref/ks_neumann_cap_candidate.mat" \
+  --first-proof-data "$ref/ks_neumann_fourier_proof_data.mat" > "$out/scan.log" 2>&1 || { echo "scan failed, see $out/scan.log"; exit 1; }
 KS_CAP_OUTPUT_DIR="$out" KS_CAP_RADIUS="$r" \
 KS_PHASE_REFERENCE="$ref/ks_neumann_cap_candidate.mat" KS_PHASE_REFERENCE_RADIUS="$rref" \
   "$matlab_binary" -batch "addpath('$intlab_dir'); startintlab; run('$script_dir/proof_KS_general.m')" > "$out/proof.log" 2>&1

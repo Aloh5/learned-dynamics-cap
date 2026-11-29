@@ -1,0 +1,47 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mrdivide at line 14 column 7
+    ks_verification_parameters at line 12 column 13
+    proof_KS_general at line 66 column 45
+    run at line 78 column 7
+
+Domain length enclosure [18.2, 18.2], nu in [0.0297959316540555, 0.0297959316540556], symmetric=1
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    cos at line 61 column 32
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+Neumann KS ordinary orbit: T = 30.07958198172694, omega = 0.2088853931213726
+Finite block: dimension = 1941, (M,K)=(48,40), symmetric=1
+CAP transfer Newton corrections: 0
+PDE radii data: Y <= 2.5637110604013934e+01, alpha <= 8.8001266214581897e-01, Z2 <= 1.4665601850543323e+01
+Discriminant >= -1.5039202299059973e+03, radius in [NaN, NaN]
+Chosen radius = 1.0000000000000001e-05, radii polynomial <= 2.5637109405607116e+01
+True period enclosure = [30.07953907552474, 30.07962488805154]
+finite_galerkin_proof_success=1
+tail_bound_complete=1
+pde_proof_success=0
+error: Infinite-dimensional validation failed; see certificate bounds.
+error: called from
+    proof_KS_general at line 431 column 5
+    run at line 78 column 7

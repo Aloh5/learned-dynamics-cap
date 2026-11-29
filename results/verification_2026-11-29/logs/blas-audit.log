@@ -1,0 +1,78 @@
+ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so
+e10e3d491f5e14a380cbafbe6a64390c1dd8b1fef2b62a023eee233386664fa9  /workspace/scratch/a8c1a787e055/octpkg/root/usr/lib/x86_64-linux-gnu/openblas-serial/libopenblas.so.0
+dgemm_kernel_SKYLAKEX
+vaddpd 66
+vfmadd213pd 215
+vfmadd213sd 1
+vfmadd231pd 383
+vfmadd231sd 1
+ddot_k_SKYLAKEX
+vaddsd 1
+dgemv_n_SKYLAKEX
+vaddsd 11
+vfmadd132sd 5
+vfmadd213pd 1
+vfmadd213sd 5
+vfmadd231pd 1
+vfmadd231sd 21
+vmulpd 1
+vmulsd 11
+dgemv_t_SKYLAKEX
+vaddsd 22
+vfmadd213sd 14
+vfmadd231sd 33
+vmulsd 26
+zgemm_kernel_SKYLAKEX
+dgemm_small_kernel_b0_nn_SKYLAKEX
+vaddpd 58
+vfmadd231pd 162
+vhaddpd 9
+vmulpd 74
+vmulsd 9
+dgemm_kernel_COOPERLAKE
+vaddpd 66
+vfmadd213pd 215
+vfmadd213sd 1
+vfmadd231pd 383
+vfmadd231sd 1
+ddot_k_COOPERLAKE
+vaddpd 8
+vaddsd 3
+vfmadd231pd 8
+vfmadd231sd 6
+vhaddpd 1
+vmulsd 2
+dgemv_n_COOPERLAKE
+vaddsd 11
+vfmadd132sd 5
+vfmadd213pd 1
+vfmadd213sd 5
+vfmadd231pd 1
+vfmadd231sd 23
+vmulpd 1
+vmulsd 11
+dgemv_t_COOPERLAKE
+vaddsd 22
+vfmadd213sd 14
+vfmadd231sd 33
+vmulsd 26
+zgemm_kernel_COOPERLAKE
+dgemm_small_kernel_b0_nn_COOPERLAKE
+vaddpd 58
+vaddsd 9
+vfmadd231pd 162
+vmulpd 77
+vmulsd 3
+  a935a8:	e8 83 30 9a ff       	call   436630 <blas_level1_thread_with_return_value>
+  a935e0:	e9 3b fc ff ff       	jmp    a93220 <dot_compute>
+  a935f1:	e9 2a fc ff ff       	jmp    a93220 <dot_compute>
+  a93604:	eb cf                	jmp    a935d5 <ddot_k_SKYLAKEX+0x95>
+0000000000666290 t ddot_kernel_8.constprop.0
+00000000007b6c90 t ddot_kernel_8.constprop.0
+000000000090c620 t ddot_kernel_8.constprop.0
+0000000000861490 t zdot_kernel_8.constprop.0
+00000000008619b0 t zdot_kernel_8.constprop.0
+00000000009a7820 t zdot_kernel_8.constprop.0
+00000000009a7d00 t zdot_kernel_8.constprop.0
+0000000000b57620 t zdot_kernel_8.constprop.0
+0000000000b57af0 t zdot_kernel_8.constprop.0

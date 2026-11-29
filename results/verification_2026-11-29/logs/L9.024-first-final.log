@@ -1,0 +1,43 @@
+ 
+ 
+=========================================================================
+*****  Please provide proper reference to                                
+*****     S.M. Rump: INTLAB - INTerval LABoratory. In Tibor Csendes,     
+*****       editor, Developments in Reliable Computing, pages 77-104.    
+*****       Kluwer Academic Publishers, Dordrecht, 1999,                 
+*****       http://www.ti3.tuhh.de/intlab .                              
+*****                                                                    
+*****  Commercial use or use in conjunction with a commercial program    
+*****  which requires INTLAB or part of INTLAB to function properly      
+*****  requires a special license. Please contact me  rump (at) tuhh.de  
+ 
+ 
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    mrdivide at line 14 column 7
+    ks_verification_parameters at line 18 column 14
+    proof_KS_general at line 66 column 45
+    run at line 78 column 7
+
+Domain length enclosure [9.0239891149614, 9.02398911496141], nu in [0.1212, 0.1212], symmetric=0
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    cos at line 61 column 32
+    proof_KS_general at line 220 column 7
+    run at line 78 column 7
+
+Neumann KS ordinary orbit: T = 51.61675819313239, omega = 0.121727623491387
+Finite block: dimension = 2065, (M,K)=(64,16), symmetric=0
+CAP transfer Newton corrections: 1
+PDE radii data: Y <= 2.2725147626876766e-06, alpha <= 8.8016911848293777e-01, Z2 <= 1.0365990772572095e+03
+Discriminant >= 4.9366933409344758e-03, radius in [2.3909569357432563e-05, 9.1690457833532016e-05]
+Chosen radius = 5.0000000000000002e-05, radii polynomial <= -1.1275316200224084e-06
+True period enclosure = [51.61418866968017, 51.61932797243594]
+finite_galerkin_proof_success=1
+tail_bound_complete=1
+pde_proof_success=1

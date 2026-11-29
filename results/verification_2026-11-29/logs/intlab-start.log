@@ -1,0 +1,17 @@
+ 
+===> rounding checked and no errors detected
+ 
+===> rounding checked and no errors detected
+ 
+**** INTLAB: Generation of I/O data
+**** INTLAB: I/O data successfully generated
+ 
+**** Data for rigorous INTLAB standard functions have to be generated, 
+**** takes a minute or so.                                             
+**** The data will be generated _once_ during installation and stored. 
+ 
+Press Enter for unique generation of data. error: input: reading user-input failed!
+error: called from
+    intvalinit>intvalmessages at line 1748 column 7
+    intvalinit at line 662 column 5
+    startintlab at line 149 column 3

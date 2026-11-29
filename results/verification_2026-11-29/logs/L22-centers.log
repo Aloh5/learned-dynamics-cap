@@ -1,0 +1,2 @@
+frozen candidate: (65, 24), period 75.755844
+ITERATE {"step": 0, "period": 75.75584363844284, "newton_residual_max": 0.0852854408358934, "padded_residual_max": 0.08540095627757718, "padded_residual_rms": 0.005620803744350512}
