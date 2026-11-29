@@ -105,14 +105,19 @@ see `verification/README.md`. Its output from 29 November 2026 is in
 | MG cubic, five windows; degree five, all lambda | `CAP/Mackey-Glass_PO/outputs_proxy_models/` (deterministic refits, see `export_proxy_models.py`) | regenerated (deterministic Euler run) | `CAP/Mackey-Glass_PO/outputs_lambda_sweep/sweep.json` |
 | KS, ell = 18.2 (16 stations, FD4, quadratic) | `CAP/Kuramoto_PO/outputs_numerics_L18.2/model.npz` | `CAP/Kuramoto_PO/outputs_sensor_convergence_L18.2/truth.npz` | `outputs_sensor_convergence_L18.2/fd4/M16.json` |
 | KS, ell = pi/sqrt(0.1212) (12 stations, FD4, cubic) | `CAP/Kuramoto_PO/outputs_numerics_L9.024/model.npz` | `CAP/Kuramoto_PO/outputs_sensor_convergence_L9.024/truth.npz` | `outputs_sensor_convergence_L9.024/fd4_deg3/M12.json` |
-| KS, ell = 22 (24 stations, FD2, quadratic) | not saved | not saved | `CAP/Kuramoto_PO/outputs_sensor_proof/original_logs/` |
+| KS, ell = 22, Table 3 (24 stations, FD2, quadratic) | `CAP/Kuramoto_PO/outputs_numerics_L22/model.npz` | `CAP/Kuramoto_PO/outputs_sensor_convergence/truth.npz` | `outputs_numerics_L22/summary.json`, `outputs_sensor_convergence/fd2/M24.json` |
+| KS, ell = 22, station sweep (Table 7, FD2 and FD4) | not saved (only orbits and errors) | `CAP/Kuramoto_PO/outputs_sensor_convergence/truth.npz` | `outputs_sensor_convergence/fd2/`, `outputs_sensor_convergence/fd4/` |
+| KS, ell = 22, proof model (24 stations, FD2, quadratic) | not saved | not saved | `CAP/Kuramoto_PO/outputs_sensor_proof/original_logs/` |
 
 Each `model.npz` holds `coefficients` (outputs x features, unscaled) and
 `powers` (one exponent row per monomial, in the order of
 `dpsr.polynomial.polynomial_exponents`). All models were fitted with
 RMS-normalized, degree-weighted ridge regression (`normalize=True`); the ridge
-parameter is in the diagnostics listed. The ell = 22 proof model and its
-trajectory were not written to disk; the original run logs record its
+parameter is in the diagnostics listed. At ell = 22 the Table 3 model and the station sweep share one trajectory
+(written on 10 November, before the sweep; the sweep's 24-station FD2 held-out
+error matches the Table 3 model to ten digits). The ell = 22 proof model was
+trained on a different trajectory, and neither that model nor its trajectory
+was written to disk; the original run logs record its
 selection (ridge 1e-10, held-out derivative error 6.4423e-4) and the frozen
 orbit (period 75.7558436384), and the frozen candidate itself is
 `outputs_sensor_proof/sensor_frozen_candidate.npz`. A later rerun of the same
@@ -144,8 +149,9 @@ the transfer of the original full-space operator bounds.
 | `CAP/Kuramoto_PO/outputs_sensor_proof/` | Frozen station candidate, continuation history and certificate |
 
 Run `python CAP/Kuramoto_PO/summarize_sensor_convergence.py` to rebuild the
-summary and figure from the included small artifacts. `python CAP/Kuramoto_PO/sensor_convergence.py --help` describes the per-count simulation options. Its `truth.npz` cache is
-regenerated automatically and is intentionally excluded.
+summary and figure from the included small artifacts. `python CAP/Kuramoto_PO/sensor_convergence.py --help` describes the per-count simulation options. It reads
+the archived trajectory `outputs_sensor_convergence/truth.npz` and simulates a
+new one only if that file is missing.
 
 Large `*fourier_proof_data.mat` matrices are intentionally excluded. Before
 KS refinement or its matrix-dependent numerical tests, regenerate the original
