@@ -12,12 +12,19 @@ D=load(fullfile(out,'mg_fixed_parameter_candidate.mat'));
 nu=intval('1.01'); tau=intval('1.7'); feedback=intval(2);
 ref=intval(D.reference_omega); omega=intval(D.omega);
 u0=intval(D.u); N=(length(u0)-1)/2; phase=intval(D.phase);
+assert(N>=1 && N==floor(N) && size(D.u,2)==1 && isequal(size(D.phase),[1,2*N+1]) ...
+    && isequal(size(D.A),[2*N+2,2*N+2]),'Unexpected finite block dimensions.');
+for field = {'u','phase','A','pole_reciprocals','omega','reference_omega','phase_target'}
+    values = D.(field{1});
+    assert(all(isfinite(values(:))));
+end
 assert(inf(omega)>0 && inf(ref)>0,'Frequencies must be positive.');
 assert(isequal(D.u,conj(flip(D.u))),'Candidate must represent a real function.');
 perm=[1 (2*N+2):-1:2];
 assert(isequal(D.A,conj(D.A(perm,perm))),'Inverse must preserve the real subspace.');
 assert(isequal(D.phase,conj(flip(D.phase))),'Phase must be real on real waveforms.');
 A=intval(D.A); tailA=intval(D.reference_omega/D.omega);
+assert(inf(tailA)>0 && isfinite(sup(tailA)),'Tail inverse must be injective.');
 wcore=[intval(1);nu.^abs((-N:N)')];
 Anorm=max([opnorm(A,wcore,wcore),abs(tailA)]);
 Jnorm=max([intval(1),1/ref]);
@@ -27,6 +34,7 @@ state_nonzero=find(kn~=0)+1;
 APnorm=max([opnorm(A(:,state_nonzero),wcore,wcore(state_nonzero)),abs(tailA)]);
 u_poly=trimzero(u0);
 Q=(size(D.pole_reciprocals,1)-1)/2;
+assert(Q>=1 && Q==floor(Q) && size(D.pole_reciprocals,2)==10);
 P=160; % finite derivative polynomial; its discarded tail is enclosed below
 Gfull=intval(zeros(2*Q+1,1)); GPfull=intval(zeros(4*Q+1,1));
 gerror=intval(0); gperror=intval(0); inverse_norms=intval(zeros(10,1));
@@ -37,6 +45,7 @@ for j=1:10
     b=intval(D.pole_reciprocals(:,j));
     denom=u_poly;denom((length(denom)+1)/2)=denom((length(denom)+1)/2)-pole;
     defect=-conv_exact(denom,b);defect((length(defect)+1)/2)=defect((length(defect)+1)/2)+1;
+    assert(all(isfinite(sup(abs(defect)))));
     e=wnorm(defect,nu);assert(sup(e)<1,'Reciprocal verification failed.');
     bnorm=wnorm(b,nu);rinv=bnorm/(1-e);derr=rinv*e;
     epsilons(j)=e;inverse_norms(j)=rinv;
@@ -55,8 +64,10 @@ R=max(N,gN);k=(-R:R)';nz=k~=0;uu=pad(u0,R);gg=pad(g,R);
 shift=exp(-1i*intval(k)*omega*tau);
 jmult=intval(ones(size(k)));jmult(nz)=1./(1i*intval(k(nz))*ref);
 f=uu+jmult.*(uu-2*shift.*gg);f(nz)=f(nz)+(omega/ref-1)*uu(nz);f(R+1)=uu(R+1)-2*gg(R+1);
-res=[phase*u0-intval(D.phase_target);f];
+phase_residual=phase*u0-intval(D.phase_target);
+res=[phase_residual;f];
 core=[1;R+2+(-N:N)'];ares=tailA*res;ares(core)=A*res(core);
+assert(all(isfinite(sup(abs(ares)))));
 Yfinite=abs(ares(1))+wnorm(ares(core(2:end)),nu);
 tailmask=true(size(ares));tailmask(core)=false;
 Ytail=sum(abs(ares(tailmask)).*(nu.^abs(k(tailmask(2:end)))));
@@ -79,7 +90,9 @@ jac=[intval(0),ph;dw,du];
 cout=[1;K+2+(-N:N)'];cin=[1;M+2+(-N:N)'];
 acted=tailA*jac;acted(cout,:)=A*jac(cout,:);
 identity=[intval(1),intval(zeros(1,2*M+1));intval(zeros(2*K+1,1)),proj];
-B=identity-acted;wi=[intval(1);nu.^abs((-M:M)')];wo=[intval(1);nu.^abs(ko)];
+B=identity-acted;
+assert(all(isfinite(sup(abs(B(:))))));
+wi=[intval(1);nu.^abs((-M:M)')];wo=[intval(1);nu.^abs(ko)];
 Zfinite=opnorm(B,wo,wi);
 Ztail=abs(1-tailA*omega/ref)+abs(tailA)/ref*(1/intval(M+1)+2*wnorm(gp,nu)/intval(N+1));
 Zerrors=Anorm*max([2*Jnorm*gperror,2*tau/ref*gerror]);
@@ -94,7 +107,7 @@ if isempty(radius_decimal),radius_decimal='0.0006';end
 % Admissible radius interval. The ball constants computed at a trial radius
 % r_ball bound those at every smaller radius, so the roots of
 % Y+(Z0-1)r+C(r_ball)r^2/2 enclose the admissible radii below r_ball.
-r_ball=intval('1e-3');disc=intval(NaN);r_minus=intval(NaN);r_plus=intval(NaN);r_upper=NaN;
+r_ball=intval('1e-3');disc=intval(NaN);r_minus=intval(NaN);r_plus=intval(NaN);r_upper=NaN;Cb=intval(NaN);
 if sup(max(inverse_norms)*r_ball)<1
     ib=inverse_norms./(1-inverse_norms*r_ball);
     Lb=sum(residues.*ib.^2);Wb=sum(2*residues.*ib.^3);
@@ -124,27 +137,47 @@ Cw=APnorm*max([(1+2*tau*Lball)/ref,2*tau^2/ref*Hbar]);
 C=max([Cu,Cw]);
 contraction=Z0+C*r;
 polynomial=Y+(Z0-1)*r+C*r^2/2;
-assert(sup(polynomial)<0,'Radii polynomial is not negative: no certificate.');
-assert(sup(contraction)<1,'Contraction bound is not below one: no certificate.');
 period=2*intval('pi')/(intval('0.1')*(omega+infsup(-rd,rd)));
 % Any nonzero Fourier harmonic outside the radius excludes an equilibrium.
 nonconstant=u0;nonconstant(N+1)=0;
-nonconstant_lower=max(inf(abs(nonconstant))-sup(r./(nu.^abs((-N:N)'))));
-assert(nonconstant_lower>0,'Nonstationarity not verified.');
-cert=struct('proof_success',true,'fixed_parameters',true,'feedback',0.2,'damping',0.1,'delay',17,'exponent',10,...
+nonconstant_bound=max(abs(nonconstant)-r./(nu.^abs((-N:N)')));
+nonconstant_lower=inf(nonconstant_bound);
+proof_success=isfinite(sup(Y)) && isfinite(sup(Z0)) && isfinite(sup(C)) && ...
+    sup(polynomial)<0 && sup(contraction)<1 && nonconstant_lower>0;
+cert=struct('proof_success',proof_success,'fixed_parameters',true,'feedback',0.2,'damping',0.1,'delay',17,'exponent',10,...
     'nu',1.01,'norm','abs(delta omega) + sum abs(delta u_k)*nu^abs(k)',...
     'time_scaling','s=t/10; physical angular frequency=omega/10',...
     'candidate_order',N,'inverse_order',N,'reciprocal_order',Q,'derivative_order',P,...
     'true_system_newton_steps',D.newton_steps,'candidate_physical_period',2*pi/(.1*D.omega),...
-    'Y_upper',sup(Y),'Z0_upper',sup(Z0),'C_upper',sup(C),'AJnorm_upper',sup(AJnorm),'APnorm_upper',sup(APnorm),'radius',rd,'radius_decimal',radius_decimal,...
+    'Y_upper',sup(Y),'Z0_upper',sup(Z0),'C_upper',sup(C),'Z2_upper',sup(C/2), ...
+    'phase_residual_upper',sup(abs(phase_residual)),'tail_inverse',sup(tailA), ...
+    'G_error_upper',sup(gerror),'Gprime_error_upper',sup(gperror),'AJnorm_upper',sup(AJnorm),'APnorm_upper',sup(APnorm),'radius',rd,'radius_decimal',radius_decimal,...
     'radii_polynomial_upper',sup(polynomial),'contraction_upper',sup(contraction),...
     'period_lower',inf(period),'period_upper',sup(period),'nonconstant_coefficient_lower',nonconstant_lower,...
     'reciprocal_defect_upper',sup(max(epsilons)),'reciprocal_norm_upper',sup(max(inverse_norms)),...
     'pole_neighborhood_factor',sup(max(inverse_norms)*r),'finite_inverse_defect_upper',sup(finite_inverse_defect),...
     'state_derivative_bound_upper',sup(Lbar),'ball_Gprime_bound_upper',sup(Lball),'ball_Gsecond_bound_upper',sup(W),'G_phase_derivative_bound_upper',sup(Hbar),'Zfinite_upper',sup(Zfinite),'Ztail_upper',sup(Ztail),'Zerrors_upper',sup(Zerrors),'Y_finite_upper',sup(Yfinite),'Y_tail_upper',sup(Ytail),'Y_nonlinear_remainder_upper',sup(Yrem),'radius_lower_root_upper',sup(r_minus),'radius_upper_root_lower',inf(r_plus),'admissible_radius_upper',r_upper,'r_ball_for_roots',sup(r_ball),'complete_infinite_tail',true,'interval_arithmetic','INTLAB 13');
-fid=fopen(certfile,'w');fprintf(fid,'%s\n',jsonencode(cert,PrettyPrint=true));fclose(fid);
-save(fullfile(out,'mg_fixed_parameter_bounds.mat'),'Y','Z0','C','r','polynomial','contraction','period','epsilons','inverse_norms','Zfinite','Ztail','Zerrors','finite_inverse_defect','cert');
+fid=fopen(certfile,'w');fprintf(fid,'%s\n',jsonencode(cert));fclose(fid);
+bounds=struct;
+Z2=C/2;
+pole_neighborhood_factor=max(inverse_norms)*r;
+names={'Y','Yfinite','Ytail','Yrem','Z0','Z2','C','r','polynomial','contraction','period', ...
+    'nonconstant_bound','epsilons','inverse_norms','pole_neighborhood_factor','gerror','gperror', ...
+    'Zfinite','Ztail','Zerrors','finite_inverse_defect','tailA','Anorm','AJnorm','APnorm','Lbar', ...
+    'Lball','W','Hbar'};
+for j=1:numel(names)
+    v=eval(names{j}); bounds.(names{j})=[inf(v),sup(v)];
+end
+bounds.phase_residual_abs=[inf(abs(phase_residual)),sup(abs(phase_residual))];
+phase_row=D.phase; phase_target=D.phase_target; reference_frequency=D.reference_omega;
+save(fullfile(out,'mg_verification_endpoints.mat'),'-v7','bounds','cert', ...
+    'phase_row','phase_target','reference_frequency');
+if ~exist('OCTAVE_VERSION','builtin')
+    save(fullfile(out,'mg_fixed_parameter_bounds.mat'),'Y','Z0','C','r','polynomial','contraction', ...
+        'period','epsilons','inverse_norms','Zfinite','Ztail','Zerrors','finite_inverse_defect','cert');
+end
 disp(cert)
+assert(proof_success,'Fixed-parameter validation failed; see saved endpoint bounds.')
 
 function v=trimzero(v)
 while length(v)>1 && sup(abs(v(1)))==0 && sup(abs(v(end)))==0,v=v(2:end-1);end

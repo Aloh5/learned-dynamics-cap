@@ -62,26 +62,30 @@ K = double(proof.spatial_modes);
 Mt = double(proof.candidate_temporal_modes);
 Kx = double(proof.candidate_spatial_modes);
 dimension = double(proof.dimension);
-% Forward-error budgets (PROOF_AUDIT.md) were set for (160,40;160,60); they
-% only shrink for smaller truncations.
-if M > 160 || K > 40 || Mt > 160 || Kx > 60
-    error('Truncation exceeds the audited forward-error budget.')
-end
 ell_double = double(candidate.interval_length);
-if abs(ell_double-22) < 1e-12
-    iell = intval(22); inu = (intval('pi')/iell)^2;
-elseif abs(ell_double-pi/sqrt(0.1212)) < 1e-8
-    inu = intval('0.1212'); iell = intval('pi')/sqrt(inu);   % ell = pi/sqrt(0.1212) exactly
+[inu,iell,configuration,condition_cap,peak] = ks_verification_parameters(ell_double);
+assert(isequal([M,K,Mt,Kx,double(symmetric),dimension],configuration), ...
+    'Unaudited KS dimensions or symmetry.');
+assert(isequal(size(projected_candidate),[2*Mt+1,Kx]));
+assert(isequal(size(proof.finite_inverse),[dimension,dimension]));
+assert(numel(proof.phase_row)==dimension-1 && all(isfinite(proof.phase_row(:))));
+assert(all(isfinite(proof.finite_inverse(:))) && all(isfinite(projected_candidate(:))));
+[spatial_index,harmonic] = ndgrid(1:K,[0,1:M,1:M]);
+if symmetric
+    allowed_exact = find(mod(spatial_index(:)+harmonic(:),2)==0)-1;
 else
-    iell = intval(sprintf('%.15g',ell_double)); inu = (intval('pi')/iell)^2;
+    allowed_exact = (0:(2*M+1)*K-1).';
 end
+assert(isequal(double(proof.allowed(:)),allowed_exact) && numel(allowed_exact)==dimension-1);
 fprintf('Domain length enclosure [%.15g, %.15g], nu in [%.15g, %.15g], symmetric=%d\n', inf(iell), sup(iell), inf(inu), sup(inu), symmetric)
 
 % Treat all stored IEEE coefficients and the finite inverse as exact dyadic
 % data. INTLAB encloses their norms with outward rounding.
 iB = intval(proof.finite_inverse);
 iBnorm = norm(iB,1);
-iAnorm_mid = intval(proof.finite_operator_norm_1);
+assert(sup(iBnorm)<=2^47,'Finite inverse exceeds the mixed-arithmetic multiplier cap.');
+iuf = intval(2)^(-80);
+iAnorm_mid = intval(proof.finite_operator_norm_1)+iuf;
 
 % Absolute majorants for the floating-point audit (see PROOF_AUDIT.md).
 % Bounds use magnitudes before cancellation, not the norm of the assembled
@@ -92,14 +96,22 @@ gamma_column = intval(2^20)*iu/(1-intval(2^20)*iu);
 iq = sqrt(inu);
 iomega = intval(double(candidate.frequency));
 ifrequency = iomega/inu;
+assert(inf(ifrequency)>=2^-20 && sup(ifrequency)<=2^20 && inf(iq)>=2^-4 && sup(iq)<=1);
+assert(proof.frequency_mid>=2^-20 && proof.frequency_mid<=2^20 && proof.q_mid>=2^-4 && proof.q_mid<=1);
+q_error = abs(intval(proof.q_mid)-iq)/iq;
+nu_error = abs(intval(proof.nu_mid)-inu)/inu;
+frequency_error = abs(intval(proof.frequency_mid)-ifrequency)/ifrequency;
+assert(sup(q_error)<=inf(intval('4.4e-12')) && sup(nu_error)<=inf(intval('8.6e-12')) ...
+    && sup(frequency_error)<=inf(intval('8.7e-12')));
+if ell_double~=9.023989115, assert(sup(nu_error)<=sup(8*iu)); end
 Cphysical = proof.projected_velocity_time_fourier;
 Ureal = intval(zeros(2*Mt+1,Kx));
 Ureal(1,:) = intval(real(Cphysical(Mt+1,:)))/iq;
 Ureal(2:Mt+1,:) = 2*intval(real(Cphysical(Mt+2:end,:)))/iq;
 Ureal(Mt+2:end,:) = -2*intval(imag(Cphysical(Mt+2:end,:)))/iq;
-iUnorm = sum(abs(Ureal),'all');
+iUnorm = sum(abs(Ureal(:)));
 iHarmonics = intval([0,1:Mt,1:Mt]');
-iTangentNorm = sum(iHarmonics.*abs(Ureal),'all');
+iTangentNorm = sum(sum(iHarmonics.*abs(Ureal)));
 % Optional common phase slice: phase functional and reference from an earlier
 % proof center (KS_PHASE_REFERENCE), so that uniqueness identifies solutions.
 iPhaseResidual = intval(0);
@@ -115,11 +127,22 @@ if use_phase_ref
         for n=-Mr:Mr, for k=1:size(Cr,2), if mod(n+k,2)~=0, Cr(n+Mr+1,k)=0; end, end, end
     end
     Cr(Mr+1,:) = real(Cr(Mr+1,:)); Cr(1:Mr,:) = conj(flipud(Cr(Mr+2:end,:)));
+    first_dir = fileparts(phase_ref_file);
+    first = load(fullfile(first_dir,'ks_neumann_fourier_proof_data.mat'), ...
+        'phase_row','allowed','source_frequency','source_interval_length','symmetric', ...
+        'projected_velocity_time_fourier','phase_reference_used');
+    first_cert = jsondecode(fileread(fullfile(first_dir,'ks_neumann_full_pde_certificate.json')));
+    assert(first_cert.pde_proof_success && strcmp(first_cert.radius_decimal,getenv('KS_PHASE_REFERENCE_RADIUS')));
+    assert(ref.interval_length==ell_double && ref.frequency==first.source_frequency ...
+        && first.source_interval_length==ell_double && first.symmetric==proof.symmetric ...
+        && first.phase_reference_used==0 && proof.reference_frequency==ref.frequency);
+    assert(isequal(Cr,proof.reference_velocity_time_fourier,first.projected_velocity_time_fourier));
+    assert(isequal(proof.phase_row,first.phase_row) && isequal(proof.allowed,first.allowed));
     Rreal = intval(zeros(2*Mr+1,size(Cr,2)));
     Rreal(1,:) = intval(real(Cr(Mr+1,:)))/iq;
     Rreal(2:Mr+1,:) = 2*intval(real(Cr(Mr+2:end,:)))/iq;
     Rreal(Mr+2:end,:) = -2*intval(imag(Cr(Mr+2:end,:)))/iq;
-    iRefTangentNorm = sum(intval([0,1:Mr,1:Mr]').*abs(Rreal),'all');
+    iRefTangentNorm = sum(sum(intval([0,1:Mr,1:Mr]').*abs(Rreal)));
     iTangentNorm = max(iTangentNorm,iRefTangentNorm);   % guard covers both rows
     rowsC = [1, 2:M+1, Mt+2:Mt+M+1]; rowsR = [1, 2:M+1, Mr+2:Mr+M+1];
     UcoreC = Ureal(rowsC,1:K).'; UcoreR = Rreal(rowsR,1:K).';
@@ -131,20 +154,28 @@ if use_phase_ref
     EC = intval(zeros(2*Mmax+1,Kmax)); ER = EC;
     EC(1,1:Kx) = Ureal(1,:); EC(2:Mt+1,1:Kx) = Ureal(2:Mt+1,:); EC(Mmax+2:Mmax+Mt+1,1:Kx) = Ureal(Mt+2:end,:);
     ER(1,1:size(Cr,2)) = Rreal(1,:); ER(2:Mr+1,1:size(Cr,2)) = Rreal(2:Mr+1,:); ER(Mmax+2:Mmax+Mr+1,1:size(Cr,2)) = Rreal(Mr+2:end,:);
-    iCenterDistance = abs(intval(double(candidate.frequency))/inu - intval(double(ref.frequency))/inu) + sum(abs(EC-ER),'all');
+    iCenterDistance = abs(intval(double(candidate.frequency))/inu - intval(double(ref.frequency))/inu) + sum(sum(abs(EC-ER)));
     fprintf('Common phase slice: |phase residual| <= %.6e, center distance in [%.12e, %.12e]\n', ...
         sup(abs(iPhaseResidual)), inf(iCenterDistance), sup(iCenterDistance))
+else
+    assert(proof.phase_reference_used==0 && proof.reference_frequency==candidate.frequency ...
+        && isequal(proof.reference_velocity_time_fourier,Cphysical));
 end
 factor = (1+sqrt(intval(2)))/2;
 % The global shifted symbol has p >= 3/(4*nu). Raw symbols at integer
 % spatial modes are separated from zero. Beyond k=2100 both quantities
 % below decrease, so the finite maximum also covers all larger modes.
-ks = intval(1:2100);
+ks = intval(1:2160);
 raw_p = inu*ks.^4-ks.^2;
-symbol_condition = max((inu*ks.^4+ks.^2)./abs(raw_p));
-if sup(symbol_condition) > 4096 || inf(ifrequency) <= 0
-    error('Symbol conditioning exceeds the forward-error audit budget.')
-end
+ratios = (inu*ks.^4+ks.^2)./abs(raw_p);
+symbol_condition = max(ratios);
+other = [1:peak-1,peak+1:2160];
+% For k beyond this range, nu*k^2>1 and both the cancellation ratio
+% and k/abs(p_k) decrease, while abs(p_k) increases.
+assert(sup(symbol_condition)<=condition_cap && inf(ratios(peak))>sup(max(ratios(other))));
+raw_symbol_min = min(abs(raw_p));
+assert(inf(raw_symbol_min*(1-intval('1.2e-10'))) > 2^-10 && proof.raw_symbol_min_mid>=2^-10);
+assert(proof.interface_core_max<=2^47 && proof.inverse_state_norm_max<=2^47);
 ismooth = factor*4*inu/3;
 iraw_dx = max(factor*ks./abs(raw_p));
 % Absolute column sums of every intermediate in the finite operator.
@@ -153,8 +184,8 @@ iAmajorant = 1 + ismooth/inu + ismooth*K*iUnorm + ...
 operator_build_guard = 8*gamma_column*iAmajorant;
 iAnorm = iAnorm_mid/(1-gamma_matrix);
 matrix_product_guard = gamma_matrix*iBnorm*iAnorm;
-subtraction_guard = iu*(1+iBnorm*iAnorm);
-finite_defect = intval(proof.finite_defect_mid)/(1-gamma_matrix) + ...
+subtraction_guard = iu*(1+(1+gamma_matrix)*iBnorm*iAnorm);
+finite_defect = (intval(proof.finite_defect_mid)+iuf)/(1-gamma_matrix) + ...
     matrix_product_guard + subtraction_guard + iBnorm*operator_build_guard;
 % Tail-to-core products have at most K spatial derivative multipliers.
 % The raw tail majorant covers every temporal input (including n=0).
@@ -162,17 +193,17 @@ core_column_guard = 8*gamma_column*ismooth*K*iUnorm;
 raw_column_guard = 8*gamma_column*iraw_dx*iUnorm;
 interface_guard = iBnorm*core_column_guard + raw_column_guard + ...
     8*(gamma_column+gamma_matrix)* ...
-    (1+intval(proof.maximum_coarse_tail_column_mid));
+    (1+(intval(proof.maximum_coarse_tail_column_mid)+iuf));
 % Include the frequency-to-tail column explicitly, as well as state columns.
 frequency_tail_guard = 8*gamma_column*factor/ifrequency*iUnorm;
 finite_input_bound = finite_defect + max( ...
-    intval(proof.maximum_finite_to_tail_mid)+raw_column_guard, ...
-    intval(proof.frequency_to_tail_mid)+frequency_tail_guard);
-tail_interface_bound = max(intval(proof.refine_threshold), ...
-    intval(proof.maximum_refined_tail_column_mid)) + interface_guard;
-tail_far_bound = max([intval(proof.maximum_temporal_gap_mid), ...
-    intval(proof.maximum_temporal_far_mid), ...
-    intval(proof.maximum_spatial_far_mid)]) + raw_column_guard + ...
+    (intval(proof.maximum_finite_to_tail_mid)+iuf)+raw_column_guard, ...
+    (intval(proof.frequency_to_tail_mid)+iuf)+frequency_tail_guard);
+tail_interface_bound = max((intval(proof.refine_threshold)+iuf), ...
+    (intval(proof.maximum_refined_tail_column_mid)+iuf)) + interface_guard;
+tail_far_bound = max([(intval(proof.maximum_temporal_gap_mid)+iuf), ...
+    (intval(proof.maximum_temporal_far_mid)+iuf), ...
+    (intval(proof.maximum_spatial_far_mid)+iuf)]) + raw_column_guard + ...
     8*gamma_column*(1+iraw_dx*iUnorm);
 alpha_interval = max([finite_input_bound,tail_interface_bound,tail_far_bound]);
 alpha = sup(alpha_interval);
@@ -221,8 +252,11 @@ for n = 1:Mt
         ifrequency*n*Ureal(cosine_row,:)+ilambda.*Ureal(input_sine_row,:);
 end
 
+assert(all(isfinite(sup(abs(iResidual(:))))),'Nonfinite interval residual.');
 iSmoothedResidual = apply_inverse(iResidual,ifrequency,inu,true);
 iRawResidual = apply_inverse(iResidual,ifrequency,inu,false);
+assert(all(isfinite(sup(abs(iSmoothedResidual(:))))) && ...
+    all(isfinite(sup(abs(iRawResidual(:))))),'Nonfinite preconditioned residual.');
 finite_mask = false(size(iResidual));
 for n = 0:M
     for k = 1:K
@@ -244,50 +278,36 @@ Y = sup(Y_interval);
 % and column sums; the same construction guard covers q and frequency.
 quadratic_guard = 8*(gamma_column+2*gamma_matrix)* ...
     (1+iBnorm*ismooth*(M+K/2)+factor/ifrequency+iraw_dx/2);
-Z2_interval = intval(proof.quadratic_bound_mid)+quadratic_guard;
+Z2_interval = (intval(proof.quadratic_bound_mid)+iuf)+quadratic_guard;
 Z2 = sup(Z2_interval);
 
+radius_env = getenv('KS_CAP_RADIUS');
+if isempty(radius_env), radius_env = '1e-5'; end
+validation_radius = intval(radius_env);
+assert(inf(validation_radius)>0 && isfinite(sup(validation_radius)));
+radius_polynomial = Y_interval-(1-alpha_interval)*validation_radius+Z2_interval*validation_radius^2;
+contraction = alpha_interval+2*Z2_interval*validation_radius;
+contraction_bound = sup(contraction);
+finite_galerkin_proof_success = sup(finite_defect)<1;
+tail_bound_complete = true;
 discriminant_interval = (1-alpha_interval)^2-4*Y_interval*Z2_interval;
 discriminant = inf(discriminant_interval);
+radius_lower = NaN;
+radius_upper = NaN;
 if alpha < 1 && discriminant > 0
-    radius_lower_interval = ((1-alpha_interval)- ...
-        sqrt(discriminant_interval))/(2*Z2_interval);
-    radius_upper_interval = ((1-alpha_interval)+ ...
-        sqrt(discriminant_interval))/(2*Z2_interval);
-    radius_lower = sup(radius_lower_interval);
-    radius_upper = inf(radius_upper_interval);
-    radius_env = getenv('KS_CAP_RADIUS');
-    if isempty(radius_env), radius_env = '1e-5'; end
-    validation_radius = intval(radius_env);
-    radius_polynomial = Z2_interval*validation_radius^2- ...
-        (1-alpha_interval)*validation_radius+Y_interval;
-    contraction_bound = sup(alpha_interval+2*Z2_interval*validation_radius);
-    finite_galerkin_proof_success = true;
-    tail_bound_complete = true;
-    pde_proof_success = radius_lower > 0 && radius_lower < radius_upper && ...
-        inf(validation_radius) > radius_lower && ...
-        sup(validation_radius) < radius_upper && sup(radius_polynomial) < 0 && ...
-        contraction_bound < 1;
-else
-    radius_lower = NaN;
-    radius_upper = NaN;
-    validation_radius = intval(NaN);
-    radius_polynomial = intval(NaN);
-    contraction_bound = Inf;
-    finite_galerkin_proof_success = alpha < 1;
-    tail_bound_complete = true;
-    pde_proof_success = false;
+    radius_lower = sup(2*Y_interval/((1-alpha_interval)+sqrt(discriminant_interval)));
+    radius_upper = inf(((1-alpha_interval)+sqrt(discriminant_interval))/(2*Z2_interval));
 end
 newton_corrections = double(candidate.newton_corrections);
 true_frequency = inu*(ifrequency+midrad(0,sup(validation_radius)));
-if inf(true_frequency) <= 0
-    error('Validated frequency interval must be positive.')
-end
+assert(inf(true_frequency)>0,'Frequency interval must be positive.');
 true_period = 2*intval('pi')/true_frequency;
-time_dependent_coefficient_lower = ...
-    max(inf(abs(Ureal(2:end,:))),[],'all')-sup(validation_radius);
-pde_proof_success = pde_proof_success && ...
-    time_dependent_coefficient_lower > 0;
+lower_coefficients = inf(abs(Ureal(2:end,:)));
+time_dependent_coefficient = intval(max(lower_coefficients(:)))-validation_radius;
+time_dependent_coefficient_lower = inf(time_dependent_coefficient);
+pde_proof_success = finite_galerkin_proof_success && isfinite(Y) && isfinite(alpha) && ...
+    isfinite(Z2) && sup(radius_polynomial)<0 && contraction_bound<1 && ...
+    time_dependent_coefficient_lower>0;
 
 fprintf('Neumann KS ordinary orbit: T = %.16g, omega = %.16g\n', ...
     double(candidate.period),double(candidate.frequency))
@@ -306,6 +326,7 @@ fprintf('finite_galerkin_proof_success=%d\n',finite_galerkin_proof_success)
 fprintf('tail_bound_complete=%d\n',tail_bound_complete)
 fprintf('pde_proof_success=%d\n',pde_proof_success)
 
+if exist('table','file') || exist('table','builtin')
 summary = table(finite_galerkin_proof_success,tail_bound_complete, ...
     pde_proof_success,newton_corrections,M,K,dimension,Y,alpha,Z2, ...
     discriminant,radius_lower,radius_upper,sup(finite_input_bound), ...
@@ -322,6 +343,7 @@ summary = table(finite_galerkin_proof_success,tail_bound_complete, ...
     'time_dependent_coefficient_lower','candidate_period', ...
     'candidate_frequency'});
 writetable(summary,fullfile(output_directory,'ks_neumann_cap_summary.csv'))
+end
 
 certificate = struct;
 certificate.formulation = 'Neumann potential / odd velocity';
@@ -342,6 +364,21 @@ certificate.discriminant = discriminant;
 certificate.radius_lower = radius_lower;
 certificate.radius_upper = radius_upper;
 certificate.validation_radius = sup(validation_radius);
+certificate.radius_decimal = radius_env;
+certificate.finite_inverse_defect_upper = sup(finite_defect);
+certificate.finite_input_bound = sup(finite_input_bound);
+certificate.tail_interface_bound = sup(tail_interface_bound);
+certificate.tail_far_bound = sup(tail_far_bound);
+certificate.operator_build_guard = sup(operator_build_guard);
+certificate.matrix_product_guard = sup(matrix_product_guard);
+certificate.subtraction_guard = sup(subtraction_guard);
+certificate.interface_guard = sup(interface_guard);
+certificate.raw_column_guard = sup(raw_column_guard);
+certificate.core_column_guard = sup(core_column_guard);
+certificate.frequency_tail_guard = sup(frequency_tail_guard);
+certificate.quadratic_guard = sup(quadratic_guard);
+certificate.underflow_allowance = sup(iuf);
+certificate.phase_residual_upper = sup(abs(iPhaseResidual));
 certificate.radius_polynomial = sup(radius_polynomial);
 certificate.contraction_bound = contraction_bound;
 certificate.true_period_lower = inf(true_period);
@@ -360,7 +397,10 @@ certificate.tail_bound_complete = tail_bound_complete;
 certificate.pde_proof_success = pde_proof_success;
 if use_phase_ref
     ref_radius = intval(getenv('KS_PHASE_REFERENCE_RADIUS'));
-    contained = sup(iCenterDistance + validation_radius) < inf(ref_radius);
+    containment = iCenterDistance + validation_radius;
+    contained = sup(containment) < inf(ref_radius);
+    certificate.containment_upper = sup(containment);
+    certificate.reference_radius_lower = inf(ref_radius);
     certificate.phase_reference = phase_ref_file;
     certificate.phase_residual_upper = sup(abs(iPhaseResidual));
     certificate.center_distance_lower = inf(iCenterDistance);
@@ -370,10 +410,31 @@ if use_phase_ref
     fprintf('Ball contained in the reference ball of radius %g: %d\n', sup(ref_radius), contained)
 end
 fid = fopen(fullfile(output_directory,'ks_neumann_full_pde_certificate.json'),'w');
-fprintf(fid,'%s',jsonencode(certificate,PrettyPrint=true));
+fprintf(fid,'%s',jsonencode(certificate));
 fclose(fid);
+bounds = struct;
+names = {'Y_interval','alpha_interval','Z2_interval','validation_radius','radius_polynomial', ...
+    'contraction','true_period','true_frequency','time_dependent_coefficient','finite_defect', ...
+    'finite_input_bound','tail_interface_bound','tail_far_bound','operator_build_guard', ...
+    'matrix_product_guard','subtraction_guard','interface_guard','quadratic_guard', ...
+    'raw_column_guard','core_column_guard','frequency_tail_guard','iuf','iPhaseResidual', ...
+    'iBnorm','finite_smoothed_l1','tail_raw_l1','iell','inu','iq','ifrequency','q_error', ...
+    'nu_error','frequency_error','symbol_condition','raw_symbol_min'};
+if use_phase_ref, names = [names,{'iCenterDistance','containment','ref_radius'}]; end
+for j = 1:numel(names)
+    v = eval(names{j}); bounds.(names{j}) = [inf(v),sup(v)];
+end
+phase_row = proof.phase_row;
+allowed = proof.allowed;
+reference_velocity_time_fourier = proof.reference_velocity_time_fourier;
+reference_frequency = proof.reference_frequency;
+save(fullfile(output_directory,'ks_verification_endpoints.mat'),'-v7','bounds', ...
+    'phase_row','allowed','reference_velocity_time_fourier','reference_frequency','certificate');
 if ~pde_proof_success
     error('Infinite-dimensional validation failed; see certificate bounds.')
+end
+if use_phase_ref && ~contained
+    error('Containment failed; the existence certificate is recorded separately.')
 end
 
 function result = apply_inverse(coefficients,frequency,nu,shifted)

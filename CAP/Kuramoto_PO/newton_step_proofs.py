@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.io import savemat
-from scipy.linalg import solve as scipy_solve
+from scipy.linalg.lapack import dgesv
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -51,7 +51,7 @@ def newton_iterates(candidate, period, temporal, spatial, steps):
             return
         # Dense Jacobian assembled block by block (no kron temporary), so that
         # the proof resolution (160, 60), a 19261^2 matrix, fits in memory.
-        J = np.zeros((n*m + 1, n*m + 1))
+        J = np.zeros((n*m + 1, n*m + 1), order="F")
         eye = np.eye(m)
         for t1 in range(n):
             rows = slice(t1*m, (t1 + 1)*m)
@@ -63,8 +63,12 @@ def newton_iterates(candidate, period, temporal, spatial, steps):
         J[:n*m, -1] = (D @ values).ravel()
         J[-1, :n*m] = tangent.ravel()
         rhs = -np.r_[F.ravel(), np.sum((values - reference)*tangent)]
-        step = scipy_solve(J, rhs, overwrite_a=True, check_finite=False)
-        del J
+        # Explicit LAPACK call because SciPy 1.17's high-level solver
+        # copies even a Fortran-contiguous matrix with overwrite_a=True.
+        factors, _, step, info = dgesv(J, rhs, overwrite_a=True, overwrite_b=True)
+        if info != 0:
+            raise np.linalg.LinAlgError(f"Dense Newton solve failed: DGESV info={info}")
+        del factors, J
         dv = step[:-1].reshape(n, m)
         print(f'  step {iteration}->{iteration+1}: |dv|_cap = '
               f'{cap_norm(step[-1]/Q_SCALE**2, time_fourier_coefficients(dv)):.3e}', flush=True)

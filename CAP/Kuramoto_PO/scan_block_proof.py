@@ -18,6 +18,7 @@ from diagnose_smooth_cap import (
     build_symmetry_finite_operator_direct,
     direct_ahat_column,
     direct_raw_tail_column,
+    normalize_physical_fourier,
 )
 
 
@@ -91,6 +92,18 @@ def basis_vectors(max_harmonic: int, max_spatial_mode: int):
                 yield harmonic, True, spatial_mode
 
 
+AUDITED_CONFIGURATIONS = {
+    22.0: (160, 40, 160, 60, True, 6421),
+    18.2: (48, 40, 64, 60, True, 1941),
+    9.023989115: (64, 16, 96, 24, False, 2065),
+}
+
+
+def check_cap(label, values, cap):
+    if not np.all(np.isfinite(values)) or np.max(np.abs(values), initial=0) > cap:
+        raise ArithmeticError(f"{label} exceeds its binary64 proof cap {cap:g}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--temporal-modes", type=int, default=160)
@@ -98,6 +111,8 @@ def main():
     parser.add_argument("--refine-threshold", type=float, default=0.88)
     parser.add_argument("--phase-reference", type=Path, default=None,
                         help="candidate .mat whose temporal tangent defines the phase functional")
+    parser.add_argument("--first-proof-data", type=Path,
+                        help="first scan MAT, required with --phase-reference")
     parser.add_argument("--no-symmetry", action="store_true",
                         help="work in the full coefficient space (no n+k parity restriction)")
     parser.add_argument("--output", type=Path, default=None)
@@ -109,6 +124,9 @@ def main():
         / "ks_neumann_cap_candidate.mat",
     )
     args = parser.parse_args()
+    if (args.phase_reference is None) != (args.first_proof_data is None):
+        parser.error("--phase-reference and --first-proof-data must be supplied together")
+    np.seterr(over="raise", divide="raise", invalid="raise", under="ignore")
     global SYMMETRIC
     SYMMETRIC = not args.no_symmetry
     data = loadmat(args.candidate)
@@ -117,28 +135,64 @@ def main():
     nu = q * q
     frequency = float(np.squeeze(data["frequency"])) / nu
     physical = project_half_shift_symmetry(np.asarray(data["velocity_time_fourier"], complex), SYMMETRIC)
-    centered = physical / q
+    check_cap("stored Fourier coefficients", data["velocity_time_fourier"], 2.0**16)
+    centered = normalize_physical_fourier(physical, q)
     candidate_t = (len(centered) - 1) // 2
     candidate_x = centered.shape[1]
 
+    configuration = (args.temporal_modes, args.spatial_modes, candidate_t, candidate_x, SYMMETRIC)
+    expected = AUDITED_CONFIGURATIONS.get(ell)
+    if expected is None or configuration != expected[:5] or len(centered) != 2*candidate_t+1:
+        raise ValueError(f"Unaudited KS configuration: {ell}, {configuration}")
+    if not (2.0**-20 <= frequency <= 2.0**20 and 2.0**-4 <= q <= 1):
+        raise ArithmeticError("Scaled frequency or normalization outside the proof range")
+    k = np.arange(1, 2161, dtype=np.float64)
+    k2 = k * k
+    raw_symbols = nu * (k2 * k2) - k2
+    if np.min(np.abs(raw_symbols)) < 2.0**-10:
+        raise ArithmeticError("Computed raw symbols insufficiently separated from zero")
+    check_cap("raw and shifted symbols", np.r_[raw_symbols, raw_symbols + 1/nu], 2.0**47)
     projected_data = dict(data)
     projected_data["velocity_time_fourier"] = physical
     phase_candidate = None
+    reference_physical = physical
+    reference_frequency = float(np.squeeze(data["frequency"]))
     if args.phase_reference is not None:
         ref = loadmat(args.phase_reference)
-        assert abs(float(np.squeeze(ref["interval_length"])) - ell) < 1e-14
-        phase_candidate = {"velocity_time_fourier": project_half_shift_symmetry(
-            np.asarray(ref["velocity_time_fourier"], complex), SYMMETRIC)}
+        first = loadmat(args.first_proof_data,
+                        variable_names=["phase_row", "allowed", "symmetric", "phase_reference_used",
+                                        "source_interval_length", "source_frequency",
+                                        "projected_velocity_time_fourier"])
+        reference_frequency = float(np.squeeze(ref["frequency"]))
+        assert float(np.squeeze(ref["interval_length"])) == ell
+        check_cap("reference Fourier coefficients", ref["velocity_time_fourier"], 2.0**16)
+        reference_physical = project_half_shift_symmetry(ref["velocity_time_fourier"], SYMMETRIC)
+        assert reference_physical.shape == physical.shape
+        assert first["source_interval_length"].item() == ell
+        assert first["source_frequency"].item() == reference_frequency
+        assert first["symmetric"].item() == int(SYMMETRIC) and first["phase_reference_used"].item() == 0
+        assert np.array_equal(reference_physical, first["projected_velocity_time_fourier"])
+        phase_candidate = {"velocity_time_fourier": reference_physical}
     finite_operator, allowed, constants = build_symmetry_finite_operator_direct(
         projected_data, args.temporal_modes, args.spatial_modes, SYMMETRIC, phase_candidate
     )
+    assert (q, nu, frequency) == (constants["q"], constants["nu"], constants["frequency"])
+    assert finite_operator.shape == (expected[5], expected[5])
+    assert np.array_equal(allowed, core_layout(*configuration[:2], SYMMETRIC)[1])
+    if phase_candidate is not None:
+        assert np.array_equal(constants["phase_row"], first["phase_row"].ravel())
+        assert np.array_equal(allowed, first["allowed"].ravel())
+    check_cap("finite operator", finite_operator, 2.0**32)
+    check_cap("smoothing entries", constants["sinv_allowed"], 2.0**47)
     inverse = np.linalg.inv(finite_operator)
+    check_cap("finite inverse entries", inverse, 2.0**20)
     finite_defect = float(
         np.linalg.norm(np.eye(len(inverse)) - inverse @ finite_operator, 1)
     )
     inverse_state = inverse[:, 1:]
     inverse_column_norms = np.sum(np.abs(inverse_state), axis=0)
 
+    check_cap("inverse state column norms", inverse_column_norms, 2.0**20)
     maximum_finite_tail = (0.0, None)
     for harmonic, is_sine, spatial_mode in basis_vectors(
         args.temporal_modes, args.spatial_modes
@@ -161,6 +215,7 @@ def main():
             )
 
     maximum_coarse = (0.0, None)
+    interface_core_max = 0.0
     refine = []
     max_t = args.temporal_modes + candidate_t
     max_x = args.spatial_modes + candidate_x
@@ -182,6 +237,8 @@ def main():
         core = core_part(
             ahat, args.temporal_modes, args.spatial_modes, allowed
         )
+        check_cap("interface core entries", core, 2.0**47)
+        interface_core_max = max(interface_core_max, np.max(np.abs(core)))
         cross_coarse = float(
             np.dot(inverse_column_norms, np.abs(core))
         )
@@ -229,7 +286,8 @@ def main():
     minimum_output_harmonic = temporal_far_start - candidate_t
 
     def inverse_continuous_sup(spatial_mode, minimum_harmonic):
-        p = abs(nu * spatial_mode**4 - spatial_mode**2)
+        k2 = spatial_mode * spatial_mode
+        p = abs(nu * (k2 * k2) - k2)
         z0 = frequency * minimum_harmonic
         z = max(z0, (np.sqrt(2.0) - 1.0) * p)
         return (p + z) / (p * p + z * z)
@@ -281,7 +339,8 @@ def main():
             )
 
     def inverse_all_time_sup(spatial_mode):
-        p = abs(nu * spatial_mode**4 - spatial_mode**2)
+        k2 = spatial_mode * spatial_mode
+        p = abs(nu * (k2 * k2) - k2)
         z = (np.sqrt(2.0) - 1.0) * p
         return max(1.0 / p, (p + z) / (p * p + z * z))
 
@@ -400,14 +459,16 @@ def main():
     z_factor = np.sqrt(2.0) - 1.0
     tail_space_candidates = []
     for spatial_mode in range(1, args.spatial_modes + 1):
-        p = abs(nu * spatial_mode**4 - spatial_mode**2)
+        k2 = spatial_mode * spatial_mode
+        p = abs(nu * (k2 * k2) - k2)
         z0 = frequency * (args.temporal_modes + 1)
         z = max(z0, z_factor * p)
         tail_space_candidates.append(
             spatial_mode * (p + z) / (p * p + z * z)
         )
     spatial_mode = args.spatial_modes + 1
-    p = abs(nu * spatial_mode**4 - spatial_mode**2)
+    k2 = spatial_mode * spatial_mode
+    p = abs(nu * (k2 * k2) - k2)
     z = z_factor * p
     tail_space_candidates.append(
         spatial_mode * max(1.0 / p, (p + z) / (p * p + z * z))
@@ -424,7 +485,17 @@ def main():
             temporal_derivative(candidate_t) @ full_candidate_real, frequency, nu
         ), args.temporal_modes, args.spatial_modes)
 
+    summary_values = [finite_defect, np.linalg.norm(finite_operator, 1),
+                      maximum_finite_tail[0], frequency_tail, maximum_coarse[0],
+                      maximum_refined[0], maximum_temporal_gap[0], maximum_temporal_far[0],
+                      maximum_spatial_far[0], quadratic_bound, args.refine_threshold]
+    check_cap("floating-point proof summaries", summary_values, 2.0**100)
     print(f"dimension={len(inverse)}")
+    print(f"range checks: physical_coeff_max={np.max(np.abs(physical)):.17g}, "
+          f"finite_operator_max={np.max(np.abs(finite_operator)):.17g}, "
+          f"min_raw_symbol={np.min(np.abs(raw_symbols)):.17g}, "
+          f"core_max={interface_core_max:.17g}, inverse_state_norm_max={max(inverse_column_norms):.17g}, "
+          f"largest_direct_column={(2*(temporal_far_start-1+candidate_t)+1)*(max_x+candidate_x)}")
     print(f"finite_defect={finite_defect:.16e}")
     print(f"inverse_norm_1={np.linalg.norm(inverse, 1):.16e}")
     print(
@@ -493,6 +564,12 @@ def main():
                 "tail_space_mid": tail_space,
                 "frequency_mid": frequency,
                 "nu_mid": nu,
+                "q_mid": q,
+                "reference_velocity_time_fourier": reference_physical,
+                "reference_frequency": reference_frequency,
+                "raw_symbol_min_mid": np.min(np.abs(raw_symbols)),
+                "interface_core_max": interface_core_max,
+                "inverse_state_norm_max": max(inverse_column_norms),
                 "projected_velocity_time_fourier": physical,
                 "source_frequency": np.squeeze(data["frequency"]),
                 "source_interval_length": ell,

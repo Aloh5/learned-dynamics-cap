@@ -151,6 +151,14 @@ def core_multiplication_rows(
     return out
 
 
+def normalize_physical_fourier(physical: np.ndarray, q: float) -> np.ndarray:
+    physical = np.asarray(physical, dtype=np.complex128)
+    scaled = np.empty_like(physical)
+    scaled.real = physical.real / q
+    scaled.imag = physical.imag / q
+    return scaled
+
+
 def apply_sinv_real(
     coefficients: np.ndarray, frequency: float, nu: float
 ) -> np.ndarray:
@@ -160,9 +168,11 @@ def apply_sinv_real(
     c = 1.0 / nu
     spatial = np.arange(1, coefficients.shape[1] + 1, dtype=float)
     harmonic = np.arange(1, temporal_modes + 1, dtype=float)[:, None]
-    p = nu * spatial**4 - spatial**2 + c
+    k2 = spatial * spatial
+    k4 = k2 * k2
+    p = nu * k4 - k2 + c
     temporal = frequency * harmonic
-    denominator = p[None, :] ** 2 + temporal**2
+    denominator = p[None, :] * p[None, :] + temporal * temporal
     cosine = coefficients[1 : temporal_modes + 1]
     sine = coefficients[temporal_modes + 1 :]
     out = np.empty_like(coefficients)
@@ -184,9 +194,11 @@ def apply_raw_linear_inverse_real(
     temporal_modes = (coefficients.shape[0] - 1) // 2
     spatial = np.arange(1, coefficients.shape[1] + 1, dtype=float)
     harmonic = np.arange(1, temporal_modes + 1, dtype=float)[:, None]
-    p = nu * spatial**4 - spatial**2
+    k2 = spatial * spatial
+    k4 = k2 * k2
+    p = nu * k4 - k2
     temporal = frequency * harmonic
-    denominator = p[None, :] ** 2 + temporal**2
+    denominator = p[None, :] * p[None, :] + temporal * temporal
     cosine = coefficients[1 : temporal_modes + 1]
     sine = coefficients[temporal_modes + 1 :]
     out = np.empty_like(coefficients)
@@ -229,8 +241,11 @@ def direct_product_derivative_column(
     else:
         rows = np.arange(len(centered)) + offset
         if input_is_sine:
-            temporal_product[rows + input_harmonic] += -0.5j * centered
-            temporal_product[rows - input_harmonic] += 0.5j * centered
+            shift = np.empty_like(centered)
+            shift.real = 0.5 * centered.imag
+            shift.imag = -0.5 * centered.real
+            temporal_product[rows + input_harmonic] += shift
+            temporal_product[rows - input_harmonic] -= shift
         else:
             temporal_product[rows + input_harmonic] += 0.5 * centered
             temporal_product[rows - input_harmonic] += 0.5 * centered
@@ -311,7 +326,7 @@ def build_symmetry_finite_operator_direct(
     q = np.pi / ell
     nu = q * q
     frequency = float(np.squeeze(candidate["frequency"])) / nu
-    centered = np.asarray(candidate["velocity_time_fourier"], complex) / q
+    centered = normalize_physical_fourier(candidate["velocity_time_fourier"], q)
     candidate_modes = (len(centered) - 1) // 2
     if symmetric:
         for row, harmonic in enumerate(range(-candidate_modes, candidate_modes + 1)):
@@ -327,14 +342,17 @@ def build_symmetry_finite_operator_direct(
     sinv = np.zeros((state_dimension, state_dimension))
     for spatial_index in range(spatial_modes):
         k = spatial_index + 1
-        p = nu * k**4 - k**2 + c
+        k2 = k * k
+        k4 = k2 * k2
+        p = nu * k4 - k2 + c
         sinv[spatial_index, spatial_index] = 1.0 / p
         for harmonic in range(1, temporal_modes + 1):
             cosine = harmonic * spatial_modes + spatial_index
             sine = (temporal_modes + harmonic) * spatial_modes + spatial_index
-            denominator = p * p + (frequency * harmonic) ** 2
+            z = frequency * harmonic
+            denominator = p * p + z * z
             sinv[np.ix_([cosine, sine], [cosine, sine])] = np.asarray(
-                [[p, -frequency * harmonic], [frequency * harmonic, p]]
+                [[p, -z], [z, p]]
             ) / denominator
 
     harmonics = np.r_[
@@ -354,6 +372,7 @@ def build_symmetry_finite_operator_direct(
     ) if symmetric else np.arange(state_dimension)
     sinv_allowed = sinv[np.ix_(allowed, allowed)]
     derivative_allowed = derivative[np.ix_(allowed, allowed)]
+    del sinv, derivative
     candidate_real = real_time_coefficients(
         centered[:, :spatial_modes], temporal_modes
     ).reshape(-1)[allowed]
@@ -364,7 +383,7 @@ def build_symmetry_finite_operator_direct(
     if phase_candidate is not None:
         # Phase functional of another approximation (same slice as an earlier
         # proof). The frequency column keeps the tangent of this center.
-        ref = np.asarray(phase_candidate["velocity_time_fourier"], complex) / q
+        ref = normalize_physical_fourier(phase_candidate["velocity_time_fourier"], q)
         ref_modes = (len(ref) - 1) // 2
         if symmetric:
             for row, harmonic in enumerate(range(-ref_modes, ref_modes + 1)):
@@ -412,6 +431,7 @@ def build_symmetry_finite_operator_direct(
         ]
     )
     return operator, allowed, {
+        "q": q,
         "nu": nu,
         "c": c,
         "frequency": frequency,
