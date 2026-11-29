@@ -1,0 +1,39 @@
+{
+  "sensors": 4,
+  "fd_order": 2,
+  "surrogate_dt": 0.005,
+  "heldout_error_by_ridge": {
+    "0.0": 0.11682159266999734,
+    "1e-10": 0.11682159266997907,
+    "1e-08": 0.11682159266817266,
+    "1e-06": 0.11682159248752998
+  },
+  "best_heldout_error": 0.11682159248752998,
+  "ridge_trials": [
+    {
+      "ridge": 1e-06,
+      "heldout_error": 0.11682159248752998,
+      "bounded": false,
+      "rollout_time": 8.700000000000001
+    },
+    {
+      "ridge": 1e-08,
+      "heldout_error": 0.11682159266817266,
+      "bounded": false,
+      "rollout_time": 8.700000000000001
+    },
+    {
+      "ridge": 1e-10,
+      "heldout_error": 0.11682159266997907,
+      "bounded": false,
+      "rollout_time": 8.700000000000001
+    },
+    {
+      "ridge": 0.0,
+      "heldout_error": 0.11682159266999734,
+      "bounded": false,
+      "rollout_time": 8.700000000000001
+    }
+  ],
+  "status": "every rollout diverged"
+}

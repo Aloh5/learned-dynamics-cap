@@ -57,7 +57,12 @@ jmult=intval(ones(size(k)));jmult(nz)=1./(1i*intval(k(nz))*ref);
 f=uu+jmult.*(uu-2*shift.*gg);f(nz)=f(nz)+(omega/ref-1)*uu(nz);f(R+1)=uu(R+1)-2*gg(R+1);
 res=[phase*u0-intval(D.phase_target);f];
 core=[1;R+2+(-N:N)'];ares=tailA*res;ares(core)=A*res(core);
-Y=wnorm_aug(ares,nu)+2*Anorm*Jnorm*gerror;
+Yfinite=abs(ares(1))+wnorm(ares(core(2:end)),nu);
+tailmask=true(size(ares));tailmask(core)=false;
+Ytail=sum(abs(ares(tailmask)).*(nu.^abs(k(tailmask(2:end)))));
+Yrem=2*Anorm*Jnorm*gerror;
+Y=wnorm_aug(ares,nu)+Yrem;
+fprintf('Y decomposition: finite %.6e, tail %.6e, nonlinear remainder %.6e\n',sup(Yfinite),sup(Ytail),sup(Yrem));
 % Finite input columns through N+P and every output through N+2P.
 M=N+P; K=N+2*P; ki=(-M:M);ko=(-K:K)';
 idx=ko-ki+P+1;valid=(idx>=1)&(idx<=2*P+1);
@@ -86,6 +91,27 @@ fprintf('Y <= %.16e, Z0 <= %.16e, ||A|| <= %.6g (finite %.6g, tail %.6g)\n',sup(
 % Every inequality is evaluated on the entire requested ball.
 radius_decimal=getenv('MG_CAP_RADIUS');
 if isempty(radius_decimal),radius_decimal='0.0006';end
+% Admissible radius interval. The ball constants computed at a trial radius
+% r_ball bound those at every smaller radius, so the roots of
+% Y+(Z0-1)r+C(r_ball)r^2/2 enclose the admissible radii below r_ball.
+r_ball=intval('1e-3');disc=intval(NaN);r_minus=intval(NaN);r_plus=intval(NaN);r_upper=NaN;
+if sup(max(inverse_norms)*r_ball)<1
+    ib=inverse_norms./(1-inverse_norms*r_ball);
+    Lb=sum(residues.*ib.^2);Wb=sum(2*residues.*ib.^3);
+    Cb=max([APnorm*(1+2*tau*Lbar)/ref,2*AJnorm*Wb,APnorm*(1+2*tau*Lb)/ref,APnorm*2*tau^2/ref*Hbar]);
+    disc=(1-Z0)^2-2*Cb*Y;
+    if inf(disc)>0
+        r_minus=((1-Z0)-sqrt(disc))/Cb;r_plus=((1-Z0)+sqrt(disc))/Cb;
+        r_upper=min([inf(r_plus),inf((1-Z0)/Cb),inf(r_ball)]);
+    end
+end
+fprintf('Admissible radii with C(r_ball=1e-3)=%.6g: r_- <= %.6e, admissible up to >= %.6e\n',sup(Cb),sup(r_minus),r_upper);
+if strcmp(radius_decimal,'auto')
+    assert(inf(disc)>0,'No admissible radius: the radii polynomial has no real roots.');
+    rr=sup(r_minus)*1.5;e=floor(log10(rr));mant=ceil(rr/10^(e-1))/10;
+    radius_decimal=sprintf('%.1fe%d',mant,e);
+    fprintf('Automatic radius %s\n',radius_decimal);
+end
 r=intval(radius_decimal);rd=sup(r);
 assert(inf(r)>0 && isfinite(rd),'Radius must be finite and positive.');
 assert(inf(omega-r)>0,'Ball includes nonpositive frequency.');
@@ -115,7 +141,7 @@ cert=struct('proof_success',true,'fixed_parameters',true,'feedback',0.2,'damping
     'period_lower',inf(period),'period_upper',sup(period),'nonconstant_coefficient_lower',nonconstant_lower,...
     'reciprocal_defect_upper',sup(max(epsilons)),'reciprocal_norm_upper',sup(max(inverse_norms)),...
     'pole_neighborhood_factor',sup(max(inverse_norms)*r),'finite_inverse_defect_upper',sup(finite_inverse_defect),...
-    'state_derivative_bound_upper',sup(Lbar),'ball_Gprime_bound_upper',sup(Lball),'ball_Gsecond_bound_upper',sup(W),'G_phase_derivative_bound_upper',sup(Hbar),'Zfinite_upper',sup(Zfinite),'Ztail_upper',sup(Ztail),'Zerrors_upper',sup(Zerrors),'complete_infinite_tail',true,'interval_arithmetic','INTLAB 13');
+    'state_derivative_bound_upper',sup(Lbar),'ball_Gprime_bound_upper',sup(Lball),'ball_Gsecond_bound_upper',sup(W),'G_phase_derivative_bound_upper',sup(Hbar),'Zfinite_upper',sup(Zfinite),'Ztail_upper',sup(Ztail),'Zerrors_upper',sup(Zerrors),'Y_finite_upper',sup(Yfinite),'Y_tail_upper',sup(Ytail),'Y_nonlinear_remainder_upper',sup(Yrem),'radius_lower_root_upper',sup(r_minus),'radius_upper_root_lower',inf(r_plus),'admissible_radius_upper',r_upper,'r_ball_for_roots',sup(r_ball),'complete_infinite_tail',true,'interval_arithmetic','INTLAB 13');
 fid=fopen(certfile,'w');fprintf(fid,'%s\n',jsonencode(cert,PrettyPrint=true));fclose(fid);
 save(fullfile(out,'mg_fixed_parameter_bounds.mat'),'Y','Z0','C','r','polynomial','contraction','period','epsilons','inverse_norms','Zfinite','Ztail','Zerrors','finite_inverse_defect','cert');
 disp(cert)

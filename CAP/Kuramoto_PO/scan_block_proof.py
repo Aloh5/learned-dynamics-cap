@@ -21,14 +21,17 @@ from diagnose_smooth_cap import (
 )
 
 
-def project_half_shift_symmetry(centered: np.ndarray) -> np.ndarray:
-    """Project onto u(theta+pi,x)=-u(theta,pi-x), i.e. n+k even."""
+def project_half_shift_symmetry(centered: np.ndarray, symmetric: bool = True) -> np.ndarray:
+    """Project onto u(theta+pi,x)=-u(theta,pi-x), i.e. n+k even, if symmetric.
+
+    The real-polynomial representation is canonicalized in either case."""
     centered = np.asarray(centered, complex).copy()
     modes = (len(centered) - 1) // 2
-    for row, harmonic in enumerate(range(-modes, modes + 1)):
-        for spatial_mode in range(1, centered.shape[1] + 1):
-            if (harmonic + spatial_mode) % 2:
-                centered[row, spatial_mode - 1] = 0.0
+    if symmetric:
+        for row, harmonic in enumerate(range(-modes, modes + 1)):
+            for spatial_mode in range(1, centered.shape[1] + 1):
+                if (harmonic + spatial_mode) % 2:
+                    centered[row, spatial_mode - 1] = 0.0
     # Canonical real polynomial: avoid treating FFT conjugacy roundoff as
     # different coefficients in the numerical and interval operators.
     centered[modes] = centered[modes].real
@@ -36,12 +39,14 @@ def project_half_shift_symmetry(centered: np.ndarray) -> np.ndarray:
     return centered
 
 
-def core_layout(temporal_modes: int, spatial_modes: int):
+def core_layout(temporal_modes: int, spatial_modes: int, symmetric: bool = True):
     harmonics = np.r_[
         0,
         np.arange(1, temporal_modes + 1),
         np.arange(1, temporal_modes + 1),
     ]
+    if not symmetric:
+        return harmonics, np.arange((2 * temporal_modes + 1) * spatial_modes)
     allowed = np.flatnonzero(
         (
             np.repeat(harmonics, spatial_modes)
@@ -73,10 +78,13 @@ def tail_norm(column, temporal_modes, spatial_modes):
     return float(np.sum(np.abs(column[mask])))
 
 
+SYMMETRIC = True
+
+
 def basis_vectors(max_harmonic: int, max_spatial_mode: int):
     for harmonic in range(max_harmonic + 1):
         for spatial_mode in range(1, max_spatial_mode + 1):
-            if (harmonic + spatial_mode) % 2:
+            if SYMMETRIC and (harmonic + spatial_mode) % 2:
                 continue
             yield harmonic, False, spatial_mode
             if harmonic:
@@ -88,6 +96,10 @@ def main():
     parser.add_argument("--temporal-modes", type=int, default=160)
     parser.add_argument("--spatial-modes", type=int, default=40)
     parser.add_argument("--refine-threshold", type=float, default=0.88)
+    parser.add_argument("--phase-reference", type=Path, default=None,
+                        help="candidate .mat whose temporal tangent defines the phase functional")
+    parser.add_argument("--no-symmetry", action="store_true",
+                        help="work in the full coefficient space (no n+k parity restriction)")
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument(
         "--candidate",
@@ -97,20 +109,28 @@ def main():
         / "ks_neumann_cap_candidate.mat",
     )
     args = parser.parse_args()
+    global SYMMETRIC
+    SYMMETRIC = not args.no_symmetry
     data = loadmat(args.candidate)
     ell = float(np.squeeze(data["interval_length"]))
     q = np.pi / ell
     nu = q * q
     frequency = float(np.squeeze(data["frequency"])) / nu
-    physical = project_half_shift_symmetry(np.asarray(data["velocity_time_fourier"], complex))
+    physical = project_half_shift_symmetry(np.asarray(data["velocity_time_fourier"], complex), SYMMETRIC)
     centered = physical / q
     candidate_t = (len(centered) - 1) // 2
     candidate_x = centered.shape[1]
 
     projected_data = dict(data)
     projected_data["velocity_time_fourier"] = physical
+    phase_candidate = None
+    if args.phase_reference is not None:
+        ref = loadmat(args.phase_reference)
+        assert abs(float(np.squeeze(ref["interval_length"])) - ell) < 1e-14
+        phase_candidate = {"velocity_time_fourier": project_half_shift_symmetry(
+            np.asarray(ref["velocity_time_fourier"], complex), SYMMETRIC)}
     finite_operator, allowed, constants = build_symmetry_finite_operator_direct(
-        projected_data, args.temporal_modes, args.spatial_modes
+        projected_data, args.temporal_modes, args.spatial_modes, SYMMETRIC, phase_candidate
     )
     inverse = np.linalg.inv(finite_operator)
     finite_defect = float(
@@ -476,9 +496,13 @@ def main():
                 "projected_velocity_time_fourier": physical,
                 "source_frequency": np.squeeze(data["frequency"]),
                 "source_interval_length": ell,
+                "symmetric": int(SYMMETRIC),
                 # This finite-rank operator is part of the mathematical
                 # certificate.  It is regenerated rather than committed.
                 "finite_inverse": inverse,
+                "phase_row": constants["phase_row"],
+                "allowed": allowed,
+                "phase_reference_used": int(args.phase_reference is not None),
             },
             do_compression=True,
         )

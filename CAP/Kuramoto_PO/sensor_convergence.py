@@ -18,6 +18,7 @@ point only; nothing here is a proof.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -25,12 +26,13 @@ import numpy as np
 from ks_neumann import (NeumannKSConfig, collocation_residual, nonlinear_sine_jacobian,
     spatial_wavenumbers, temporal_differentiation_matrix, time_fourier_coefficients,
     time_values_from_fourier, oversampled_residual)
-from sensor_experiment import (HERE, CERTIFIED_PERIOD, Q_SCALE, simulate_truth, sensor_sites,
-    sine_matrix, NodalQuadratic, rk4, surrogate_orbits, reconstruct_dst, cap_norm,
+from sensor_experiment import (HERE, Q_SCALE, L, simulate_truth, sensor_sites,
+    sine_matrix, nodal_model, rk4, surrogate_orbits, reconstruct_dst, cap_norm,
     fit_polynomial_vector_field)
+from scan_block_proof import project_half_shift_symmetry
 from sensor_spectral_candidate import finite_difference
 
-OUT = HERE/'outputs_sensor_convergence'
+OUT = HERE/os.environ.get('KS_SWEEP_OUT', 'outputs_sensor_convergence')
 TRUTH_MODES, DT, BURN, DURATION = 48, 0.1, 300., 3000.
 NEWTON_TEMPORAL, NEWTON_SPATIAL = 32, 48
 
@@ -57,7 +59,7 @@ def newton_true(candidate, period, tol=1e-10, max_iter=30):
     Returns the iteration history: max residual before each step and the size
     of each correction in norm (25) (state and frequency parts together).
     """
-    config = NeumannKSConfig(spatial_modes=NEWTON_SPATIAL, full_grid_nodes=4*NEWTON_SPATIAL)
+    config = NeumannKSConfig(interval_length=L, spatial_modes=NEWTON_SPATIAL, full_grid_nodes=4*NEWTON_SPATIAL)
     values = time_values_from_fourier(pad(candidate, NEWTON_TEMPORAL, NEWTON_SPATIAL))
     frequency = 2*np.pi/period
     n, m = values.shape
@@ -87,7 +89,7 @@ def newton_true(candidate, period, tol=1e-10, max_iter=30):
     return history, converged, time_fourier_coefficients(values), 2*np.pi/frequency
 
 
-def run(M, fd_order, out):
+def run(M, fd_order, out, degree=2):
     data = truth_data()
     x = sensor_sites('regular', M)
     Y = data @ sine_matrix(x, TRUTH_MODES).T
@@ -96,16 +98,16 @@ def run(M, fd_order, out):
     surrogate_dt = 0.005 if M <= 32 else 0.002
     fits = []
     for lam in (0., 1e-10, 1e-8, 1e-6):
-        model = fit_polynomial_vector_field(Y[:split], Ydot[:split], degree=2,
+        model = fit_polynomial_vector_field(Y[:split], Ydot[:split], degree=degree,
                                             regularization=lam, normalize=True)
         err = np.linalg.norm(model.predict(Y[split:]) - Ydot[split:])/np.linalg.norm(Ydot[split:])
         fits.append((float(err), lam, model))
-    record = dict(sensors=M, fd_order=fd_order, surrogate_dt=surrogate_dt,
+    record = dict(sensors=M, fd_order=fd_order, degree=degree, length=L, surrogate_dt=surrogate_dt,
                   heldout_error_by_ridge={str(lam): err for err, lam, _ in fits},
                   best_heldout_error=min(f[0] for f in fits), ridge_trials=[])
     chosen = None
     for err, lam, model in sorted(fits, key=lambda t: t[0]):
-        f = NodalQuadratic(model)
+        f = nodal_model(model, degree)
         traj, bounded = rk4(f, Y[split], surrogate_dt, int(round(2300/surrogate_dt)),
                             int(round(DT/surrogate_dt)))
         record['ridge_trials'].append(dict(ridge=lam, heldout_error=err, bounded=bool(bounded),
@@ -125,14 +127,17 @@ def run(M, fd_order, out):
     arrays = {}
     for index, orbit in enumerate(orbits):
         candidate = reconstruct_dst(time_fourier_coefficients(orbit['values']), M)
-        config = NeumannKSConfig(spatial_modes=NEWTON_SPATIAL, full_grid_nodes=4*NEWTON_SPATIAL)
+        config = NeumannKSConfig(interval_length=L, spatial_modes=NEWTON_SPATIAL, full_grid_nodes=4*NEWTON_SPATIAL)
         _, over = oversampled_residual(time_values_from_fourier(
             pad(candidate, NEWTON_TEMPORAL, NEWTON_SPATIAL)), 2*np.pi/orbit['period'], config)
         history, converged, refined, period = newton_true(candidate, orbit['period'])
         reference = pad(refined, NEWTON_TEMPORAL, NEWTON_SPATIAL)
         frozen = pad(candidate, NEWTON_TEMPORAL, NEWTON_SPATIAL)
         distance = cap_norm((2*np.pi/orbit['period'] - 2*np.pi/period)/Q_SCALE**2, frozen - reference)
+        projected = project_half_shift_symmetry(candidate)
+        symmetry_defect = float(np.linalg.norm(projected - candidate)/np.linalg.norm(candidate))
         row = dict(orbit=index, surrogate_period=orbit['period'], harmonic_balance_rms=orbit['rms'],
+                   symmetry_defect=symmetry_defect,
                    initial_defect_max=history[0]['residual_max'],
                    initial_defect_oversampled_rms=float(np.sqrt(np.mean(over**2))),
                    first_newton_correction=history[0].get('correction_cap_norm'),
@@ -154,10 +159,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sensors', type=int, required=True)
     ap.add_argument('--fd-order', type=int, choices=(2, 4), default=2)
+    ap.add_argument('--degree', type=int, default=2)
     args = ap.parse_args()
-    out = OUT/f'fd{args.fd_order}'
+    out = OUT/(f'fd{args.fd_order}' + ('' if args.degree == 2 else f'_deg{args.degree}'))
     out.mkdir(parents=True, exist_ok=True)
-    record = run(args.sensors, args.fd_order, out)
+    record = run(args.sensors, args.fd_order, out, args.degree)
     (out/f'M{args.sensors}.json').write_text(json.dumps(record, indent=2) + '\n')
     print('DONE', args.sensors, record['status'], flush=True)
 

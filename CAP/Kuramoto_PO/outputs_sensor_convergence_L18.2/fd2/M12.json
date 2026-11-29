@@ -1,0 +1,37 @@
+{
+  "sensors": 12,
+  "fd_order": 2,
+  "surrogate_dt": 0.005,
+  "heldout_error_by_ridge": {
+    "0.0": 0.0005040068179706003,
+    "1e-10": 0.0005040098882145417,
+    "1e-08": 0.0005044548038315723,
+    "1e-06": 0.0005259274116251164
+  },
+  "best_heldout_error": 0.0005040068179706003,
+  "ridge_trials": [
+    {
+      "ridge": 0.0,
+      "heldout_error": 0.0005040068179706003,
+      "bounded": false,
+      "rollout_time": 8.1
+    },
+    {
+      "ridge": 1e-10,
+      "heldout_error": 0.0005040098882145417,
+      "bounded": false,
+      "rollout_time": 8.200000000000001
+    },
+    {
+      "ridge": 1e-08,
+      "heldout_error": 0.0005044548038315723,
+      "bounded": true,
+      "rollout_time": 2300.0
+    }
+  ],
+  "ridge": 1e-08,
+  "heldout_error": 0.0005044548038315723,
+  "rollout_std_ratio": 1.733340093356808,
+  "orbits": [],
+  "status": "no periodic orbit found"
+}

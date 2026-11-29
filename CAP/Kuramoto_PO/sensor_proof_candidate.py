@@ -124,7 +124,7 @@ def main():
                 true_system_optimizer_calls=len(STAGES),
                 candidate_origin='sensor_surrogate_then_true_newton')
     savemat(out/'ks_neumann_cap_candidate.mat', data)
-    record = dict(sensors=args.sensors, ridge=best[1], frozen_surrogate_period=chosen['surrogate_period'],
+    record = dict(sensors=args.sensors, ridge=best[1], heldout_derivative_error=best[0], frozen_surrogate_period=chosen['surrogate_period'],
                   frozen_symmetry_defect=chosen['symmetry_defect'], refined_period=period,
                   true_oversampled_residual_rms=float(np.sqrt(np.mean(residual**2))),
                   true_oversampled_residual_max=float(np.max(np.abs(residual))),

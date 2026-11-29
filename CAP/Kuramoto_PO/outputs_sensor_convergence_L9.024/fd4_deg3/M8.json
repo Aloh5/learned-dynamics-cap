@@ -1,0 +1,116 @@
+{
+  "sensors": 8,
+  "fd_order": 4,
+  "degree": 3,
+  "length": 9.023989115,
+  "surrogate_dt": 0.005,
+  "heldout_error_by_ridge": {
+    "0.0": 7.796961993891655e-06,
+    "1e-10": 7.5728223977179565e-06,
+    "1e-08": 7.614919343844451e-06,
+    "1e-06": 9.106404803003549e-06
+  },
+  "best_heldout_error": 7.5728223977179565e-06,
+  "ridge_trials": [
+    {
+      "ridge": 1e-10,
+      "heldout_error": 7.5728223977179565e-06,
+      "bounded": true,
+      "rollout_time": 2300.0
+    }
+  ],
+  "ridge": 1e-10,
+  "heldout_error": 7.5728223977179565e-06,
+  "rollout_std_ratio": 1.000556006270742,
+  "orbits": [
+    {
+      "orbit": 0,
+      "surrogate_period": 104.22336748708284,
+      "harmonic_balance_rms": 2.65144992960321e-16,
+      "symmetry_defect": 0.6815036444857331,
+      "initial_defect_max": 0.2481370430855523,
+      "initial_defect_oversampled_rms": 0.02122117675522635,
+      "first_newton_correction": 1.2740054418003965,
+      "newton_converged": true,
+      "newton_corrections": 5,
+      "true_period": 103.5887557043533,
+      "distance_to_true_orbit": 1.583614115431936,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.2481370430855523,
+          "correction_cap_norm": 1.2740054418003965
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.005373210092202901,
+          "correction_cap_norm": 0.33614218313165256
+        },
+        {
+          "iteration": 2,
+          "residual_max": 0.00034599558743941827,
+          "correction_cap_norm": 0.05893273847786044
+        },
+        {
+          "iteration": 3,
+          "residual_max": 1.0484433391133585e-05,
+          "correction_cap_norm": 0.001866309775465459
+        },
+        {
+          "iteration": 4,
+          "residual_max": 1.0433187758174256e-08,
+          "correction_cap_norm": 1.8575826920408237e-06
+        },
+        {
+          "iteration": 5,
+          "residual_max": 1.0880185641326534e-14
+        }
+      ]
+    },
+    {
+      "orbit": 1,
+      "surrogate_period": 104.09121078524348,
+      "harmonic_balance_rms": 2.9236639197474127e-16,
+      "symmetry_defect": 0.6814380998814608,
+      "initial_defect_max": 0.24687029453535445,
+      "initial_defect_oversampled_rms": 0.020883946698697038,
+      "first_newton_correction": 1.0671067685602293,
+      "newton_converged": true,
+      "newton_corrections": 5,
+      "true_period": 103.58897878810676,
+      "distance_to_true_orbit": 1.3421234696496938,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.24687029453535445,
+          "correction_cap_norm": 1.0671067685602293
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0036305210728860005,
+          "correction_cap_norm": 0.26739235688696783
+        },
+        {
+          "iteration": 2,
+          "residual_max": 0.00024331238832608904,
+          "correction_cap_norm": 0.038750178329854904
+        },
+        {
+          "iteration": 3,
+          "residual_max": 5.132343108282811e-06,
+          "correction_cap_norm": 0.0008287296101681315
+        },
+        {
+          "iteration": 4,
+          "residual_max": 2.3332943355214297e-09,
+          "correction_cap_norm": 3.7729594248112294e-07
+        },
+        {
+          "iteration": 5,
+          "residual_max": 1.9984014443252818e-15
+        }
+      ]
+    }
+  ],
+  "status": "ok"
+}

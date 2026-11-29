@@ -1,0 +1,57 @@
+{
+  "coefficient_reproduction_error": 0.0,
+  "degree5_period": 46.731007818332884,
+  "models": {
+    "cubic_single_window": {
+      "status": "no periodic orbit converged",
+      "orbits": [],
+      "shooting_attempts": [
+        46.5,
+        46.0,
+        46.5,
+        46.0,
+        46.0,
+        46.5,
+        46.0,
+        46.0,
+        49.0,
+        47.5
+      ]
+    },
+    "cubic_five_window": {
+      "status": "ok",
+      "orbits": [
+        {
+          "orbit": 0,
+          "shooting_period": 46.84316106067646,
+          "shooting_closure": 7.139165807940052e-14,
+          "refined_period": 46.728214295519756,
+          "period_change_percent": 0.24538643967218696,
+          "proxy_rms_residual": 0.011955128956325771,
+          "ls_nfev": 7,
+          "ls_seconds": 3.820347832981497,
+          "ls_residuals": 2307,
+          "ls_unknowns": 82,
+          "distance_to_degree5_candidate": 0.005976797369116909,
+          "waveform_distance": 0.005896417414154669,
+          "phase_shift": 6.275886934028218,
+          "first_component_only_distance": 0.008298708919902358
+        }
+      ],
+      "shooting_attempts": [
+        47.0,
+        47.0,
+        47.0,
+        47.0,
+        47.0,
+        47.0,
+        47.0,
+        47.0,
+        47.0,
+        47.0
+      ],
+      "best": 0
+    }
+  },
+  "seconds": 197.63429804204497
+}

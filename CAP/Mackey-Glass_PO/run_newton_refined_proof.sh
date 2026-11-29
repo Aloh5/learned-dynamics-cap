@@ -2,7 +2,7 @@
 set -euo pipefail
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 python_binary="${PYTHON_BINARY:-python3}"
-matlab_binary="${MATLAB_BINARY:-/Applications/MATLAB_R2024b.app/bin/matlab}"
+matlab_binary="${MATLAB_BINARY:-matlab}"
 intlab_dir="${INTLAB_PATH:?set INTLAB_PATH to your INTLAB installation}"
 export MG_FIXED_CAP_OUTPUT_DIR="$script_dir/outputs_newton_refined"
 export MG_CAP_RADIUS="${MG_CAP_RADIUS:-1.2e-12}"

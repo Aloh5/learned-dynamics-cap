@@ -82,7 +82,7 @@ no Newton-refined KS certificate is claimed.
 Reproduce from the repository root:
 
 ```sh
-PYTHON_BINARY=.venv/bin/python bash CAP/Mackey-Glass_PO/run_newton_refined_proof.sh
+PYTHON_BINARY=python3 bash CAP/Mackey-Glass_PO/run_newton_refined_proof.sh
 ```
 
 MATLAB_BINARY, INTLAB_PATH, PYTHON_BINARY, and MG_CAP_RADIUS can be overridden.

@@ -1,0 +1,17 @@
+{
+  "source_sha256": "0141e0d8fb074eb347be2b0555894533a60a1636d3425e28d8e0be66ac5b0666",
+  "true_system_newton_steps": 0,
+  "order": 80,
+  "source_order": 200,
+  "history": [
+    {
+      "step": 0,
+      "residual_l1": 0.000256858657853301,
+      "omega": 1.3444885014452017,
+      "physical_period": 46.73290474723836
+    }
+  ],
+  "source_truncation_weighted_l1": 0.0,
+  "frequency_change": 0.0,
+  "state_change_weighted_l1": 0.0
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "center": "CAP/Kuramoto_PO/outputs_newton_steps_160x60/step_2/ks_neumann_cap_candidate.mat",
+    "D_lower": 0.31546187177926888,
+    "D_upper": 0.31546187177949647,
+    "projection_lower": 0.077684804193499,
+    "projection_upper": 0.077684804193500712,
+    "frequency_part_upper": 0.0017147719337788914,
+    "center_period": 75.723918697572941,
+    "newton_corrections": 2
+  },
+  {
+    "center": "CAP/Kuramoto_PO/outputs_newton_steps_160x60/step_3/ks_neumann_cap_candidate.mat",
+    "D_lower": 0.31546188849240603,
+    "D_upper": 0.31546188849263262,
+    "projection_lower": 0.077684804193499,
+    "projection_upper": 0.077684804193500712,
+    "frequency_part_upper": 0.0017147720476664574,
+    "center_period": 75.72391869545352,
+    "newton_corrections": 3
+  },
+  {
+    "center": "CAP/Kuramoto_PO/outputs_sensor_proof/ks_neumann_cap_candidate.mat",
+    "D_lower": 0.31546239514741331,
+    "D_upper": 0.31546239514764024,
+    "projection_lower": 0.077684804193499,
+    "projection_upper": 0.077684804193500712,
+    "frequency_part_upper": 0.0017147720476700101,
+    "center_period": 75.723918695453449,
+    "newton_corrections": 6
+  }
+]

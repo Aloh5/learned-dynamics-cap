@@ -1,0 +1,14 @@
+{
+ "cubic_orbit_period": 46.84316106067775,
+ "degree5_orbit_period": 46.67138256810274,
+ "exported_period": 46.731008567032156,
+ "archived_period": 46.731007818332884,
+ "ls_seconds": 12.666974332998507,
+ "ls_nfev": 6,
+ "ls_residuals": 2307,
+ "ls_unknowns": 82,
+ "proxy_rms_residual": 0.0038436571846420116,
+ "max_coefficient_difference_to_archive": 0.00016111035152182457,
+ "period_difference_to_archive": 7.486992714689222e-07,
+ "total_seconds": 53.997632416081615
+}

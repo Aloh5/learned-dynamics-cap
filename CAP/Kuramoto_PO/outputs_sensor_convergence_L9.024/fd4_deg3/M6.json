@@ -1,0 +1,141 @@
+{
+  "sensors": 6,
+  "fd_order": 4,
+  "degree": 3,
+  "length": 9.023989115,
+  "surrogate_dt": 0.005,
+  "heldout_error_by_ridge": {
+    "0.0": 7.4920244442542706e-06,
+    "1e-10": 7.492004911056169e-06,
+    "1e-08": 7.58409890230154e-06,
+    "1e-06": 1.025774513252184e-05
+  },
+  "best_heldout_error": 7.492004911056169e-06,
+  "ridge_trials": [
+    {
+      "ridge": 1e-10,
+      "heldout_error": 7.492004911056169e-06,
+      "bounded": false,
+      "rollout_time": 214.3
+    },
+    {
+      "ridge": 0.0,
+      "heldout_error": 7.4920244442542706e-06,
+      "bounded": true,
+      "rollout_time": 2300.0
+    }
+  ],
+  "ridge": 0.0,
+  "heldout_error": 7.4920244442542706e-06,
+  "rollout_std_ratio": 1.0004741677154856,
+  "orbits": [
+    {
+      "orbit": 0,
+      "surrogate_period": 51.616742092917285,
+      "harmonic_balance_rms": 3.609901311645678e-15,
+      "symmetry_defect": 0.6792127260976181,
+      "initial_defect_max": 0.7013601357355205,
+      "initial_defect_oversampled_rms": 0.07073318191525697,
+      "first_newton_correction": 0.3861195025699066,
+      "newton_converged": true,
+      "newton_corrections": 3,
+      "true_period": 51.616758185833504,
+      "distance_to_true_orbit": 0.378176073666623,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.7013601357355205,
+          "correction_cap_norm": 0.3861195025699066
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0007168230433961572,
+          "correction_cap_norm": 0.01218658996147352
+        },
+        {
+          "iteration": 2,
+          "residual_max": 4.6744908310802913e-07,
+          "correction_cap_norm": 1.1566011159113217e-05
+        },
+        {
+          "iteration": 3,
+          "residual_max": 4.4020342926387457e-13
+        }
+      ]
+    },
+    {
+      "orbit": 1,
+      "surrogate_period": 103.19344285390362,
+      "harmonic_balance_rms": 3.375288776295496e-15,
+      "symmetry_defect": 0.6798371220026784,
+      "initial_defect_max": 0.7076913463431509,
+      "initial_defect_oversampled_rms": 0.07084106329642965,
+      "first_newton_correction": 0.5899397367961877,
+      "newton_converged": true,
+      "newton_corrections": 4,
+      "true_period": 103.1904032027684,
+      "distance_to_true_orbit": 0.5153097611458188,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.7076913463431509,
+          "correction_cap_norm": 0.5899397367961877
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0007530730918597686,
+          "correction_cap_norm": 0.08210109861899792
+        },
+        {
+          "iteration": 2,
+          "residual_max": 2.884332649000232e-05,
+          "correction_cap_norm": 0.003444228452153973
+        },
+        {
+          "iteration": 3,
+          "residual_max": 5.4835773699579704e-08,
+          "correction_cap_norm": 6.109795741751829e-06
+        },
+        {
+          "iteration": 4,
+          "residual_max": 1.7341683644644945e-13
+        }
+      ]
+    },
+    {
+      "orbit": 2,
+      "surrogate_period": 103.59210416693398,
+      "harmonic_balance_rms": 3.389434008702277e-15,
+      "symmetry_defect": 0.6812907195174673,
+      "initial_defect_max": 0.6836256402971044,
+      "initial_defect_oversampled_rms": 0.06973531561496465,
+      "first_newton_correction": 0.506600866335061,
+      "newton_converged": true,
+      "newton_corrections": 3,
+      "true_period": 103.58903920356704,
+      "distance_to_true_orbit": 0.5038318602632064,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.6836256402971044,
+          "correction_cap_norm": 0.506600866335061
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0007905337610013101,
+          "correction_cap_norm": 0.016724498790009402
+        },
+        {
+          "iteration": 2,
+          "residual_max": 6.968964027520563e-07,
+          "correction_cap_norm": 9.877951205515432e-05
+        },
+        {
+          "iteration": 3,
+          "residual_max": 4.0558001401791444e-11
+        }
+      ]
+    }
+  ],
+  "status": "ok"
+}

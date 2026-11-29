@@ -86,7 +86,7 @@ certify the periodic-domain KS forecasting experiment.
 Reproduce:
 
 ```sh
-PYTHON_BINARY=.venv/bin/python bash CAP/Kuramoto_PO/run_newton_refined_proof.sh
+PYTHON_BINARY=python3 bash CAP/Kuramoto_PO/run_newton_refined_proof.sh
 ```
 
 See ../NEWTON_REFINEMENT.md for the proof argument and

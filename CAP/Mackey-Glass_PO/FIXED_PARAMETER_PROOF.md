@@ -14,10 +14,10 @@ Feedback, damping, delay, and exponent are fixed. The unknown scalar is frequenc
 From the repository root:
 
 ```sh
-PYTHON_BINARY=/opt/miniconda3/bin/python bash CAP/Mackey-Glass_PO/run_fixed_parameter_proof.sh
+INTLAB_PATH=/path/to/intlab bash CAP/Mackey-Glass_PO/run_fixed_parameter_proof.sh
 ```
 
-Python requires NumPy and SciPy. MATLAB and INTLAB 13 are required for the proof. `MATLAB_BINARY`, `INTLAB_PATH`, and `PYTHON_BINARY` override machine-specific defaults. The focused notebook is `notebooks/mackey_glass/mg_periodic_orbit_certification.ipynb`. Its default mode checks and displays the executed certificate; set `MG_RUN_FIXED_PARAMETER_PROOF=1` to regenerate it.
+Python requires NumPy and SciPy. MATLAB and INTLAB 13 are required for the proof. `INTLAB_PATH` is required; `PYTHON_BINARY` (default `python3`) and `MATLAB_BINARY` (default `matlab`) are optional. The focused notebook is `notebooks/mackey_glass/mg_periodic_orbit_certification.ipynb`. Its default mode checks and displays the executed certificate; set `MG_RUN_FIXED_PARAMETER_PROOF=1` to regenerate it.
 
 The candidate builder performs only floating-point preparation. Its Fourier approximations and numerical inverse are interpreted as exact dyadic input data by the interval proof; their quality is verified, never assumed. An optional Newton setting is for numerical investigation. The reproduction script explicitly selects zero, and the notebook/tests verify equality with the source coefficients.
 
@@ -133,6 +133,42 @@ At exact decimal r=0.0006:
 - A nonconstant Fourier coefficient has modulus >0.14895 throughout the ball.
 - Zero true-system Newton steps; zero change to the source waveform and frequency.
 
-The interval proof was executed in MATLAB R2024b with INTLAB 13. `cap.log` records the run. Four Python checks verify the independent finite-difference Jacobian (including frequency-dependent delay), partial-fraction identity, exact source identity, and certificate consistency. They are cross-checks, not substitutes for INTLAB. Separate executed negative tests reject r=1e-12 (self-map inequality fails) and r=0.2 (pole-neighborhood condition fails), with no success certificate written; see `guard_tests.log`.
+The interval proof was executed in MATLAB R2024b with INTLAB 13. The run writes `outputs_fixed_parameter/cap.log` (log files are not tracked). Four Python checks verify the independent finite-difference Jacobian (including frequency-dependent delay), partial-fraction identity, exact source identity, and certificate consistency. They are cross-checks, not substitutes for INTLAB. Separate executed negative tests reject r=1e-12 (self-map inequality fails) and r=0.2 (pole-neighborhood condition fails), with no success certificate written.
 
-This proof supersedes the archived free-damping calculation in `proof_MG_zero_correction_candidate.m`. Its old reported radii are not used. The fixed-parameter proof is independent of that driver's nonlinear and radii-polynomial routines.
+This proof supersedes an earlier free-damping calculation (not included in this repository), whose radii are not used.
+
+## Newton-refined certificate (Theorem 6.2)
+
+A separate run applies five Newton steps in the fixed-parameter Fourier
+equation and proves the result at radius 1.2e-12 in the same weighted norm.
+INTLAB also checks that the refined ball lies inside the 0.0006 ball above,
+with the same phase slice, so both proofs give the same orbit by local
+uniqueness. The zero-correction certificate above is unchanged.
+
+```sh
+INTLAB_PATH=/path/to/intlab bash CAP/Mackey-Glass_PO/run_newton_refined_proof.sh
+```
+
+Bounds, candidate history and the hash manifest are in `outputs_newton_refined/`;
+see `outputs_newton_refined/RESULTS.md`. The numerical residual of the refined
+candidate is about 9.15e-17, while the certified radius is 1.2e-12.
+
+## Newton steps, the lambda sweep and the cubic proxy
+
+`proof_MG_fixed_parameter.m` prints the admissible radius interval (the roots of
+the radii polynomial, with ball constants evaluated at r=1e-3) and the parts of
+Y (finite, tail, nonlinear remainder). `MG_CAP_RADIUS=auto` proves at 1.5 times
+the smaller root. Run the commands below from `CAP/Mackey-Glass_PO`.
+
+| Result | Command | Output |
+|---|---|---|
+| Table 6 (proof after k=0..5 Newton steps) | `bash run_newton_step_proofs.sh`, then `proof_MG_center_distance.m` | `outputs_newton_steps/` |
+| lambda sweep for the degree-five proxy | `python degree5_lambda_sweep.py`, then `run_newton_step_proofs.sh` with `MG_CANDIDATE_SOURCE=outputs_lambda_sweep/MG_degree5_lambda<lambda>.mat`, `MG_STEPS_OUT=outputs_lambda_sweep/proof_<lambda>` and `MG_STEPS="0 1"` | `outputs_lambda_sweep/` |
+| Cost of the least-squares lift | `python degree5_timing.py` | `outputs_cubic_candidate/degree5_timing.json` |
+| Cubic-proxy orbit | `python cubic_orbit_candidate.py`, then `run_newton_step_proofs.sh` with `MG_CANDIDATE_SOURCE=outputs_cubic_candidate/MG_cubic_five_window_candidate.mat MG_STEPS_OUT=outputs_newton_steps_cubic MG_STEPS="0 1 2 3"` | `outputs_newton_steps_cubic/` |
+| Cubic orbit = Theorem 6.1 orbit | `bash run_cubic_identification.sh` | `outputs_newton_steps_cubic_aligned/` |
+
+`fixed_parameter_candidate.py` reads two optional variables:
+`MG_CANDIDATE_SOURCE` replaces the default waveform, and `MG_PHASE_FROM` takes
+the phase condition from another candidate and shifts the waveform in time to
+satisfy it.

@@ -210,7 +210,9 @@ if alpha < 1 && discriminant > 0
         sqrt(discriminant_interval))/(2*Z2_interval);
     radius_lower = sup(radius_lower_interval);
     radius_upper = inf(radius_upper_interval);
-    validation_radius = intval('1e-5');
+    radius_env = getenv('KS_CAP_RADIUS');
+    if isempty(radius_env), radius_env = '1e-5'; end
+    validation_radius = intval(radius_env);
     radius_polynomial = Z2_interval*validation_radius^2- ...
         (1-alpha_interval)*validation_radius+Y_interval;
     contraction_bound = sup(alpha_interval+2*Z2_interval*validation_radius);

@@ -18,6 +18,7 @@ Floating-point diagnostics only; nothing here is a proof.
 """
 import argparse
 import json
+import os
 from dataclasses import replace
 from pathlib import Path
 
@@ -39,14 +40,14 @@ from ks_neumann import (NeumannKSConfig, default_initial_coefficients,
     refine_ordinary_orbit)
 
 HERE = Path(__file__).resolve().parent
-L = 22.0
+L = float(os.environ.get('KS_LENGTH', 22.0))  # domain length
 Q_SCALE = np.pi / L
 CERTIFIED_PERIOD = 72.70550498125212
 
 
 # ---------------------------------------------------------------- truth data
 def simulate_truth(modes, dt, burn, duration, seed=7):
-    config = NeumannKSConfig(spatial_modes=modes, full_grid_nodes=max(128, 4*modes),
+    config = NeumannKSConfig(interval_length=L, spatial_modes=modes, full_grid_nodes=max(128, 4*modes),
                              output_dt=dt, random_seed=seed)
     initial = np.zeros(modes)
     initial[:20] = default_initial_coefficients(replace(config, spatial_modes=20))
@@ -164,9 +165,42 @@ def pad_time(coefficients, modes):
     return out
 
 
+class NodalPolynomial:
+    """Fitted polynomial field f(Y) = C phi(Y) of any degree, with analytic Jacobian."""
+    def __init__(self, model):
+        self.C = np.asarray(model.coefficients(), float)            # (m, F)
+        self.P = np.asarray(model.feature_library.powers_, int)     # (F, m)
+
+    def features(self, y):
+        return np.prod(y[:, None, :]**self.P[None, :, :], axis=2)   # (n, F)
+
+    def __call__(self, y):
+        single = y.ndim == 1
+        out = self.features(np.atleast_2d(y)) @ self.C.T
+        return out[0] if single else out
+
+    def jacobian(self, y):
+        single = y.ndim == 1
+        y2 = np.atleast_2d(y)
+        n, m = y2.shape
+        J = np.zeros((n, m, m))
+        for i in range(m):
+            Pm = self.P.copy(); Pm[:, i] = np.maximum(Pm[:, i] - 1, 0)
+            dphi = self.P[:, i][None, :]*np.prod(y2[:, None, :]**Pm[None, :, :], axis=2)
+            J[:, :, i] = dphi @ self.C.T
+        return J[0] if single else J
+
+
+def nodal_model(model, degree):
+    return NodalQuadratic(model) if degree == 2 else NodalPolynomial(model)
+
+
+PERIOD_RANGE = tuple(float(v) for v in os.environ.get('KS_PERIOD_RANGE', '20,120').split(','))
+
+
 def surrogate_orbits(f, trajectory, dt, harmonics, tries=8):
-    returns = scan_ordinary_recurrences(trajectory, dt, min_period=20, max_period=120,
-                                        max_candidates=30)
+    returns = scan_ordinary_recurrences(trajectory, dt, min_period=PERIOD_RANGE[0],
+                                        max_period=PERIOD_RANGE[1], max_candidates=30)
     found = []
     for _, row in returns.head(tries).iterrows():
         seed = resample_segment_to_phase_grid(
@@ -180,7 +214,7 @@ def surrogate_orbits(f, trajectory, dt, harmonics, tries=8):
         except (np.linalg.LinAlgError, ValueError):
             continue
         amplitude = np.ptp(seed, axis=0).max()
-        if rms < 1e-9 and amplitude > 1e-2 and 20 < period < 150:
+        if rms < 1e-9 and amplitude > 1e-2 and PERIOD_RANGE[0] < period < 1.25*PERIOD_RANGE[1]:
             if not any(abs(period - o['period']) < 1e-3*period for o in found):
                 found.append(dict(values=seed, period=period, rms=rms,
                                   seed_period=float(row.period)))
@@ -257,7 +291,7 @@ def evaluate_candidate(coefficients, period, true_modes):
     padded = np.zeros((len(coefficients), true_modes), complex)
     k = min(true_modes, coefficients.shape[1])
     padded[:, :k] = coefficients[:, :k]
-    config = NeumannKSConfig(spatial_modes=true_modes, full_grid_nodes=max(128, 4*true_modes))
+    config = NeumannKSConfig(interval_length=L, spatial_modes=true_modes, full_grid_nodes=max(128, 4*true_modes))
     values = time_values_from_fourier(padded)
     _, residual = oversampled_residual(values, 2*np.pi/period, config)
     orbit = refine_ordinary_orbit(values, period, config, max_nfev=60)

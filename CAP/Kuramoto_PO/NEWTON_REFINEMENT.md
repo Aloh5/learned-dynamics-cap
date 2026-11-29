@@ -62,7 +62,7 @@ here isolating each source of improvement.
 From the repository root:
 
 ```sh
-PYTHON_BINARY=.venv/bin/python bash CAP/Kuramoto_PO/run_newton_refined_proof.sh
+PYTHON_BINARY=python3 bash CAP/Kuramoto_PO/run_newton_refined_proof.sh
 ```
 
 Requires the existing original `outputs_surrogate/` proof artifacts, MATLAB,

@@ -2,7 +2,7 @@
 set -euo pipefail
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 python_binary="${PYTHON_BINARY:-python3}"
-matlab_binary="${MATLAB_BINARY:-/Applications/MATLAB_R2024b.app/bin/matlab}"
+matlab_binary="${MATLAB_BINARY:-matlab}"
 intlab_dir="${INTLAB_PATH:?set INTLAB_PATH to your INTLAB installation}"
 export OPENBLAS_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1

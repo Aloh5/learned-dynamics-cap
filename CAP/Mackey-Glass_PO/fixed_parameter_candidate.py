@@ -1,11 +1,11 @@
 """Finite candidate construction; numerical calculations here are not the proof."""
 from pathlib import Path
-import argparse, hashlib, json
+import argparse, hashlib, json, os
 import numpy as np
 from scipy.io import loadmat, savemat
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1]/'notebooks/mackey_glass/outputs_zero_correction/MG_zero_correction_candidate.mat'
+SOURCE = Path(os.environ.get('MG_CANDIDATE_SOURCE') or HERE.parents[1]/'notebooks/mackey_glass/outputs_zero_correction/MG_zero_correction_candidate.mat')
 OUT = HERE/'outputs_fixed_parameter'
 
 def coefficients(values, order):
@@ -56,6 +56,16 @@ def main():
     phase=tangent.conj()/np.vdot(tangent,tangent).real
     phase=(phase+phase[::-1].conj())/2
     target=(phase@u).real
+    if os.environ.get('MG_PHASE_FROM'):
+        # Take the phase row and target from another candidate and translate u in
+        # time onto that phase slice, so the two proofs can be compared by uniqueness.
+        other=loadmat(os.environ['MG_PHASE_FROM']);phase=other['phase'].ravel();target=float(other['phase_target'].item())
+        from scipy.optimize import brentq
+        g=lambda sft:(phase@(u*np.exp(1j*k*sft))).real-target
+        grid=np.linspace(-np.pi,np.pi,4001);vals=np.array([g(x) for x in grid])
+        roots=[brentq(g,grid[i],grid[i+1]) for i in range(len(grid)-1) if vals[i]*vals[i+1]<0]
+        shift=min(roots,key=abs);defect=g(shift);u=u*np.exp(1j*k*shift);initial=u.copy()
+        print('phase-aligned translation',shift,'residual phase defect',defect)
     history=[]
     for step in range(args.newton_steps+1):
         f,jac=system(omega,u,reference,phase)

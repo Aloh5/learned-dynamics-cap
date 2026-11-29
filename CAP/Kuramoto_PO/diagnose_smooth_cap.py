@@ -297,7 +297,8 @@ def direct_raw_tail_column(
 
 
 def build_symmetry_finite_operator_direct(
-    candidate: dict, temporal_modes: int, spatial_modes: int
+    candidate: dict, temporal_modes: int, spatial_modes: int, symmetric: bool = True,
+    phase_candidate: dict | None = None,
 ):
     """Build the n+k-even finite correction operator by Fourier shifts.
 
@@ -312,10 +313,11 @@ def build_symmetry_finite_operator_direct(
     frequency = float(np.squeeze(candidate["frequency"])) / nu
     centered = np.asarray(candidate["velocity_time_fourier"], complex) / q
     candidate_modes = (len(centered) - 1) // 2
-    for row, harmonic in enumerate(range(-candidate_modes, candidate_modes + 1)):
-        for spatial_mode in range(1, centered.shape[1] + 1):
-            if (harmonic + spatial_mode) % 2:
-                centered[row, spatial_mode - 1] = 0.0
+    if symmetric:
+        for row, harmonic in enumerate(range(-candidate_modes, candidate_modes + 1)):
+            for spatial_mode in range(1, centered.shape[1] + 1):
+                if (harmonic + spatial_mode) % 2:
+                    centered[row, spatial_mode - 1] = 0.0
 
     state_dimension = (2 * temporal_modes + 1) * spatial_modes
     derivative = np.kron(
@@ -349,7 +351,7 @@ def build_symmetry_finite_operator_direct(
         )
         % 2
         == 0
-    )
+    ) if symmetric else np.arange(state_dimension)
     sinv_allowed = sinv[np.ix_(allowed, allowed)]
     derivative_allowed = derivative[np.ix_(allowed, allowed)]
     candidate_real = real_time_coefficients(
@@ -359,6 +361,18 @@ def build_symmetry_finite_operator_direct(
     selected_harmonics = np.repeat(harmonics, spatial_modes)[allowed]
     phase_weights = np.where(selected_harmonics == 0, 2.0, 1.0)
     phase_row = phase_weights * tangent
+    if phase_candidate is not None:
+        # Phase functional of another approximation (same slice as an earlier
+        # proof). The frequency column keeps the tangent of this center.
+        ref = np.asarray(phase_candidate["velocity_time_fourier"], complex) / q
+        ref_modes = (len(ref) - 1) // 2
+        if symmetric:
+            for row, harmonic in enumerate(range(-ref_modes, ref_modes + 1)):
+                for spatial_mode in range(1, ref.shape[1] + 1):
+                    if (harmonic + spatial_mode) % 2:
+                        ref[row, spatial_mode - 1] = 0.0
+        ref_real = real_time_coefficients(ref[:, :spatial_modes], temporal_modes).reshape(-1)[allowed]
+        phase_row = phase_weights * (derivative_allowed @ ref_real)
     frequency_column = sinv_allowed @ tangent
 
     multiplication = np.zeros((len(allowed), len(allowed)))
@@ -404,6 +418,7 @@ def build_symmetry_finite_operator_direct(
         "sinv_allowed": sinv_allowed,
         "derivative_allowed": derivative_allowed,
         "harmonics": harmonics,
+        "phase_row": phase_row,
     }
 
 

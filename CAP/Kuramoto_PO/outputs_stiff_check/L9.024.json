@@ -1,0 +1,151 @@
+[
+ {
+  "length": 9.023989115,
+  "sensors": 16,
+  "fd": 2,
+  "degree": 2,
+  "ridge": 1e-10,
+  "heldout_error": 1.039485624016912e-05,
+  "pde_symbol": [
+   0.107,
+   0.25,
+   -0.099,
+   -1.821,
+   -6.151,
+   -14.674,
+   -29.331,
+   -52.411,
+   -86.56,
+   -134.774,
+   -200.403,
+   -287.147,
+   -399.062,
+   -540.554,
+   -716.383,
+   -931.66
+  ],
+  "learned_diagonal": [
+   0.311,
+   0.207,
+   -0.087,
+   -1.762,
+   -6.399,
+   -8.549,
+   -3.478,
+   0.652,
+   -0.126,
+   -1.105,
+   -1.3,
+   -0.373,
+   0.133,
+   0.039,
+   -0.052,
+   -0.022
+  ],
+  "learned_eigenvalues_real_sorted": [
+   0.043,
+   0.042,
+   0.042,
+   0.027,
+   0.004,
+   0.001,
+   -0.018,
+   -0.142,
+   -0.263,
+   -0.263,
+   -1.138,
+   -1.138,
+   -1.662,
+   -2.856,
+   -6.147,
+   -8.444
+  ],
+  "max_real_eigenvalue_at_mean": 0.04320731356861329,
+  "max_real_eigenvalue_along_data": 0.3821915915939311,
+  "integrations": {
+   "rk4_0.005": {
+    "bounded": false,
+    "time_reached": 439.90000000000003,
+    "max_abs": 6.195177793626437,
+    "seconds": 11.576735708978958
+   },
+   "rk4_0.0005": {
+    "bounded": false,
+    "time_reached": 439.90000000000003,
+    "max_abs": 6.195295140472704,
+    "seconds": 112.29915495798923
+   },
+   "Radau": {
+    "bounded": false,
+    "time_reached": 439.98058794162023,
+    "status": 1,
+    "max_abs": 6.202851886260208,
+    "seconds": 3.2928400420350954,
+    "message": "A termination event occurred."
+   },
+   "BDF": {
+    "bounded": false,
+    "time_reached": 439.7227850355583,
+    "status": 1,
+    "max_abs": 11.615519238670688,
+    "seconds": 1.418193459045142,
+    "message": "A termination event occurred."
+   }
+  }
+ },
+ {
+  "length": 9.023989115,
+  "sensors": 3,
+  "fd": 2,
+  "degree": 2,
+  "ridge": 0.0,
+  "heldout_error": 0.052844324318707114,
+  "pde_symbol": [
+   0.107,
+   0.25,
+   -0.099
+  ],
+  "learned_diagonal": [
+   0.274,
+   0.091,
+   -0.303
+  ],
+  "learned_eigenvalues_real_sorted": [
+   0.045,
+   0.008,
+   0.008
+  ],
+  "max_real_eigenvalue_at_mean": 0.04534743780658932,
+  "max_real_eigenvalue_along_data": 0.41946891908421885,
+  "integrations": {
+   "rk4_0.005": {
+    "bounded": false,
+    "time_reached": 36.800000000000004,
+    "max_abs": 161.5066778014768,
+    "seconds": 0.774794708006084
+   },
+   "rk4_0.0005": {
+    "bounded": false,
+    "time_reached": 36.800000000000004,
+    "max_abs": 161.50671268364871,
+    "seconds": 7.753926500095986
+   },
+   "Radau": {
+    "bounded": false,
+    "time_reached": 36.86916865225739,
+    "status": 1,
+    "max_abs": 161.50672811813567,
+    "seconds": 0.3436808750266209,
+    "message": "A termination event occurred."
+   },
+   "BDF": {
+    "bounded": false,
+    "time_reached": 36.86918037208976,
+    "status": 1,
+    "max_abs": 161.48376117399545,
+    "seconds": 0.1353197080316022,
+    "message": "A termination event occurred."
+   }
+  }
+ }
+]

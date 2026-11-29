@@ -1,0 +1,135 @@
+{
+  "sensors": 6,
+  "fd_order": 2,
+  "degree": 2,
+  "length": 9.023989115,
+  "surrogate_dt": 0.005,
+  "heldout_error_by_ridge": {
+    "0.0": 0.00019054444199464223,
+    "1e-10": 0.0001905426628571532,
+    "1e-08": 0.00019473614362732142,
+    "1e-06": 0.00032580175199434523
+  },
+  "best_heldout_error": 0.0001905426628571532,
+  "ridge_trials": [
+    {
+      "ridge": 1e-10,
+      "heldout_error": 0.0001905426628571532,
+      "bounded": true,
+      "rollout_time": 2300.0
+    }
+  ],
+  "ridge": 1e-10,
+  "heldout_error": 0.0001905426628571532,
+  "rollout_std_ratio": 1.0001834984817397,
+  "orbits": [
+    {
+      "orbit": 0,
+      "surrogate_period": 103.73614874818841,
+      "harmonic_balance_rms": 3.3719339934655034e-15,
+      "symmetry_defect": 0.6822721134098709,
+      "initial_defect_max": 0.7121050620762801,
+      "initial_defect_oversampled_rms": 0.06939302115683524,
+      "first_newton_correction": 0.5089849060005495,
+      "newton_converged": true,
+      "newton_corrections": 3,
+      "true_period": 103.70903568193405,
+      "distance_to_true_orbit": 0.5027902448809966,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.7121050620762801,
+          "correction_cap_norm": 0.5089849060005495
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0007325922700684117,
+          "correction_cap_norm": 0.018453313909453484
+        },
+        {
+          "iteration": 2,
+          "residual_max": 8.197513775565213e-07,
+          "correction_cap_norm": 0.00014175184391689943
+        },
+        {
+          "iteration": 3,
+          "residual_max": 7.453060391071631e-11
+        }
+      ]
+    },
+    {
+      "orbit": 1,
+      "surrogate_period": 103.61028885352677,
+      "harmonic_balance_rms": 3.5275960128984977e-15,
+      "symmetry_defect": 0.6813084496910954,
+      "initial_defect_max": 0.6563428268735,
+      "initial_defect_oversampled_rms": 0.06972878789241917,
+      "first_newton_correction": 0.4942833830916451,
+      "newton_converged": true,
+      "newton_corrections": 4,
+      "true_period": 103.58891372959728,
+      "distance_to_true_orbit": 0.5079122964574033,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.6563428268735,
+          "correction_cap_norm": 0.4942833830916451
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0006428781397009226,
+          "correction_cap_norm": 0.03892705248035828
+        },
+        {
+          "iteration": 2,
+          "residual_max": 4.558974987883824e-06,
+          "correction_cap_norm": 0.0007657808467984102
+        },
+        {
+          "iteration": 3,
+          "residual_max": 1.819437933647805e-09,
+          "correction_cap_norm": 3.2005692324248073e-07
+        },
+        {
+          "iteration": 4,
+          "residual_max": 1.7763568394002505e-15
+        }
+      ]
+    },
+    {
+      "orbit": 2,
+      "surrogate_period": 103.19763819609932,
+      "harmonic_balance_rms": 3.4149119190373327e-15,
+      "symmetry_defect": 0.6797976956213242,
+      "initial_defect_max": 0.7046019003257042,
+      "initial_defect_oversampled_rms": 0.07085473660915702,
+      "first_newton_correction": 0.4206952023644882,
+      "newton_converged": true,
+      "newton_corrections": 3,
+      "true_period": 103.19051321857954,
+      "distance_to_true_orbit": 0.4215624381933493,
+      "newton_history": [
+        {
+          "iteration": 0,
+          "residual_max": 0.7046019003257042,
+          "correction_cap_norm": 0.4206952023644882
+        },
+        {
+          "iteration": 1,
+          "residual_max": 0.0007252953722764533,
+          "correction_cap_norm": 0.014534002502188514
+        },
+        {
+          "iteration": 2,
+          "residual_max": 3.046278339580155e-07,
+          "correction_cap_norm": 2.0235561470335847e-05
+        },
+        {
+          "iteration": 3,
+          "residual_max": 7.064349105689871e-13
+        }
+      ]
+    }
+  ],
+  "status": "ok"
+}

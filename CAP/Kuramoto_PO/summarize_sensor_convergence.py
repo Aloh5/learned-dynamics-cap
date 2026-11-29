@@ -68,6 +68,12 @@ def main():
     summary = pd.concat([tables[o][0] for o in (2, 4)], ignore_index=True)
     summary.to_csv(OUT/'summary.csv', index=False)
     recon = control(reference, period)
+    # The FD4 candidates at M=22, 24 converge to the period-72.71 orbit of the
+    # Galerkin-supervised certificate, so record the DST-only control for it too.
+    original = loadmat(HERE/'outputs_surrogate'/'ks_neumann_cap_candidate.mat')
+    recon['distance_orbit_72p71'] = control(original['velocity_time_fourier'],
+                                            float(original['period'].item())).distance
+    recon = recon.rename(columns={'distance': 'distance_orbit_75p72'})
     recon.to_csv(OUT/'reconstruction_control.csv', index=False)
     pd.set_option('display.width', 220)
     print(summary.drop(columns=['true_periods_found'], errors='ignore').to_string())
@@ -87,7 +93,7 @@ def main():
         bad = df[df.status != 'ok']
         if order == 2 and len(bad):
             ax.semilogy(bad.sensors, np.full(len(bad), 3e2), 'kx', ms=8, label='rollout diverged')
-    ax.semilogy(recon.sensors, recon.distance, 'k--', lw=1, label='exact orbit + DST only')
+    ax.semilogy(recon.sensors, recon.distance_orbit_75p72, 'k--', lw=1, label='exact orbit + DST only')
     ax.axhline(1e-5, color='r', lw=0.8, ls=':', label='zero-Newton proof radius')
     ax.set_xlabel('sensors $M$'); ax.set_ylabel('$\\log_{10}$ scale')
     ax.set_title('(a) accuracy versus sensor count'); ax.legend(fontsize=6.5, loc='lower left')

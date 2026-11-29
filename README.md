@@ -86,10 +86,13 @@ Paths below are relative to the repository root. Run shell entry points with `ba
 |---|---|
 | Theorem 6.1 | `CAP/Mackey-Glass_PO/run_fixed_parameter_proof.sh` |
 | Theorem 6.2 | `CAP/Mackey-Glass_PO/run_newton_refined_proof.sh` |
-| Theorem 6.3 | `CAP/Kuramoto_PO/run_surrogate_pde_proof.sh` |
-| Theorem 6.4 | `CAP/Kuramoto_PO/run_newton_refined_proof.sh` |
-| Theorem 6.5 | `CAP/Kuramoto_PO/run_sensor_refined_proof.sh` |
-| Table 7 / Figure 6 | `CAP/Kuramoto_PO/sensor_convergence.py` and `CAP/Kuramoto_PO/summarize_sensor_convergence.py` |
+| Table 6, cubic-proxy orbit | `CAP/Mackey-Glass_PO/run_newton_step_proofs.sh`, `CAP/Mackey-Glass_PO/run_cubic_identification.sh` |
+| Theorems 6.3 and 6.4 | `CAP/Kuramoto_PO/newton_step_proofs.py`, `CAP/Kuramoto_PO/run_identification.sh` |
+| Theorems 6.5 and 6.6 | `CAP/Kuramoto_PO/newton_step_proofs_general.py` |
+| Table 7 / Figure 7 | `CAP/Kuramoto_PO/sensor_convergence.py` and `CAP/Kuramoto_PO/summarize_sensor_convergence.py` |
+
+The exact commands are in `CAP/Mackey-Glass_PO/FIXED_PARAMETER_PROOF.md` and
+`CAP/Kuramoto_PO/README.md`.
 
 ### INTLAB configuration
 

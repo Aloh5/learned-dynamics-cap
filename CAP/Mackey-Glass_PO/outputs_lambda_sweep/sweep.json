@@ -1,0 +1,48 @@
+[
+ {
+  "lam": 1e-09,
+  "shooting_period": 46.712403807179406,
+  "shooting_closure": 4.406507648497757e-12,
+  "exported_period": 46.732904747238365,
+  "proxy_rms_residual": 0.0027663738744730846,
+  "status": "ok"
+ },
+ {
+  "lam": 1e-08,
+  "shooting_period": 46.8107471867216,
+  "shooting_closure": 1.6787163881158053e-12,
+  "exported_period": 46.73238203783209,
+  "proxy_rms_residual": 0.0031021576223376627,
+  "status": "ok"
+ },
+ {
+  "lam": 1e-07,
+  "shooting_period": 46.67138256810274,
+  "shooting_closure": 1.2994537600313789e-12,
+  "exported_period": 46.731008567032156,
+  "proxy_rms_residual": 0.0038436571846420116,
+  "status": "ok"
+ },
+ {
+  "lam": 1e-06,
+  "shooting_period": 46.67138583100896,
+  "shooting_closure": 1.0339234469936198e-12,
+  "exported_period": 46.727261692846014,
+  "proxy_rms_residual": 0.004967679243987877,
+  "status": "ok"
+ },
+ {
+  "lam": 1e-05,
+  "shooting_period": 46.673844036404894,
+  "shooting_closure": 0.0007759328553259955,
+  "status": "no orbit"
+ },
+ {
+  "lam": 0.0001,
+  "shooting_period": 47.060573405145945,
+  "shooting_closure": 2.3941735545499006e-13,
+  "exported_period": 46.72474604554067,
+  "proxy_rms_residual": 0.01073818286016758,
+  "status": "ok"
+ }
+]
