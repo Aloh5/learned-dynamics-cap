@@ -1,0 +1,4298 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[textwidth=6in,textheight=8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\usepackage{xcolor}
+
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.90}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Nzero}{\mathbb{N}_0}
+\newcommand{\Xdot}{\dot{\mathbf X}}
+\newcommand{\Thetahat}{\widehat{\mathbf\Theta}}
+\DeclareMathOperator{\diag}{diag}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\OverleafFigure}[1]{\includegraphics[width=\textwidth]{figures/#1}}
+
+
+% Supplement revised using the November 29, 2026 verification archive.
+% Cross-document references: use the companion .aux when available.
+% The fallback snapshot below was generated from the matching sources.
+% It stores numbers and hyperlink destinations, not page numbers.
+% Refresh this snapshot if numbering changes and the .aux is unavailable.
+\IfFileExists{CAP_Regression_Manuscript.aux}%
+  {\externaldocument[main-]{CAP_Regression_Manuscript}}%
+  {\IfFileExists{lowDimProxy_CAP_finalDraft.aux}%
+    {\externaldocument[main-]{lowDimProxy_CAP_finalDraft}}{}}
+\makeatletter
+\newcommand{\CAPexternalfallback}[3]{%
+  \@ifundefined{r@#1}{%
+    \@namedef{r@#1}{{#2}{}{}{#3}{CAP_Regression_Manuscript.pdf}}%
+  }{}%
+}
+\CAPexternalfallback{main-eq:delaycompatible}{11}{equation.11}
+\CAPexternalfallback{main-eq:dst}{15}{equation.15}
+\CAPexternalfallback{main-eq:feature-normalization}{7}{equation.7}
+\CAPexternalfallback{main-eq:ks}{2}{equation.2}
+\CAPexternalfallback{main-eq:ks-encoding}{16}{equation.16}
+\CAPexternalfallback{main-eq:ks-real-fourier}{30}{equation.30}
+\CAPexternalfallback{main-eq:ksfourier}{29}{equation.29}
+\CAPexternalfallback{main-eq:ksnorm}{32}{equation.32}
+\CAPexternalfallback{main-eq:kszero}{33}{equation.33}
+\CAPexternalfallback{main-eq:mgfixedoperator}{28}{equation.28}
+\CAPexternalfallback{main-eq:mgnorm}{27}{equation.27}
+\CAPexternalfallback{main-eq:mgphysical}{1}{equation.1}
+\CAPexternalfallback{main-eq:ridge-objective}{8}{equation.8}
+\CAPexternalfallback{main-eq:scalar-radii}{22}{equation.22}
+\CAPexternalfallback{main-eq:two-sided-corrected-error}{25}{equation.25}
+\CAPexternalfallback{main-fig:ks-attractors}{5}{figure.5}
+\CAPexternalfallback{main-fig:ks-heldout}{4}{figure.4}
+\CAPexternalfallback{main-fig:mgforecast}{2}{figure.2}
+\CAPexternalfallback{main-prop:radii}{5.1}{proposition.5.1}
+\CAPexternalfallback{main-sec:harmonic-balance}{3.1}{subsection.3.1}
+\CAPexternalfallback{main-sec:ks-results}{4.3}{subsection.4.3}
+\CAPexternalfallback{main-sec:kscap}{5.3}{subsection.5.3}
+\CAPexternalfallback{main-sec:mg-cap-results}{5.2}{subsection.5.2}
+\CAPexternalfallback{main-sec:mg-encoding}{3.2}{subsection.3.2}
+\CAPexternalfallback{main-sec:mg-results}{4.2}{subsection.4.2}
+\CAPexternalfallback{main-sec:mgcap}{5.2}{subsection.5.2}
+\CAPexternalfallback{main-sec:results}{4}{section.4}
+\CAPexternalfallback{main-sec:ridge-regression}{2.2}{subsection.2.2}
+\CAPexternalfallback{main-sec:station-results}{5.4}{subsection.5.4}
+\CAPexternalfallback{main-tab:mg-regression-parameters}{1}{table.1}
+\makeatother
+% End of cross-document reference snapshot.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplementary Material for\\
+Data-Driven Discovery and Rigorous Certification of Periodic
+Solutions in Infinite-Dimensional Dynamical Systems}
+\author{Aaron Loh \and J. D. Mireles James}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent This supplement records the numerical protocols, additional
+experiments and proof estimates for the main paper. References with
+an S prefix refer to this document; other numbered cross-references
+refer to the main paper. We include the details of the finite and
+infinite-dimensional estimates, including the explicit arithmetic
+bounds used in the KS validation. The principal certificates and the
+intermediate validation attempts reported in Sections~\ref{sec:mg-certificates}
+and~\ref{sec:ks-certificates} were recomputed with the verified arithmetic
+and code described below. Numerical discovery experiments are reported
+separately from these validations.
+
+\section{Training data, regression and model selection}\label{sec:data-protocol}
+We use the observation coordinates and polynomial library of the main
+paper. Here we describe derivative estimation and the selection of the
+models used in the experiments.
+\subsection{Derivative estimation and least squares}
+In either case, after re-indexing the observations if necessary,
+we have $M$ vectors $X_j\in\R^d$. To fit a vector field to these
+data, we also need estimates of the derivatives $\dot X_j$.
+The simplest estimates used here are the second-order finite
+differences
+\begin{equation}
+\begin{aligned}
+ \dot X_j&\approx\frac{X_{j+1}-X_{j-1}}{2h},
+ &&1\leq j\leq M-2,\\
+ \dot X_0&\approx\frac{-3X_0+4X_1-X_2}{2h},\\
+ \dot X_{M-1}&\approx
+ \frac{3X_{M-1}-4X_{M-2}+X_{M-3}}{2h}.
+\end{aligned}
+\label{eq:derivatives}
+\end{equation}
+We also use the fourth-order approximation
+\begin{equation}
+ \dot X_j\approx
+ \frac{X_{j-2}-8X_{j-1}+8X_{j+1}-X_{j+2}}{12h},
+ \qquad 2\leq j\leq M-3.
+ \label{eq:fourth-order-derivatives}
+\end{equation}
+
+At the first two and last two sample points, the fourth-order
+stencil is not available, and we use the second-order formulas
+\eqref{eq:derivatives} at $j=0$ and $j=M-1$ and the central
+difference $(X_{j+1}-X_{j-1})/(2h)$ at $j=1$ and $j=M-2$. Thus
+the two outermost estimates on each side are only second-order
+accurate.
+
+For the Mackey--Glass equation, the derivative estimates are
+computed from the delay coordinates of the training interval
+alone, so no observation outside that interval enters the
+regression. For the KS equation, the training and validation
+data are consecutive segments of a single trajectory, and the
+derivatives are estimated on the whole segment before it is
+split. Consequently the estimates at the last one (FD2) or
+two (FD4) training times use one or two observations from the
+beginning of the validation segment. No observation from the
+independent prediction experiments of Section~\ref{main-sec:results}
+enters the regression.
+
+In what follows, $\mathbf X$ and $\Xdot$ denote the
+$M\times d$ matrices whose rows are the observations and the
+corresponding derivative estimates, respectively.
+
+The problem \eqref{main-eq:ridge-objective} can be written as an
+ordinary least squares problem by augmenting the design matrix
+and the derivative data:
+\[
+ \min_{B\in\R^{d\times q}}
+ \left\|
+ \begin{bmatrix}
+ \Thetahat\\
+ \sqrt{\lambda}\diag(\sqrt w)
+ \end{bmatrix}B^\top-
+ \begin{bmatrix}
+ \Xdot\\
+ 0
+ \end{bmatrix}
+ \right\|_F^2.
+\]
+We solve this problem directly, rather than forming the normal
+equations, so as not to square the condition number of the
+design matrix. When $\lambda=0$ and the design matrix is rank
+deficient, we take the minimum-norm solution in the scaled
+coordinates.
+
+
+\subsection{Mackey--Glass training and validation data}
+We integrate the Mackey--Glass equation
+\eqref{main-eq:mgphysical} from the constant history
+$x(t)=1.2$, $t\leq0$, using Euler's method, and sample
+the solution every $0.1$ time units. We construct the
+proxy in six delay coordinates, with embedding delay
+$\Delta=4.5$. For the cubic vector field, Euler's method
+is used with time step $0.1$, and the training,
+validation, and test data are taken from the time
+intervals
+\[
+ [117,417),\qquad [700,1300),\qquad [1500,2500),
+\]
+respectively. For the comparisons of long-time dynamics,
+we also use observations of the original system on
+the interval $[3500,4500)$.
+
+We consider polynomial vector fields of degrees three
+and five, with the regression parameters summarized
+in Table~\ref{main-tab:mg-regression-parameters}. The two
+vector fields were constructed at different stages of
+this work and differ in their training data as well as
+in their degree. The degree-five vector field is fitted
+to observations on the five intervals
+\[
+ [117,417),\quad [700,1000),\quad [1100,1400),\quad
+ [2700,3000),\quad [3100,3400),
+\]
+of a time series generated by Euler's method with the
+finer time step $0.001$, again sampled every $0.1$ time
+units. Two of these intervals overlap the validation
+interval of the cubic vector field, so the degree-five
+model is not assessed on that interval; it is used only
+to construct the periodic orbit, and its trajectories are
+examined on the test interval and on perturbations of
+test states. The monomials are scaled according to
+\eqref{main-eq:feature-normalization} in both regressions.
+
+The parameters of the cubic vector field were selected by
+a sweep over the embedding delays $\{4,4.5,5,5.5\}$, the
+dimensions $\{4,5,6\}$ and the regularization parameters
+$\{10^{-6},10^{-4},10^{-3},10^{-2}\}$, with $p=3$ and
+$\kappa=1$ fixed. For each combination we computed, on the
+validation interval, the mean NRMSE of three $100$-unit
+predictions and, from a $1000$-unit trajectory of the proxy,
+the Wasserstein distance between the empirical distributions
+of the scalar time series, the error in the autocorrelation
+function, the error in the spectral entropy and the ratio of
+standard deviations, all relative to the observations of the
+delay equation; the model minimizing a weighted sum of these
+quantities was retained. The degree-five vector field was
+not selected using trajectory data, and was used only for
+the periodic orbit construction described below. In a separate exploratory sweep, we repeated the construction at
+$\lambda\in\{10^{-9},10^{-8},10^{-7},10^{-6},10^{-5},10^{-4}\}$.
+The archived records report zero-correction validations for the four
+sampled values up to $10^{-6}$, failure of the shooting iteration at
+$10^{-5}$, and a one-correction validation at $10^{-4}$. The frozen
+waveforms for the five successful sweep cases and their validation
+records are archived in the repository; these validations were not
+repeated in the final verification. The principal $10^{-7}$ candidate verified below is a
+different stored waveform from the sweep candidate at that value.
+We did not
+repeat the regression of the cubic vector field using the
+finer time step. Since the two fits also use different data resolutions, these
+experiments do not isolate the effect of polynomial degree or
+the first-order integration error.
+
+
+\subsection{KS training and validation data}
+For the computations at $\ell=22$, we generate the
+time series by integrating a $48$-mode sine--Galerkin
+approximation of the PDE using the fourth-order
+exponential time differencing method of
+\cite{kassam2005}, with step size $0.025$.
+After discarding an initial transient of $300$
+time units, we sample the solution at intervals of
+$h=0.1$ for $3000$ time units. For a given domain
+length, we use the same reference trajectory for
+the different choices of the number of stations.
+No measurement noise is added to the observations.
+
+The reference integrations at the two smaller domain
+lengths use the same $48$-mode sine--Galerkin truncation,
+the same time step $0.025$, the same observation interval
+$h=0.1$, and the same length of $3000$ time units. At
+$\ell=18.2$ we use generic initial data: the sine
+coefficients $(1.2,-0.5,0.15,0,0.08)$ in the first five
+modes, perturbed by Gaussian noise of standard deviation
+$10^{-3}$ in all modes (scaled by $0.1$ in modes nine and
+higher), followed by a transient of $300$ time units. At
+the smallest domain length we initialize the solution near
+the chaotic attractor studied in \cite{wilczak2020}. The
+choice of initial condition is important in this case,
+since the basin of attraction of the chaotic attractor is
+small; see \cite{abadie2025}. 
+We use the center of the periodic-point h-set
+\texttt{N1.txt} in the computational data of
+\cite{wilczak2020}, retaining the first fifteen Fourier
+coefficients $a_1,\ldots,a_{15}$, with
+\[
+ \begin{aligned}
+(a_1,\ldots,a_{15})={}&
+(0,\,0.679581,\,-0.580165,\,-0.091833,\\
+&\quad 0.076742,\,-0.011152,\,-0.006019,\,0.001782,\ldots),
+\end{aligned}
+\]
+where the remaining coefficients are smaller than
+$2\times10^{-4}$.
+
+Some care is needed in converting these coefficients to
+our normalization. The equation studied in
+\cite{wilczak2020} is
+\[
+ W_s=-\nu W_{yyyy}-W_{yy}+2WW_y,
+ \qquad \nu=0.1212,
+\]
+with the Fourier representation
+\[
+ W(s,y)=-2\sum_{k\geq1}a_k(s)\sin(ky).
+\]
+Setting $v=-2W$ gives
+\[
+ v_s=-\nu v_{yyyy}-v_{yy}-vv_y,
+\]
+which is the scaled KS equation of the present paper.
+Returning to physical variables, with
+$q=\sqrt{\nu}$, $\ell=\pi/q$, $y=qx$, $s=q^2t$,
+and $u(x,t)=qv(q^2t,qx)$, we obtain
+\[
+ u(x,t)=\sum_{k\geq1}b_k(t)\sin(k\pi x/\ell),
+ \qquad b_k(t)=4\sqrt{\nu}\,a_k(\nu t).
+\]
+In particular, the initial sine coefficients in our
+physical coordinates are obtained by multiplying
+the coefficients of \cite{wilczak2020} by $4\sqrt{\nu}$.
+
+
+
+\par
+In the numerical implementation, we retain the first
+fifteen Fourier coefficients and set the remaining
+coefficients to zero. We then add $10^{-3}$ to $a_2$
+and multiply the resulting coefficients by $4\sqrt{\nu}$.
+A transient of $1500$ time units is discarded.
+The reference trajectory at
+this parameter value exhibits irregular dynamics over the
+$4500$ time units used in our computations. A two-trajectory
+estimate of the largest Lyapunov exponent, with the
+separation renormalized to $10^{-7}$ every $0.1$ time units
+over $300$ time units, gives approximately $0.006$; the longer
+estimate reported in Section~\ref{main-sec:ks-results}
+gives $0.019$.
+
+At each domain length, the first $70\%$ of the observations
+($2100$ time units) form the training data and the remaining
+$30\%$ ($900$ time units) the validation data used to select
+the regularization parameter. There is no separate test
+segment of the reference trajectory; the independent
+prediction experiments described below use trajectories
+started from new initial conditions.
+
+We estimate the time derivatives of the station values
+using the second- and fourth-order finite differences
+\eqref{eq:derivatives} and
+\eqref{eq:fourth-order-derivatives}, referred to below
+as FD2 and FD4, respectively. We then fit quadratic
+and cubic vector fields using the regression methods
+of Section~\ref{main-sec:ridge-regression}.
+
+At all three domain lengths, and for both the quadratic
+and the cubic vector fields, the ridge regularization
+parameter is chosen from the set
+\[
+ \lambda\in\{0,10^{-10},10^{-8},10^{-6}\},
+\]
+with degree weight $\kappa=1$ and scaled monomials.
+For each choice of $\lambda$, we compute the relative
+derivative error
+\[
+ e=\frac{\|\mathbf\Theta_{\rm val}C^\top
+            -\Xdot_{\rm val}\|_F}
+        {\|\Xdot_{\rm val}\|_F}
+\]
+on the validation data, where $\mathbf\Theta_{\rm val}$ and
+$\Xdot_{\rm val}$ are the monomials and derivative estimates
+of the validation segment. Starting with the smallest value
+of $e$, we integrate the learned vector field from the first
+validation state using the fourth-order Runge--Kutta method,
+with step $0.005$ for $d\leq32$ and $0.002$ for $d\geq36$.
+A model passes the boundedness test if all station values
+remain finite and bounded by $10^3$ in absolute value for
+$2300$ time units; we select the model with the smallest
+value of $e$ that passes the test. Note that this is not
+always the model with the smallest derivative error. For
+example, at $\ell=18.2$ with $16$ stations and FD4, the
+quadratic models with $\lambda=0$ and $\lambda=10^{-10}$
+have derivative errors $1.7\times10^{-5}$ and
+$2.1\times10^{-5}$ but fail the boundedness test, and the
+selected model is the one with $\lambda=10^{-8}$ and
+$e=3.1\times10^{-5}$. Similarly, at $\ell=22$ with $24$
+stations and FD2, the model with $\lambda=10^{-8}$
+($e=7.6\times10^{-4}$) is excluded, and the selected
+model has $\lambda=10^{-10}$ and $e=8.2\times10^{-4}$.
+
+
+
+\section{Numerical periodic orbit searches and lifting}\label{sec:orbit-protocol}
+\subsection{Harmonic balance, collocation and shooting}
+We begin by integrating the learned vector field and looking
+for close returns. These provide initial approximations for
+the numerical computation of periodic orbits. Let
+$\theta=\omega t$, where $\omega>0$ is the frequency and
+$T=2\pi/\omega$ is the period. We look for solutions of
+\[
+ \omega\gamma'(\theta)=f(\gamma(\theta)),
+ \qquad
+ \gamma(\theta+2\pi)=\gamma(\theta),
+\]
+representing $\gamma$ by a truncated Fourier series
+\begin{equation}
+ \gamma_N(\theta)=\sum_{|m|\leq N}b_m e^{im\theta},
+ \qquad
+ b_m\in\mathbb C^d,\qquad b_{-m}=\overline{b_m}.
+ \label{eq:proxy-orbit}
+\end{equation}
+The unknowns are the Fourier coefficients and the frequency.
+
+In the harmonic balance method, we require that the Fourier
+coefficients of the residual
+\[
+ R(\theta)=\omega\gamma_N'(\theta)-f(\gamma_N(\theta))
+\]
+vanish for $|m|\leq N$. Equivalently, writing $P_N$ for the
+projection onto these Fourier modes, we solve
+\[
+ P_N\bigl(\omega\gamma_N'-f(\gamma_N)\bigr)=0.
+\]
+There are $d(2N+1)$ real equations for the same number of
+real Fourier coefficients and the additional unknown $\omega$.
+To remove the freedom to translate the periodic solution in
+time, we supplement these equations with a phase condition.
+For example, given an initial approximation $\gamma_0$, we
+can impose
+\[
+ \frac1{2\pi}\int_0^{2\pi}
+ \langle\gamma_N(\theta)-\gamma_0(\theta),
+        \gamma_0'(\theta)\rangle\,d\theta=0.
+\]
+
+
+A closely related approach is to impose the periodic
+orbit equations at equally spaced collocation points
+$\theta_i$ in $[0,2\pi)$. With $2N+1$ collocation points,
+the values $\mathbf Y$ of $\gamma_N$ at these points
+determine its Fourier coefficients uniquely. Writing
+$D$ for the corresponding Fourier differentiation
+matrix, we obtain the collocation equations
+\begin{equation}
+ \omega D\mathbf Y-f(\mathbf Y)=0,\qquad
+ \sum_i\langle\mathbf Y_i-\mathbf Y_i^{\rm seed},
+             (D\mathbf Y^{\rm seed})_i\rangle=0,
+ \label{eq:station-hb}
+\end{equation}
+where the vector field is evaluated at each collocation
+point. Alternatively, one can retain the Fourier
+coefficients as unknowns and minimize the residual
+over a larger number of collocation points, together
+with an appropriate phase condition.
+
+
+
+Some care is required when evaluating the nonlinear terms
+using a discrete Fourier transform. If the vector field is
+polynomial of degree $p$, then the composition
+$f(\gamma_N(\theta))$ can contain Fourier modes of order as
+high as $pN$. Thus, evaluating the nonlinear terms on a grid
+of only $2N+1$ points can introduce aliasing into the retained
+Fourier modes. To recover all the coefficients of the
+composition exactly in exact arithmetic, one can use at
+least $2pN+1$ equally spaced points. If only the coefficients
+of order $|m|\leq N$ are required, more than $(p+1)N$ points
+suffice.
+
+For the KS proxies we use the collocation formulation
+\eqref{eq:station-hb}, with the vector field evaluated directly
+at the $2N+1$ collocation points and without an enlarged grid.
+The aliasing error committed in this way is part of the
+approximation error of the periodic orbit of the proxy, and is
+measured, together with all other errors, when the lifted orbit
+is evaluated in the PDE. We solve \eqref{eq:station-hb} with
+$N=16$ and then, starting from the result, with $N=32$, using a
+Gauss--Newton trust-region method (the \texttt{least\_squares}
+routine of SciPy \cite{virtanen2020}) with the analytic Jacobian of the collocation
+equations. The solver uses tolerances $10^{-14}$ for its stopping criteria
+and a limit of $200$ evaluations. An orbit is accepted if
+the root-mean-square collocation residual is smaller than
+$10^{-9}$. The initial approximations come from close returns of
+a numerical trajectory of the proxy: we search for pairs of
+points on the trajectory, standardized coordinatewise by the
+standard deviations along the trajectory, whose Euclidean
+distance is small and whose time separation lies in a
+prescribed range of periods, and we rank the pairs by the
+return error relative to the diameter of the segment between
+them. The segment is resampled to the collocation grid by
+trigonometric interpolation.
+
+For the Mackey--Glass proxies we do not use harmonic balance.
+Periodic orbits of the six-dimensional learned ODE are computed
+by single shooting: given a close return $(X_0,T_0)$ of a
+numerical trajectory, we solve $\Phi_T(X)-X=0$ together with the
+phase condition $\langle X-X_0,f(X_0)\rangle=0$ for $X$ and $T$,
+where $\Phi_T$ is the flow of the proxy computed by the
+eighth-order Dormand--Prince method (DOP853; see
+\cite{hairer1993}) with relative and absolute
+tolerances $10^{-9}$ and $10^{-11}$. The resulting orbit is
+accepted when the relative closure error
+$\|\Phi_T(X)-X\|_2/\|X-\bar X\|_2$, where $\bar X$ is the mean
+of the coordinates of $X$, is smaller than $10^{-8}$. The Fourier
+representation \eqref{eq:proxy-orbit} is then obtained by
+sampling the orbit at $4096$ equally spaced times and solving
+the linear least squares problem for $N=40$ harmonics; this is
+the starting point of the lifting procedure of the next
+subsection.
+
+The solutions of these finite-dimensional problems provide
+numerical approximations of periodic orbits of the proxy.
+Our objective is to use them to obtain approximate periodic
+solutions of the original equations, rather than to prove
+existence of periodic orbits of the proxy itself.
+
+
+\subsection{Delay-consistent least squares}
+More precisely, let $\gamma_{w,\omega}$ denote the curve
+whose components are given by \eqref{main-eq:delaycompatible}.
+Starting from a numerical periodic orbit of the proxy,
+we minimize the residual
+\begin{equation}
+ \mathcal R(w,\omega)=
+ \sum_i
+ \left\|
+ \omega\gamma_{w,\omega}'(\theta_i)
+ -f(\gamma_{w,\omega}(\theta_i))
+ \right\|_2^2
+ \label{eq:mg-constrained-residual}
+\end{equation}
+over the Fourier coefficients of $w$ and the frequency
+$\omega$, together with three scalar conditions described
+below.
+
+The initial waveform $w_0$ is the first component of the
+periodic orbit of the proxy, sampled at $4096$ equally spaced
+times and fitted by a trigonometric polynomial with $N=40$
+harmonics in the least squares sense; its period $T_0$ is that
+of the orbit. The unknowns are the $2N+1=81$ real Fourier
+coefficients of $w$ and $\log T$. The residual is evaluated at
+the $n=384$ phase points $\theta_i=2\pi(i+0.317)/n$,
+$i=0,\ldots,n-1$ (the offset avoids placing a node at
+$\theta=0$), and the curve $\gamma_{w,\omega}$ is evaluated by
+\eqref{main-eq:delaycompatible} with $\omega\Delta=2\pi\Delta/T$.
+Writing $w_i=w(\theta_i)$ and $w_{0,i}=w_0(\theta_i)$, we
+minimize the sum of squares of the vector
+\[
+ \left(\begin{gathered}
+ \frac{\omega\gamma_{w,\omega}'(\theta_i)-f(\gamma_{w,\omega}(\theta_i))}
+      {\sigma_1},\ i=0,\ldots,n-1;\\[2pt]
+ \frac{\sum_i(w_i-w_{0,i})\,\omega_0 w_0'(\theta_i)}{\sigma_2};\quad
+ \frac{\langle w\rangle-\langle w_0\rangle}{\sigma_3};\quad
+ \frac{E(w)-E(w_0)}{\sigma_4}
+ \end{gathered}\right),
+\]
+where $\langle w\rangle=\frac1n\sum_i w_i$ is the mean,
+$E(w)=\frac1n\sum_i(w_i-\langle w\rangle)^2$ is the
+oscillation energy, and the scales are the root-mean-square
+value $\sigma_1$ of $\omega_0 w_0'$ at the nodes,
+$\sigma_2=\|\omega_0 w_0'\|_2\,\mathrm{std}(w_0)$,
+$\sigma_3=\mathrm{std}(w_0)$ and $\sigma_4=E(w_0)$, all
+computed over the nodes. The second component is the phase
+condition, and the last two are mean and energy residuals. These are soft
+constraints included as scaled terms of the least squares objective,
+with $6n+3=2307$ residual components in $82$ unknowns. The period is constrained to
+$[0.95T_0,1.05T_0]$ through bounds on $\log T$. The problem is
+solved by the trust-region reflective Gauss--Newton method of
+SciPy \cite{branch1999,virtanen2020} with finite-difference Jacobians, with stopping tolerances $2\times10^{-12}$.
+
+In contrast to the regression problem of
+Section~\ref{main-sec:ridge-regression}, this is a nonlinear
+least squares problem. Nevertheless, all evaluations of
+the vector field are carried out in the proxy, and no
+evaluations of the original delay equation are needed.
+This allows us to improve the approximation before
+undertaking any numerical work in the original system.
+
+In the example of Section~\ref{main-sec:mg-results}, this
+least squares problem converges after six function
+evaluations and takes about thirteen seconds on a laptop. The
+Newton corrections in the delay equation discussed in
+Section~\ref{main-sec:mg-cap-results} are also cheap in this
+example: each correction solves a dense linear system of
+dimension $162$ (the frequency and the Fourier modes
+$|k|\leq80$), with the nonlinearity evaluated by fast Fourier
+transforms on $8192$ points, and five corrections together
+with the construction of the approximate inverse take less
+than a second; the interval arithmetic validation then takes
+about twenty seconds. Thus, for Mackey--Glass, avoiding
+corrections in the original equation is not a matter of
+computational cost. The point of the least squares step is
+rather that it produces an approximation satisfying the delay
+relations using the learned model only. For the KS examples
+the situation is different: there the Newton corrections are
+carried out in a space-time Fourier discretization with
+thousands of unknowns, and each validation attempt takes
+minutes; see Section~\ref{sec:ks-cap-large}.
+
+
+\subsection{KS periodic orbit search and multiple traversals}
+Finally, we compute periodic orbits of the learned
+vector fields using the methods of
+Section~\ref{main-sec:harmonic-balance}. We integrate each
+proxy for $2300$ time units from the first validation
+state, discard an initial transient of $300$ time units,
+and search for close returns with return times between
+$20$ and $120$ at $\ell=22$ and $\ell=18.2$, and between
+$5$ and $120$ at the smallest domain length. Close
+returns are pairs of points whose Euclidean distance,
+after standardizing each station value by its standard
+deviation along the trajectory, is among the $100$
+smallest for the first point; the pairs are ranked by
+the return error relative to the diameter of the
+segment between them, and the eight best are used as
+initial approximations. We first solve the collocation
+equations \eqref{eq:station-hb} with $16$ temporal
+harmonics and then refine the solutions using $32$
+harmonics, at all three domain lengths.
+
+We accept an approximate periodic orbit if its
+root-mean-square collocation residual is smaller
+than $10^{-9}$ and its amplitude, the largest over the
+stations of the difference between the maximum and
+minimum values over one period, exceeds $10^{-2}$, the
+latter condition being used to exclude approximations
+of equilibria. Two accepted orbits are considered the
+same if their periods agree to within $0.1\%$. This
+criterion does not distinguish a periodic orbit from
+the same orbit traversed several times, so we also
+examine the temporal Fourier coefficients of the
+corrected approximations: an orbit of period $mT$
+obtained by traversing an orbit of period $T$ $m$
+times has nonzero coefficients only at harmonics
+divisible by $m$. At the smallest domain length, the
+orbits of periods $25.76$, $51.62$ and $103.19$
+reported in Table~\ref{tab:stations} appear numerically distinct:
+$14\%$ of the coefficient mass of the period-$51.62$
+orbit lies in odd harmonics, and $7\%$ of that of the
+period-$103.19$ orbit, so the numerical coefficients provide evidence against a double
+traversal of the shorter orbit. Their periods are close to, but not
+equal to, successive doublings ($2\times25.760=51.52$,
+$2\times51.617=103.23$), which is suggestive of a period-doubling sequence but does not
+establish one. One further approximation of
+period $103.04$ found with $12$ stations, on the other
+hand, has less than $0.1\%$ of its coefficient mass
+outside the harmonics divisible by four, and appears to be the
+period-$25.76$ orbit traversed four times; it is not
+reported in the table. At $\ell=18.2$, the corrected
+orbits of periods $57.89$ and $60.16$ appear to be double
+traversals of those of periods $28.95$ and $30.08$,
+and that of period $86.84$ appears to be a triple traversal of the
+period-$28.95$ orbit; the orbits of periods $58.51$ and
+$87.65$ appear distinct.
+
+For the representative models of
+Section~\ref{main-sec:ks-results}, the search
+finds the following numerical periodic orbit approximations of the
+proxies, all with collocation residuals below
+$10^{-14}$: at $\ell=22$ (the model of the station
+sweep), two orbits with periods $73.125$ and $73.507$;
+at $\ell=18.2$, five orbits with periods $28.946$,
+$30.080$, $57.893$, $58.511$ and $87.646$, of which the
+third is a double traversal of the first; and at the
+smallest domain length, a single orbit with period
+$51.617$ for the cubic model, while the quadratic FD2
+model with the same number of stations gives three,
+with periods $25.762$, $51.621$ and $103.063$. The model
+which supplied the approximate periodic solution for the
+proof at $\ell=22$ gave three orbits, with periods
+$73.119$, $73.337$ and $75.756$.
+
+The resulting periodic orbit approximations are
+lifted to the original phase space using the
+discrete sine transform \eqref{main-eq:ks-encoding}.
+We then have approximate periodic solutions of
+the PDE, represented by finite Fourier series
+in space and time, with the number of spatial
+sine modes equal to the number of measuring
+stations.
+
+At $\ell=22$, the quadratic vector fields obtained
+using between $12$ and $24$ stations provide
+several such approximations. At the smaller
+domain lengths, we obtain approximate periodic
+solutions using considerably fewer stations.
+For example, at the smallest domain length we
+obtain periodic orbit approximations from
+quadratic models with as few as four stations.
+
+
+The comparison of lifted and corrected periodic solutions in
+Table~\ref{tab:stations} uses Newton corrections at orders
+$(32,48)$ in time and space, with the phase condition determined by
+the lifted approximation. These numerical corrections are distinct
+from the corrections at the proof resolution. The stopping tolerance
+for the maximum collocation residual is $10^{-10}$.
+
+\begin{table}[htb]
+\centering\small
+\caption{Approximate periodic solutions of KS obtained
+from polynomial vector fields learned using $d$
+measuring stations. Here $p$ is the polynomial degree,
+FD2 and FD4 denote second- and fourth-order finite
+differences, $e$ is the relative derivative error of the
+selected model on the validation data, and $R$ is the
+maximum initial residual in the original equation. The number $j$ of
+Newton corrections and the distance $\Delta_z$ to
+the corrected approximation are obtained numerically.
+These are not, in general, the numbers of corrections
+needed for a proof. The period $T$ is that of the
+corrected approximation. A dash indicates that no
+periodic orbit was obtained because the numerical
+trajectories of the learned models left the prescribed
+bounded region. The smallest domain length is rounded
+to three decimal places.}
+\label{tab:stations}
+\begin{tabular}{rrccrrrrr}
+\toprule
+$\ell$ & $d$ & $p$ & FD & $e$ & $R$ & $j$
+ & $\Delta_z$ & $T$\\
+\midrule
+$22$ & $24$ & $2$ & FD4
+ &$4.0\times10^{-4}$&$0.09$&$2$&$0.031$&$72.71$\\
+$22$ & $16$ & $3$ & FD4
+ &$1.5\times10^{-4}$&$0.42$&$3$&$1.05$&$75.72$\\
+$22$ & $20,24$ & $3$ & FD4
+ &\multicolumn{5}{c}{Divergent numerical trajectories}\\
+\midrule
+$18.2$ & $4,6$ & $2$ & FD2
+ &\multicolumn{5}{c}{Divergent numerical trajectories}\\
+$18.2$ & $8$ & $2$ & FD2
+ &$9.9\times10^{-3}$&$1.58$&$5$&$12.7$&$30.08$\\
+$18.2$ & $10$ & $2$ & FD2
+ &$2.1\times10^{-3}$&$1.11$&$4$&$5.8$&$57.89$\\
+$18.2$ & $16$ & $2$ & FD4
+ &$3.1\times10^{-5}$&$0.29$&$2$&$0.18$&$30.08$\\
+$18.2$ & $16$ & $3$ & FD4
+ &$3.7\times10^{-6}$&$0.32$&$2$&$0.24$&$28.95$\\
+$18.2$ & $20,24$ & $2,3$ & ---
+ &\multicolumn{5}{c}{Divergent numerical trajectories}\\
+\midrule
+$9.024$ & $3$ & $2$ & FD2
+ &\multicolumn{5}{c}{Divergent numerical trajectories}\\
+$9.024$ & $4$ & $2$ & FD2
+ &$5.0\times10^{-3}$&$1.49$&$8$&$4.2$&$51.62$\\
+$9.024$ & $6$ & $2$ & FD2
+ &$1.9\times10^{-4}$&$0.70$&$3$&$0.42$&$103.19$\\
+$9.024$ & $8$ & $2$ & FD2
+ &$1.1\times10^{-5}$&$0.25$&$3$&$0.073$&$103.19$\\
+$9.024$ & $10$ & $2$ & FD2
+ &$1.0\times10^{-5}$&$0.07$&$2$&$0.025$&$51.62$\\
+$9.024$ & $12$ & $2$ & FD2
+ &$1.0\times10^{-5}$&$0.01$&$2$&$0.009$&$25.76$\\
+$9.024$ & $12$ & $3$ & FD4
+ &$7.6\times10^{-6}$&$0.01$&$2$
+ &$4.8\times10^{-4}$&$51.62$\\
+$9.024$ & $16$ & $2$ & FD2
+ &\multicolumn{5}{c}{Divergent numerical trajectories}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Additional numerical experiments}\label{sec:extra-experiments}
+\subsection{Mackey--Glass diagnostics}
+We first consider the cubic vector field, integrating
+it using the fourth-order Runge--Kutta method with
+step size $0.1$. Twelve trajectories initialized from
+the test data remain in the prescribed region
+$[0.15,1.65]^6$ for $150$ time units. The prediction
+horizons have mean $99.34$, median $99.7$, and range
+$67.1$--$140.2$, while the normalized root-mean-square
+errors have mean $0.1676$, median $0.1715$, and range
+$0.0862$--$0.2994$. A representative trajectory
+comparison is shown in Figure~\ref{main-fig:mgforecast}.
+Since the prediction intervals can overlap, the
+reported statistics describe these experiments rather
+than independent statistical trials.
+
+To examine the long-time dynamics further, we integrate
+the cubic vector field from three different initial
+conditions for $20000$ time units. The initial conditions
+are the observations of the delay equation at the times
+$t=1500$, $1600$ and $1800$, that is, the first, the
+$1001$st and the $3001$st states of the test interval.
+All three trajectories remain in the prescribed region.
+We estimate the largest Lyapunov exponent by following two
+nearby trajectories and periodically rescaling their
+separation to $10^{-7}$. After discarding an initial
+transient of $5000$ time units, we accumulate the
+logarithmic growth rates for another $2000$ time units,
+rescaling once per unit of time.
+
+Table~\ref{tab:chaos} gives the resulting Lyapunov
+estimates, along with the standard deviations of
+the first coordinates of the trajectories, relative
+to that of the original time series. We also record
+the number of local maxima of this coordinate and
+the number of distinct peak heights.
+
+\begin{table}[htb]
+\centering\small
+\caption{Long-time numerical experiments for the cubic
+Mackey--Glass proxy. The standard deviations and peak
+counts are computed over the final $5000$ time units
+of each trajectory. Peak heights are rounded to
+$10^{-4}$ when counting distinct values.}
+\label{tab:chaos}
+\begin{tabular}{crrrr}
+\toprule
+Run & Lyapunov estimate & Std.\ ratio & Peaks
+ & Distinct heights\\
+\midrule
+1 & 0.006405 & 1.0103 & 158 & 153\\
+2 & 0.007114 & 1.0136 & 163 & 156\\
+3 & 0.005867 & 1.0133 & 151 & 144\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In all three experiments the numerical estimates of
+the largest Lyapunov exponent are positive, and the
+standard deviations differ from that of the original
+time series by less than $1.4\%$. These observations,
+together with the variation in the peak heights and
+the geometry seen in the trajectory projections,
+provide numerical evidence of chaotic dynamics in
+the cubic proxy.
+
+For comparison, we estimate the largest Lyapunov exponent
+of the delay equation itself using the tangent linear
+equations of its Euler discretization. The state of the
+discretized system is the vector of the $171$ most recent
+values of the solution, and the perturbation is a random
+unit vector in $\R^{171}$, propagated by the linearized
+Euler scheme and renormalized in the Euclidean norm every
+five time units. Starting from three random histories
+$1.2+0.05\xi(s)$, $\xi(s)$ standard normal, we discard
+$2000$ time units and accumulate growth rates for $20000$
+time units, obtaining the estimates $0.00567$, $0.00612$
+and $0.00615$, with mean $0.00598$. The same tangent-linear
+procedure applied to the cubic vector field, with its
+analytic Jacobian, starting from three states of an
+independent test trajectory, gives
+$0.00530$, $0.00544$ and $0.00534$. These values are
+slightly smaller than the two-trajectory estimates of
+Table~\ref{tab:chaos}, which use a shorter accumulation
+interval; the tangent-linear estimates for the proxy differ
+from the mean reference estimate by about $9$--$12\%$. All exponents are in units of inverse
+physical time.
+
+Figure~\ref{fig:mgattractor} gives a further comparison
+of the empirical distributions of the scalar time
+series. The distributions have similar ranges and
+broad shapes, although there are also visible
+differences.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/mg_distribution_comparison.png}
+\caption{Empirical distributions of the scalar time series
+of the Mackey--Glass equation on $[3500,4500)$ and of the
+first coordinate of a $2000$-unit trajectory of the cubic
+proxy started from the observations at $t=1600$. The first
+$500$ time units of the learned trajectory are discarded
+when computing the distribution.}
+\label{fig:mgattractor}
+\end{figure}
+
+Next, we consider the equilibria of the cubic vector
+field. Starting Newton iteration from $279$ different
+points, we find eleven numerical equilibria with
+residuals smaller than $10^{-8}$. The equilibrium
+nearest $\mathbf 1=(1,\ldots,1)^\top\in\R^6$ lies
+at distance $2.59\times10^{-2}$ from this point.
+The unstable eigenvalues of the linearization at
+this equilibrium are approximately
+\[
+ 0.03962\pm0.13938i.
+\]
+
+For comparison, the linearization of the Mackey--Glass
+equation at the equilibrium $x\equiv1$ is
+\[
+ \dot\xi(t)=-0.1\xi(t)-0.4\xi(t-17),
+\]
+with characteristic equation
+\[
+ z+0.1+0.4e^{-17z}=0.
+\]
+The two unstable characteristic roots are approximately
+\[
+ 0.04129\pm0.13907i.
+\]
+Thus, the cubic vector field gives a good approximation
+not only of the location of the positive equilibrium
+but also of its local unstable dynamics.
+
+The other ten equilibria found in the numerical search
+do not have all their delay coordinates equal, and
+hence do not correspond directly to equilibria of
+the delay equation. Each lies at distance at least
+$0.5735$ from the constant states
+$-\mathbf 1,\mathbf 0,\mathbf 1$, which represent the
+three equilibria of the original equation. Moreover,
+among the eleven equilibria found, the one approximating
+the positive equilibrium of the delay equation is
+closest to the sampled training trajectory.
+
+In these comparisons all distances are Euclidean distances
+in $\R^6$. The $279$ initial points consist of the three
+constant states $-\mathbf 1,\mathbf 0,\mathbf 1$, twenty
+states taken at equally spaced times from the training
+trajectory, and $256$ points drawn uniformly from the cube
+$[0,2]^6$. From each point we run the hybrid Powell method
+of MINPACK (\texttt{scipy.optimize.root}) with the analytic
+Jacobian of the vector field and tolerance $10^{-10}$. A
+result is accepted as an equilibrium if the Euclidean norm
+of the vector field there is smaller than $10^{-8}$, and
+two results are considered distinct if their distance
+exceeds $10^{-5}$. The distance to the training trajectory
+is the minimum Euclidean distance to the $3000$ sampled
+training states. Eigenvalues with real part larger than
+$10^{-5}$ in absolute value are counted as unstable or
+stable. The same conventions are used in the equilibrium
+comparisons for KS below, with the differences noted
+there.
+
+The degree-five vector field behaves rather differently.
+Numerical trajectories initialized at a point sampled
+from the attractor of the delay equation and at a
+perturbation of such a point leave the prescribed
+region after approximately $57.91$ and $2.81$ time
+units, respectively. Thus the higher-degree fit does not reproduce the long-time dynamics
+as well in these experiments; the data and regularization also differ.
+
+Nevertheless, the degree-five vector field is useful
+for locating a periodic solution of the original
+system. The periodic orbit was first located in a cubic
+proxy fitted to the same five training intervals (with
+$\lambda=5\times10^{-5}$ and the Euler step $0.1$): a
+close return of a $3000$-unit trajectory of that proxy
+with return time near $47$ is refined by single shooting,
+as described in Section~\ref{main-sec:harmonic-balance}, to a
+periodic orbit of period $46.8432$ with relative closure
+error below $10^{-12}$. Starting from this orbit, shooting
+in the degree-five proxy converges to a periodic orbit of
+period $46.6714$. We then carry out the least squares
+computation described in Section~\ref{main-sec:mg-encoding},
+imposing the delay relations and representing the
+scalar periodic waveform using $40$ harmonics, with the
+residual evaluated at $384$ phase points.
+
+The resulting scalar periodic function has period
+approximately $46.7310$, which differs from that of
+the initial periodic orbit by only $0.13\%$. The
+root-mean-square residual in the differential equation
+of the proxy is approximately $0.00384$. No evaluations
+of the original delay equation are needed in this
+construction.
+
+As we will see in Section~\ref{main-sec:mg-cap-results},
+this approximation is accurate enough to establish
+the existence of a nearby periodic solution of the
+Mackey--Glass equation directly, without Newton
+corrections in the delay equation. It is interesting
+that the vector field which gives us this approximation
+does not reproduce the long-time dynamics of the
+original system as well as the cubic vector field.
+
+We also carried out the same construction with the cubic
+vector fields. For the cubic vector field of
+Table~\ref{main-tab:mg-regression-parameters}, the shooting
+iterations started from the ten closest returns of a
+$3000$-unit trajectory, and from the delay-coordinate
+state of the degree-five waveform, do not converge: the
+closure error stalls between $0.006$ and $0.015$ at
+periods near $48.9$, and we did not find a periodic orbit
+of this proxy near the one of the delay equation. For the
+cubic proxy fitted to the five training intervals, the
+orbit of period $46.8432$ mentioned above lifts, by the
+same least squares computation, to a scalar waveform of
+period $46.7282$ with root-mean-square residual $0.0120$
+in the cubic proxy, three times larger than for the
+degree-five proxy. After aligning the temporal phases,
+the two lifted waveforms differ by $0.0060$ in the norm
+\eqref{main-eq:mgnorm} of Section~\ref{main-sec:mgcap}, while the
+first component of the cubic orbit alone differs from the
+degree-five waveform by $0.0083$. As shown in
+Section~\ref{main-sec:mg-cap-results}, the cubic approximation
+is not accurate enough for a direct proof, but one Newton
+correction in the delay equation suffices, and the two
+proxies lead to the same periodic solution.
+
+
+\subsection{KS boundedness tests and diagnostics}
+We first examine the dependence of the regression
+error on the number of measuring stations. For
+$\ell=22$, the quadratic vector fields obtained
+using between $12$ and $24$ stations give bounded
+numerical trajectories over the prescribed integration
+interval. The relative derivative error generally
+decreases as the number of stations increases.
+For example, with FD4 the error decreases from
+$6.3\times10^{-2}$ at $d=12$ to $4.0\times10^{-4}$
+at $d=24$.
+
+Increasing the number of stations further continues
+to decrease the derivative error, but the numerical
+trajectories of the learned vector fields eventually
+fail to remain in the prescribed region. In particular,
+none of the quadratic models obtained using
+$d\geq26$ stations passes our boundedness test,
+even though the derivative error decreases to
+approximately $3\times10^{-5}$ for some of the
+larger models.
+
+Similar behavior is observed at the other domain
+lengths, although fewer stations are needed
+to obtain small derivative errors. At $\ell=18.2$,
+the selected quadratic FD4 model with $16$ stations
+has a relative derivative error of $3.1\times10^{-5}$.
+The cubic model with the same number of stations
+reduces this error to $3.7\times10^{-6}$.
+However, the quadratic and cubic models tested
+with $20$ and $24$ stations fail the boundedness
+test.
+
+At the smallest domain length, the quadratic FD2
+model with eight stations already gives a relative
+derivative error of $1.1\times10^{-5}$. Increasing
+the number of stations from eight to twelve gives
+relatively little improvement in this error.
+The cubic FD4 model with twelve stations gives
+an error of $7.6\times10^{-6}$, while the
+quadratic model tested with sixteen stations fails
+the boundedness test.
+
+Thus, for each domain length, decreasing the
+derivative error beyond a certain point does not
+necessarily improve the dynamics of the learned
+model. In Section~\ref{main-sec:station-results}, we
+examine the role of the strongly damped spatial
+modes in this phenomenon, as well as its effect
+on the periodic orbit approximations.
+
+Before interpreting the failed boundedness tests as a
+property of the learned vector fields, we checked whether
+the divergence depends on the integrator. For representative
+models at each domain length we repeated the integration
+with the Runge--Kutta step reduced to $0.0005$, and with the
+implicit Radau IIA and BDF methods of SciPy (see \cite{hairer1996}),
+using the analytic
+Jacobian of the learned vector field and tolerances
+$10^{-8}$ (relative) and $10^{-10}$ (absolute). In all but
+one case the trajectories leave the prescribed region at
+the same time with every integrator: at $\ell=22$ after
+$0.8$ time units ($d=26$, FD4), immediately ($d=32$, FD4),
+after $8.9$ and $18.6$ time units ($d=40$, FD2 and FD4) and
+after $47$ time units (cubic, $d=20$); at $\ell=18.2$
+immediately ($d=24$, FD4); and at the smallest domain length
+after $440$ time units ($d=16$). These models have a
+linearization at the mean training state with a positive
+real eigenvalue, ranging from $0.6$ ($d=40$ at $\ell=22$)
+to $877$ ($d=32$ at $\ell=22$). The exception is the
+quadratic FD4 model with $20$ stations at $\ell=18.2$, whose
+linearization at the mean training state has a large positive real
+eigenvalue, approximately $+4101.97$ (as recorded in the numerical
+output). The implicit Radau integration remains bounded for $2300$
+time units, whereas the BDF integration terminates at about $0.0074$
+time units and both explicit runs fail at the first step. The large
+positive eigenvalue indicates a strongly expanding direction of the
+frozen linearization, rather than a strongly damped mode alone.
+An implicit method can numerically damp an expanding mode for
+sufficiently large steps, so the bounded Radau trajectory does not
+establish boundedness of the flow of the proxy or show that the
+failures are due merely to stiffness. The other tests give evidence
+of trajectory failure not specific to the explicit integrator. We did
+not pursue this model further, since the proxies with fewer
+stations already provide the periodic orbit approximations
+reported below.
+
+We next examine the dynamics of one representative
+learned vector field at each domain length in more
+detail: at $\ell=22$, the quadratic vector field obtained
+using $24$ measuring stations, second-order finite
+differences, and ridge regularization with
+$\lambda=10^{-10}$ (relative derivative error
+$8.2\times10^{-4}$ on the validation data); at
+$\ell=18.2$, the quadratic FD4 vector field with $16$
+stations and $\lambda=10^{-8}$ ($3.1\times10^{-5}$); and
+at the smallest domain length, the cubic FD4 vector field
+with $12$ stations and $\lambda=10^{-10}$
+($7.6\times10^{-6}$). The two smaller-length models supply the proof candidates; at
+$\ell=22$ the FD2 diagnostics, FD4 station comparison, and FD2 proof
+realization must be distinguished. The main results are
+summarized in Section~\ref{main-sec:ks-results}.
+
+Starting at the end of the training interval, we
+integrate each proxy for $100$ time units and compare
+with the observations. Since this interval is the
+beginning of the validation segment, which was used
+to select the regularization parameter, this is a
+validation experiment rather than an independent test.
+At $\ell=22$ we obtain a prediction horizon of $92.9$
+time units and a normalized root-mean-square prediction
+error of $0.071$; see Figure~\ref{main-fig:ks-heldout}. At
+the two smaller domain lengths the accumulated error
+stays below the tolerance for the whole interval, with
+NRMSE $7\times10^{-5}$ and $2\times10^{-5}$.
+
+To obtain an independent assessment, we also consider
+$100$ initial conditions that were used neither in
+fitting nor in selecting the vector fields. At $\ell=22$
+and $\ell=18.2$ these are random fields with sine
+coefficients $a_k=0.8\,\xi_ke^{-k/4}$, $k=1,\ldots,48$,
+where the $\xi_k$ are independent standard normal
+variables. At the smallest domain length, where the
+basin of attraction of the chaotic attractor is small,
+random fields would not in general approach the
+attractor; instead we continue the reference trajectory
+beyond the data window for a further $15100$ time units,
+take $100$ states separated by $150$ time units, and
+perturb them by $10^{-3}\xi_ke^{-k/4}$. In every case we
+integrate the reference equation ($48$ modes, step
+$0.025$) for $100$ time units, initialize the proxy
+using the station values at the end of this interval,
+and compare the two trajectories, the proxy being
+integrated by the fourth-order Runge--Kutta method with
+step $0.005$, for a further $100$ time units.
+
+At $\ell=22$, all $100$ numerical trajectories of the
+proxy remain bounded over the prediction interval. In
+$86$ of the experiments, the accumulated prediction
+error remains below the prescribed tolerance throughout
+the interval. The shortest prediction horizon is $58.7$,
+and the median and largest normalized root-mean-square
+errors are $0.008$ and $0.36$, respectively. At
+$\ell=18.2$, $85$ of the trajectories remain bounded
+and below the tolerance for the whole interval, with
+median NRMSE $7.6\times10^{-5}$ over these completed predictions, while the remaining $15$
+leave the bounded region within the first ten time
+units. The reference states in these $15$ cases are not
+unusual in amplitude, so these failures indicate that
+these numerical tests reveal limitations of the proxy away from
+the particular training trajectory. At the smallest domain length, all $100$
+predictions started near the attractor remain below
+the tolerance for $100$ time units, with median NRMSE
+$1.3\times10^{-5}$ and maximum $5\times10^{-3}$. In
+units of the Lyapunov time estimated below, the
+validation horizons correspond to about $3.6$ Lyapunov
+times at $\ell=22$ and to at least $2.1$ and $1.9$
+Lyapunov times at $\ell=18.2$ and at the smallest
+domain length.
+
+For the same learned vector fields, we compare
+longer trajectories of the two systems by projecting
+the station values onto the first three principal
+components of the reference data. Both trajectories
+start from the last training state (the reference in
+the $48$-mode Galerkin system, the proxy from the
+corresponding station values) and are integrated for
+$1000$ time units, of which the first $200$ are
+discarded; the principal components are computed from
+the reference trajectory on $[200,1000]$ and account for
+$87\%$, $94\%$ and $99\%$ of its variance at
+$\ell=22$, $18.2$ and $9.024$. The standard deviations
+of the three projected coordinates of the learned
+trajectories are within $10\%$, $1\%$ and $0.5\%$ of
+those of the reference trajectories, respectively.
+Figure~\ref{main-fig:ks-attractors} shows the projections.
+
+We also estimate the largest Lyapunov exponents
+of the two systems, by following two trajectories
+whose separation is renormalized to $10^{-7}$ (in the
+Euclidean norm of the sine coefficients for the
+reference system and of the station values for the
+proxy) every $0.1$ time units, starting from the first
+validation state and accumulating the growth rates
+over $2000$ time units. We obtain $0.039$ for the
+reference system and $0.045$ for the proxy at
+$\ell=22$, $0.021$ and $0.027$ at $\ell=18.2$, and
+$0.019$ and $0.019$ at the smallest domain length. The
+running estimates fluctuate by about $\pm0.005$ after
+$500$ time units; a shorter computation over $300$ time
+units at $\ell=22$, for example, gave $0.046$ and $0.050$.
+These estimates, together with the trajectory
+projections, suggest that the learned vector fields
+reproduce some of the chaotic dynamics of the original
+system.
+
+We also compare the equilibria of the learned
+vector fields with numerical equilibria of the
+original PDE. The $149$ initial points are the zero
+state, twenty training states at equally spaced
+times, and $128$ points drawn uniformly from the cube
+$[\min X,\max X]^d$ spanned by the training station
+values. Equilibria of the proxy are computed from these
+points in station coordinates, and equilibria of the
+$48$-mode sine--Galerkin truncation of the PDE from the
+sine interpolants \eqref{main-eq:dst} of the same points,
+padded with zeros. In both cases we use a Gauss--Newton
+least squares iteration with analytic Jacobian, accept
+a result if the Euclidean norm of the vector field is
+smaller than $10^{-8}$, and consider results distinct
+if they are more than $10^{-3}$ apart. Each reference
+equilibrium is evaluated at the stations and matched to
+the nearest equilibrium of the proxy in the Euclidean
+norm of $\R^d$; eigenvalues with real part exceeding
+$10^{-5}$ are counted as unstable.
+
+At $\ell=22$, we find $47$ reference equilibria and
+$42$ equilibria of the proxy. Six reference equilibria
+have a corresponding equilibrium of the learned vector
+field within distance $0.1$, and twelve within
+distance $0.3$. The smallest distance between a matched
+pair is approximately $5\times10^{-4}$; at this pair the
+two leading eigenvalues are $0.06027\pm0.18947i$ for the
+PDE and $0.06030\pm0.18947i$ for the proxy, and the
+numbers of unstable directions ($2$) agree, as they do
+for the other five pairs within distance $0.1$. At
+$\ell=18.2$ we find $27$ reference equilibria, four of
+which are matched within $0.1$ (the best at distance
+$2.6\times10^{-3}$, with leading eigenvalues
+$0.03128\pm0.28660i$ and $0.03129\pm0.28642i$); the
+unstable counts agree for three of these four pairs. At
+the smallest domain length only five reference
+equilibria are found from these starting points; one is
+matched within $4.3\times10^{-3}$, with leading
+eigenvalues $0.32727$ and $0.32719$, but the proxy has
+a second, spurious unstable eigenvalue $0.064$ at this
+equilibrium. As expected, the remaining spectra of the
+low-dimensional proxies do not reproduce the strongly
+stable part of the PDE spectrum.
+
+Section~\ref{main-sec:ks-results} summarizes
+the numerical comparisons for these vector fields.
+
+For the ensemble median NRMSE we use completed forecasts only.
+Terminated trajectories are reported as failures separately; a horizon
+for such a trajectory is a measured threshold crossing if one occurs,
+not a lower bound of $100$. The original archived diagnostic for a
+terminated forecast uses the available prediction samples in its
+numerator and is not a full-length NRMSE. The largest reported errors
+for the completed ensembles at $\ell=22$ and $\ell\approx9.024$ are
+$0.36$ and $5\times10^{-3}$, respectively.
+
+The diagnostics reported in Section~\ref{main-sec:ks-results}
+are associated with the reference trajectories of the
+station sweeps reported in
+Section~\ref{main-sec:station-results}. Chaotic trajectories are sensitive to
+the details of the floating-point arithmetic, and
+regenerating the trajectory at $\ell=22$ on the same
+computer with a different library configuration gave a
+different realization. Repeating the complete set of
+experiments of the table with that realization and the
+same regression parameters gave a relative derivative
+error of $3.9\times10^{-3}$, a validation horizon of
+$76$, an ensemble with $100$ bounded trajectories and
+$87$ at the cap, $85\%$ of the variance in three
+principal components, and Lyapunov estimates $0.045$
+and $0.040$ over $300$ time units; the equilibrium
+comparison gave a smallest matched distance of
+$9\times10^{-5}$. Thus the qualitative behavior is the
+same, but the coefficients of the learned vector field,
+and therefore its periodic orbits, are not. The vector
+field which supplied the approximate periodic solution
+used in the proof of Section~\ref{sec:ks-cap-large}
+was fitted, with the same parameters, to another
+realization of the reference trajectory, and has
+validation derivative error $6.4\times10^{-4}$. The
+repository contains the frozen lifted periodic orbit approximations
+used in the proofs, the numerical and validation routines, and, at each
+domain length, the reference trajectory and fitted coefficients of the
+representative model of Section~\ref{main-sec:ks-results}. At $\ell=22$ the
+station sweeps use the same reference trajectory as that model. The
+reference trajectory and fitted coefficients of the length-$22$ proof
+model were not saved; the original run logs, which record its selection
+and the period of its periodic orbit, are archived together with the
+frozen approximation. This distinction is important: reproducing the proof from
+a frozen approximation does not require reproducing the chaotic
+trajectory, whereas reproducing the particular regression and
+establishing the provenance of the approximation do.
+
+
+
+\section{Estimates for the Mackey--Glass equation}\label{app:mg-estimates}
+\subsection{Fourier formulation and inverse construction}
+We use the rescaled time, scaled frequency $\omega$, physical period
+$T=20\pi/\omega$, and weighted coefficient norm $\|\cdot\|_\nu$
+($\nu=1.01$) of the main paper, Section~\ref{main-sec:mgcap}.
+In particular, $G(z)=z/(1+z^{10})$, $\tau_s=17/10$, $P$ removes the
+constant mode, $S_\omega$ is the delay multiplier, and $J$ is the fixed
+smoothing multiplier. The phase condition is $\varphi u-b=0$. For a general approach to
+computer-assisted proofs of periodic solutions of delay differential
+equations, see \cite{berg2022}.
+
+To deal with the rational nonlinearity $G$, we use
+its partial fraction expansion
+\begin{equation}
+ G(z)=\sum_{j=1}^{10}\frac{\rho_j}{z-p_j},
+ \qquad
+ p_j=e^{i\pi(2j-1)/10},
+ \qquad
+ \rho_j=\frac{1}{10p_j^8}.
+ \label{eq:mg-partial-fractions}
+\end{equation}
+Thus, estimating the nonlinearity and its derivatives
+reduces to estimating reciprocals in the Banach
+algebra. We give these estimates and the bounds for the
+frequency dependence of the delay below.
+
+To construct the approximate inverse $A$, we project
+$DF(\bar\omega,\bar u)$ onto the frequency variable and
+the Fourier modes $|k|\leq80$, and numerically invert
+the resulting finite-dimensional matrix. On the
+complementary modes, we use the inverse of the leading
+diagonal term of \eqref{main-eq:mgfixedoperator}. This gives
+the tail multiplier $\omega_{\rm ref}/\bar\omega$, rounded once in binary64 and
+then treated as exact dyadic data. In particular, the tail inverse is the identity when
+$\omega_{\rm ref}=\bar\omega$.
+
+The approximate reciprocals used in the proofs have
+Fourier order $160$. We use interval arithmetic in
+INTLAB \cite{rump1999}, run under GNU Octave for the final
+verification, to verify the finite
+inverse and reciprocal approximations and to bound the
+contributions from the infinite Fourier tails. The
+resulting bounds are reported in
+Section~\ref{main-sec:mg-cap-results}.
+
+\subsection{The rational nonlinearity}
+
+We denote by $\ell^1_\nu$ the complex sequence space
+with norm
+\[
+ \|u\|_\nu=\sum_{k\in\mathbb Z}|u_k|\nu^{|k|}.
+\]
+The inequality
+$\nu^{|k+j|}\leq\nu^{|k|}\nu^{|j|}$ implies that
+\[
+ \|u*v\|_\nu\leq\|u\|_\nu\|v\|_\nu.
+\]
+In the following calculations, multiplication of
+Fourier series is understood as convolution of
+their coefficient sequences, and we suppress
+the convolution symbol when no confusion is likely.
+
+Recall the partial fraction expansion
+\eqref{eq:mg-partial-fractions}. Let $\bar w$
+denote the approximate periodic function, and
+suppose that $R_j$ is an approximate reciprocal
+of $\bar w-p_j$, with
+\[
+ \|1-(\bar w-p_j)R_j\|_\nu\leq\eta_j<1.
+\]
+Then the Neumann series
+\[
+ (\bar w-p_j)^{-1}
+ =R_j\sum_{m=0}^\infty
+ \bigl(1-(\bar w-p_j)R_j\bigr)^m
+\]
+converges in $\ell^1_\nu$. Consequently,
+\begin{equation}
+ \|(\bar w-p_j)^{-1}\|_\nu
+ \leq\frac{\|R_j\|_\nu}{1-\eta_j}
+ =:B_j.
+ \label{eq:mg-reciprocal-bound}
+\end{equation}
+In our computations, $\bar w$ and the approximate
+reciprocals $R_j$ are trigonometric polynomials.
+Hence the defect in the preceding calculation
+can be estimated by a finite convolution.
+
+Now consider $w=\bar w+h$, where $\|h\|_\nu\leq r$.
+If $B_jr<1$, then
+\[
+ (w-p_j)^{-1}
+ =(\bar w-p_j)^{-1}
+ \bigl(1+(\bar w-p_j)^{-1}h\bigr)^{-1}
+\]
+is well-defined in the Banach algebra and
+\begin{equation}
+ \|(w-p_j)^{-1}\|_\nu
+ \leq\frac{B_j}{1-B_jr}.
+ \label{eq:mg-reciprocal-ball}
+\end{equation}
+In particular, no function in the ball can take
+the value of one of the poles on the real
+$\theta$ axis.
+
+It follows from the partial fraction expansion
+that, throughout this ball,
+\begin{align}
+ \|G(w)\|_\nu
+ &\leq
+ \sum_{j=1}^{10}|\rho_j|
+ \frac{B_j}{1-B_jr},\\
+ \|G'(w)\|_\nu
+ &\leq
+ \sum_{j=1}^{10}|\rho_j|
+ \left(\frac{B_j}{1-B_jr}\right)^2
+ =:M_1,\\
+ \|G''(w)\|_\nu
+ &\leq
+ 2\sum_{j=1}^{10}|\rho_j|
+ \left(\frac{B_j}{1-B_jr}\right)^3
+ =:M_2.
+ \label{eq:mg-nonlinearity-bounds}
+\end{align}
+Here the derivatives of $G$ are interpreted
+as functions of the Fourier series. For example,
+the Fr\'echet derivative of the corresponding
+map on the sequence space is
+\[
+ DG(w)h=G'(w)h.
+\]
+The Banach algebra estimate therefore gives
+\[
+ \|DG(w)\|\leq M_1,\qquad
+ \|DG(w)-DG(\bar w)\|\leq M_2\|w-\bar w\|_\nu.
+\]
+
+The error in an approximate reciprocal can
+also be bounded explicitly:
+\begin{equation}
+ \|(\bar w-p_j)^{-1}-R_j\|_\nu
+ \leq\frac{\eta_j\|R_j\|_\nu}{1-\eta_j}.
+ \label{eq:mg-reciprocal-error}
+\end{equation}
+Thus, although the approximate reciprocals
+are finite Fourier series, the estimates
+\eqref{eq:mg-reciprocal-bound}--\eqref{eq:mg-reciprocal-error}
+apply to the exact reciprocals, including their
+infinite Fourier tails.
+
+The approximate reciprocals $R_j$ are computed in
+floating point as follows: the trigonometric polynomial
+$\bar w$ is evaluated at $8192$ equally spaced points by
+the fast Fourier transform, the values $1/(\bar w-p_j)$ are
+transformed back, and the result is truncated to the
+Fourier modes $|k|\leq160$. The stored coefficients
+are then treated as exact data by the interval proof,
+which encloses the defects $\eta_j$ by direct interval
+convolution. At the two proof centers of
+Section~\ref{main-sec:mg-cap-results} the largest defect is
+$\max_j\eta_j\leq3.85\times10^{-14}$ and
+$4.55\times10^{-14}$, and the largest bound $B_j$ is
+$5.8058$ and $5.8059$, respectively. The estimates
+\eqref{eq:mg-reciprocal-bound}--\eqref{eq:mg-reciprocal-error}
+are exactly those used in the implementation, with one
+refinement: the derivative polynomial $G'(\bar w)$ is
+approximated by $-\sum_j\rho_jR_j*R_j$ truncated to order
+$160$, and the weighted norm of the discarded part of the
+convolution is added to the error bound
+$\sum_j|\rho_j|\,d_j(B_j+\|R_j\|_\nu)$, where
+$d_j=B_j\eta_j$ bounds $\|(\bar w-p_j)^{-1}-R_j\|_\nu$.
+The resulting errors $e_G$ and $e_{G'}$ of the center
+approximations of $G(\bar w)$ and $G'(\bar w)$ are
+bounded by $4.8\times10^{-14}$ and $4.3\times10^{-13}$
+at the first center.
+
+\subsection{The frequency-dependent delay}
+
+One complication in validating periodic solutions
+of delay differential equations is that the delay
+in the periodic equation depends on the unknown
+frequency. Although the physical delay $\tau_s$
+is fixed, the phase shift $\omega\tau_s$ varies.
+
+Recall that
+\[
+ (S_\omega a)_k=e^{-ik\omega\tau_s}a_k.
+\]
+For real $\omega$, $S_\omega$ is an isometry
+on $\ell^1_\nu$. Writing $(Da)_k=ika_k$, we
+have formally
+\[
+ \partial_\omega S_\omega=-\tau_s DS_\omega.
+\]
+The differentiation operator $D$ is unbounded
+on $\ell^1_\nu$. However, the product $JD$
+appearing in the smoothed equation is bounded,
+with
+\[
+ \|JD\|\leq\frac1{\omega_{\rm ref}}.
+\]
+In particular,
+\begin{equation}
+ \|J(S_\omega-S_{\bar\omega})\|
+ \leq\frac{\tau_s}{\omega_{\rm ref}}
+ |\omega-\bar\omega|.
+ \label{eq:mg-delay-difference}
+\end{equation}
+This follows from the elementary inequality
+$|e^{ia}-e^{ib}|\leq|a-b|$.
+
+Differentiating the smoothed equation
+\eqref{main-eq:mgfixedoperator} gives
+\begin{align}
+ \partial_\omega F_u(\omega,u)
+ &=\frac1{\omega_{\rm ref}}Pu
+ +2\tau_s JDS_\omega G(u),\\
+ D_uF_u(\omega,u)h
+ &=\frac{\omega}{\omega_{\rm ref}}Ph
+ +J\bigl(h-2S_\omega(G'(u)h)\bigr).
+ \label{eq:mg-derivative}
+\end{align}
+These are bounded operators in the spaces
+under consideration. The derivative with
+respect to frequency follows by differentiating
+$JS_\omega a$ for fixed $a\in\ell^1_\nu$,
+using dominated convergence in the weighted
+coefficient norm. Moreover, $JS_\omega$ is continuous in
+operator norm by \eqref{eq:mg-delay-difference}, and $JDS_\omega$
+is strongly continuous by dominated convergence and uniformly
+bounded in operator norm. Together with the analyticity of $G$
+on the pole-free ball, these properties imply joint continuity of
+the displayed Fr\'echet derivative in $(\omega,u)$: for the frequency
+column one splits the difference into a strongly continuous
+operator applied to a fixed vector and a uniformly bounded
+operator applied to the difference of the nonlinear waveforms.
+Thus the smoothed operator is continuously differentiable on this
+neighborhood.
+
+Some care is required in estimating the variation
+of the frequency column, since differentiating
+the delay operator twice with respect to
+frequency formally introduces a second power
+of the Fourier index. In particular, $JD^2$
+is not bounded on $\ell^1_\nu$.
+
+A way around this difficulty is to estimate
+differences of the frequency columns directly.
+Writing $u=\bar u+h$ and
+$\omega=\bar\omega+\delta\omega$, we have
+\begin{align*}
+ &JDS_\omega G(u)-JDS_{\bar\omega}G(\bar u)\\
+ &\qquad =
+ JDS_\omega\bigl(G(u)-G(\bar u)\bigr)
+ +JD(S_\omega-S_{\bar\omega})G(\bar u).
+\end{align*}
+The first term is bounded by
+\[
+ \frac{M_1}{\omega_{\rm ref}}\|h\|_\nu.
+\]
+For the second term, we use the additional
+regularity of the fixed approximate solution.
+Since $\bar u$ has finite support, the chain rule gives
+\[
+ \|D[G(\bar u)]\|_\nu
+ \leq\|G'(\bar u)\|_\nu\|D\bar u\|_\nu,
+\]
+where $D$ denotes the temporal differentiation operator.
+Hence, using \eqref{eq:mg-delay-difference} and
+commutation of the diagonal operators,
+\[
+ \|JD(S_\omega-S_{\bar\omega})G(\bar u)\|_\nu
+ \leq
+ \frac{\tau_s}{\omega_{\rm ref}}
+ |\delta\omega|\,\|D[G(\bar u)]\|_\nu.
+\]
+Together, these estimates give
+\begin{equation}
+\begin{split}
+ &\|\partial_\omega F_u(\omega,u)
+       -\partial_\omega F_u(\bar\omega,\bar u)\|_\nu\\
+ &\quad\leq
+ \frac{1+2\tau_sM_1}{\omega_{\rm ref}}\|h\|_\nu
+ +\frac{2\tau_s^2}{\omega_{\rm ref}}
+ \|D[G(\bar u)]\|_\nu|\delta\omega|.
+\end{split}
+\label{eq:mg-frequency-column-bound}
+\end{equation}
+This estimate does not require a bound for
+$JD^2$ on arbitrary perturbations in
+$\ell^1_\nu$.
+
+Similarly, using \eqref{eq:mg-delay-difference},
+we obtain
+\begin{equation}
+\begin{split}
+ &\|D_uF_u(\omega,u)-D_uF_u(\bar\omega,\bar u)\|\\
+ &\quad\leq
+ \frac{1+2\tau_sM_1}{\omega_{\rm ref}}
+ |\delta\omega|
+ +2\|J\|M_2\|h\|_\nu.
+\end{split}
+\label{eq:mg-state-derivative-bound}
+\end{equation}
+These inequalities, combined with a bound
+for the approximate inverse $A$, give a
+bound of the form required for $Z_2$ in
+Proposition~\ref{main-prop:radii}.
+
+The implementation uses these estimates in the following
+form. Let $a_J$ and $a_P$ denote the norms of the operators
+$h\mapsto A(0,Jh)$ and $h\mapsto A(0,Ph)$, computed directly
+from the finite inverse and its tail (so that $a_J\leq3.031$
+and $a_P\leq6.460$ at the first center, compared with
+$\|A\|\leq6.460$), let $L_0$ bound $\|G'(\bar u)\|_\nu$ and
+$L_r$ and $W_r$ be the ball bounds $M_1$ and $M_2$,
+respectively, obtained above for the radius $r$ under
+consideration, and let $H_0=L_0\|D\bar u\|_\nu$ bound
+$\|D[G(\bar u)]\|_\nu$. Applying $A$ to
+\eqref{eq:mg-frequency-column-bound} and
+\eqref{eq:mg-state-derivative-bound}, with the frequency
+column and the state block treated separately, gives
+\[
+ \begin{gathered}
+\|A[DF(\bar z+v)-DF(\bar z)]\|\leq C\|v\|_X,\\
+ C=\max\left\{
+ \frac{a_P(1+2\tau_sL_0)}{\omega_{\rm ref}},\;
+ 2a_JW_r,\;
+ \frac{a_P(1+2\tau_sL_r)}{\omega_{\rm ref}},\;
+ \frac{2a_P\tau_s^2H_0}{\omega_{\rm ref}}
+ \right\},\end{gathered}
+\]
+and $C=2Z_2$ in Proposition~\ref{main-prop:radii}. At the first
+center, $L_0\leq3.574$, $L_r\leq7.722$, $W_r\leq81.55$ and
+$H_0\leq2.295$ for $r=6\times10^{-4}$, and the maximum is
+attained by the term $2a_JW_r$, giving the value
+$C\leq494.21$ reported in Table~\ref{tab:mgcap}. The pole
+exclusion condition $B_jr<1$ is checked at the same radius.
+
+\subsection{Finite and infinite-dimensional estimates}
+
+Let $\Pi_N$ denote the projection onto the
+frequency variable and the Fourier modes
+$|k|\leq N$, where $N=80$ in the computations
+reported here. We write $Q_N=I-\Pi_N$.
+
+Let $B$ be a numerical inverse of the finite
+matrix
+\[
+ \Pi_NDF(\bar\omega,\bar u)\Pi_N,
+\]
+viewed as an operator on the range of $\Pi_N$.
+The approximate inverse used in the proof is
+\[
+ A=B\Pi_N+a_{\rm tail}Q_N,
+ \qquad a_{\rm tail}=\operatorname{fl}(\omega_{\rm ref}/\bar\omega).
+\]
+The finite inverse is checked using interval
+arithmetic. If the defect of the finite
+matrix product is smaller than one in an
+operator norm, then $B$ is invertible on
+the finite-dimensional space. Together with
+the nonzero tail multiplier, this establishes
+the injectivity of $A$.
+
+The estimate for
+\[
+ Y=\|AF(\bar\omega,\bar u)\|_X
+\]
+is obtained from the finite residual and
+the estimates for the infinite Fourier tails
+of the reciprocals described above. The
+linear bound is obtained by considering the
+four blocks
+\[
+ \Pi_N(I-ADF)\Pi_N,\qquad
+ \Pi_N(I-ADF)Q_N,\qquad
+ Q_N(I-ADF)\Pi_N,\qquad
+ Q_N(I-ADF)Q_N.
+\]
+The leading diagonal term in the last block
+is canceled up to the explicitly retained dyadic tail-multiplier
+error by the choice of the tail inverse.
+The remaining terms involve the smoothing
+operator $J$, the delay operator, and
+convolution with $G'(\bar u)$.
+
+Since
+\[
+ \sup_{|k|>N}|J_k|
+ \leq\frac1{(N+1)\omega_{\rm ref}},
+\]
+the tail smoothing estimates improve as the
+truncation order increases. The finite/tail
+couplings are estimated using convolution
+bounds in $\ell^1_\nu$.
+
+In the implementation the bound $\alpha=Z_0$ is obtained
+columnwise rather than block by block. The operator
+$I-ADF(\bar z)$ is formed explicitly, in interval
+arithmetic, on the input modes $|j|\leq N+P=240$ and the
+output modes $|k|\leq N+2P=400$, using the
+order-$P=160$ approximation $g'$ to $G'(\bar u)$ and the
+finite approximation $g$ to $G(\bar u)$. These orders
+contain the entire support of the retained derivative columns;
+the errors in $g$ and $g'$ are accounted for separately. Its weighted
+induced $\ell^1$ norm over these columns, which includes
+the blocks $\Pi_N(I-ADF)\Pi_N$, $Q_N(I-ADF)\Pi_N$ and the
+part of $(I-ADF)Q_N$ with $N<|j|\leq240$, is
+$Z_{\rm finite}\leq0.0699807$ at the first center. For
+the remaining input modes $|j|>240$, multiplication by
+the derivative polynomial cannot reach the finite block,
+and the columnwise bound is
+\[
+ Z_{\rm tail}=\Bigl|1-\frac{a_{\rm tail}\bar\omega}
+ {\omega_{\rm ref}}\Bigr|
+ +\frac{|a_{\rm tail}|}{\omega_{\rm ref}}
+ \left(\frac1{M+1}+\frac{2\|g'\|_\nu}{N+1}\right),
+ \qquad M=240,\ N=80,
+\]
+where $a_{\rm tail}$ is the exact stored dyadic
+tail multiplier; the first term is the identity defect of
+the tail, the second comes from the smoothed identity term
+$Ju$ on these modes and the third
+from the smoothed nonlinear term. With
+the interval norm of the retained polynomial $g'$, this gives
+the reported $Z_{\rm tail}\leq0.0687035$. The errors of the finite
+approximations of $G$ and $G'$ contribute
+$Z_{\rm err}=\|A\|\max\{2\|J\|e_{G'},
+2\tau_se_G/\omega_{\rm ref}\}\leq5.6\times10^{-12}$, and
+$Z_0=\max\{Z_{\rm finite},Z_{\rm tail}\}+Z_{\rm err}$.
+The bound $Y$ decomposes similarly: at the first center
+the finite part of the preconditioned retained residual
+(on $|k|\leq80$ and the frequency component) is bounded by
+$4.19477\times10^{-4}$, the retained residual outside that
+core by $10^{-16}$, and the nonlinear remainder
+$2\|A\|\|J\|e_G$ by $6.2\times10^{-13}$. The last estimate
+includes the entire infinite remainder, not merely the part
+inside the computational truncation. After
+two Newton corrections the finite part falls to about
+$1.4\times10^{-13}$ and the remainder term, about
+$9\times10^{-13}$, dominates $Y$
+(Table~\ref{tab:mg-newton-steps}).
+
+The phase functional is
+$\varphi=\overline{t}/\langle t,t\rangle$, symmetrized as
+$(\varphi_k+\overline{\varphi_{-k}})/2$, where
+$t_k=ik\bar u_k$ is the temporal tangent of the initial
+approximation on $|k|\leq80$ and $\langle\cdot,\cdot\rangle$
+is the Euclidean inner product of the coefficient vectors;
+the right-hand side is $b=\operatorname{Re}\varphi\bar u$.
+Both are rounded to double precision once and then treated
+as exact data, so that the phase condition is the same
+finite functional in the numerical inverse and in the
+interval residual, and the rounding of $b$ contributes to
+$Y$ through the phase residual. The same $\varphi$ and $b$
+are used at all the centers of
+Section~\ref{main-sec:mg-cap-results}. Finally, the finite
+matrices are complex matrices acting on conjugate-symmetric
+vectors; their norms are computed as weighted induced
+$\ell^1$ norms, $\max_j\sum_i w_i|A_{ij}|/w_j$ with the
+weights $w=(1;\nu^{|k|})$, over the complex space. Since
+the real subspace is invariant under all the operators
+involved and the norm \eqref{main-eq:mgnorm} is the restriction
+of the complex weighted $\ell^1$ norm, these are valid
+bounds on the real subspace.
+
+Finally, the exponential decay of the Fourier
+coefficients implied by membership in $\ell^1_\nu$,
+with $\nu>1$, ensures that the periodic solution
+is smooth. Therefore, a zero of the smoothed
+Fourier equations satisfying $\omega>0$ gives
+a classical periodic solution of the delay equation.
+
+
+
+\section{Estimates for the Kuramoto--Sivashinsky equation}\label{app:ks-estimates}
+\subsection{Fourier formulation and truncations}
+We use the scaled velocity $v=u/q$, $q=\pi/\ell$, the parameter
+$\nu=q^2$, and the scaled frequency $f$ of the main paper. In the
+real Fourier basis and augmented norm defined there, the smoothed
+operator is $F_{\rm KS}$, with $S_c=L_0+c$,
+$L_0=\bar f\partial_\theta+\nu\partial_y^4+\partial_y^2$ and $c=1/\nu$.
+See the main paper, Section~\ref{main-sec:kscap}, for the precise
+formulations and the conversion of the lifted Fourier coefficients.
+The smoothing and a posteriori validation strategy follows the general
+approach of \cite{figueras2017,framework2017}.
+
+The derivative at $(\bar f,\bar v)$ is
+\begin{equation}
+ DF_{\rm KS}(\bar f,\bar v)=
+ \begin{pmatrix}
+ 0&\varphi\\
+ S_c^{-1}\bar v_\theta&
+ I-cS_c^{-1}+S_c^{-1}\partial_y(\bar v\,\cdot)
+ \end{pmatrix}.
+ \label{eq:kslinearization}
+\end{equation}
+We project this derivative onto finitely many temporal
+and spatial Fourier modes, including the frequency and
+phase variables, and compute a numerical inverse of
+the resulting matrix. On the complementary modes, we
+use the diagonal operator $L_0^{-1}S_c$ as an approximate
+inverse, choosing the finite projection so that $L_0$
+is invertible on the tail. In other words, on these
+modes the approximate inverse of the unsmoothed PDE
+residual has symbol
+\[
+ \frac{1}{in\bar f+\nu k^4-k^2}.
+\]
+
+The nonlinear remainder in this problem is particularly
+simple. Indeed,
+\begin{equation}
+\begin{split}
+ &E(\bar f+\delta f,\bar v+\delta v)
+ -E(\bar f,\bar v)
+ -DE(\bar f,\bar v)(\delta f,\delta v)\\
+ &\hspace{25mm}=
+ \delta f\,\partial_\theta\delta v
+ +\tfrac12\partial_y(\delta v)^2.
+\end{split}
+\label{eq:ks-nonlinear-remainder}
+\end{equation}
+The Banach algebra property, together with bounds
+for the smoothed derivative operators, allows us to
+estimate the variation of $DF_{\rm KS}$ on a ball
+about the approximate solution. The estimates for the inverse and nonlinear remainder are given below.
+
+Recall that the KS equation with our boundary conditions
+is equivariant under the reflection
+\[
+ (\mathcal Rv)(y)=-v(\pi-y).
+\]
+A periodic orbit may or may not be invariant under
+this reflection. In particular, some of the periodic
+solutions found in our experiments have the
+spatio-temporal symmetry
+\begin{equation}
+ v(\theta+\pi,y)=-v(\theta,\pi-y).
+ \label{eq:ks-spatiotemporal-symmetry}
+\end{equation}
+In Fourier coordinates this corresponds to retaining
+only modes for which $n+k$ is even. Restricting the
+equations to this closed invariant subspace reduces
+the number of unknowns by approximately a factor of two.
+
+The formulation \eqref{main-eq:kszero} does not require
+the symmetry \eqref{eq:ks-spatiotemporal-symmetry}.
+We exploit it whenever appropriate in order to reduce
+the cost of the computer-assisted proof. When we
+impose the symmetry, the uniqueness statement in
+Proposition~\ref{main-prop:radii} is understood to hold
+within the corresponding coefficient subspace.
+
+The numerical routines allow the domain length and Fourier
+orders to be varied, and work either in the full coefficient
+space or in the symmetric subspace. The arithmetic justification
+in Section~\ref{sec:ks-arithmetic} is restricted to the three
+configurations reported here. The orders are chosen according to
+the decay of the coefficients of the periodic solution under
+consideration
+(Table~\ref{tab:ks-proof-orders}). For the proof at
+$\ell=22$, we use $160$ temporal harmonics and $40$
+spatial modes in the computation of the finite inverse.
+Including the frequency variable, the dimension of the
+matrix is $6421$ in the symmetric subspace, compared
+with $12841$ in the full space. The approximate solution
+itself is represented using $160$ temporal harmonics and
+$60$ spatial modes. At $\ell=18.2$, the temporal
+coefficients of the period-$30.08$ solution decay below
+$10^{-11}$ by the $32$nd harmonic and the spatial
+coefficients below $10^{-10}$ by the $48$th mode, and we
+use a finite inverse of orders $(48,40)$ in the
+symmetric subspace, of dimension $1941$, with the
+approximate solution represented by $(64,60)$ modes. At
+the smallest domain length the spatial decay is much
+faster (the coefficients of the period-$51.62$ solution
+are below $10^{-11}$ by the $24$th mode) but the
+temporal decay is slower (about $10^{-7}$ at the $32$nd
+harmonic); there the solution is not symmetric, and we
+use a finite inverse of orders $(64,16)$ in the full
+space, of dimension $2065$, with the approximate
+solution represented by $(96,24)$ modes. In each case
+the quadratic residual is enclosed using $4\bar N_t+1$
+temporal nodes and $2\bar N_x$ spatial output modes,
+where $(\bar N_t,\bar N_x)$ are the orders of the
+approximate solution ($641$ nodes and $120$ modes at
+$\ell=22$).
+
+\begin{table}[htb]
+\centering\small
+\caption{Truncation orders (temporal harmonics, spatial
+sine modes) used in the KS proofs.}
+\label{tab:ks-proof-orders}
+\begin{tabular}{lccc}
+\toprule
+Domain length $\ell$ & $22$ & $18.2$ & $9.024$\\
+\midrule
+Symmetric subspace & yes & yes & no\\
+Finite inverse & $(160,40)$ & $(48,40)$ & $(64,16)$\\
+Dimension of the finite matrix & $6421$ & $1941$ & $2065$\\
+Approximate solution & $(160,60)$ & $(64,60)$ & $(96,24)$\\
+Newton corrections & $(160,60)$ & $(64,60)$ & $(96,24)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the linear estimates, we explicitly compute
+the relevant finite and tail couplings over a
+larger range of Fourier modes, and use analytic
+estimates for the remaining infinite tail.
+We verify the finite inverse and use interval
+arithmetic to evaluate the final inequalities.
+For the large finite matrices, we use floating-point
+arithmetic together with explicit bounds for the
+rounding errors \cite{higham2002}.
+
+We use the symmetric subspace only when the approximation
+obtained from the proxy is itself nearly symmetric, as
+measured by the relative symmetry defect
+$\|(I-P_{\rm sym})\bar z\|/\|\bar z\|$ in the Euclidean
+norm of the coefficients, where $P_{\rm sym}$ deletes the
+modes with $n+k$ odd; the values are reported in Section~\ref{sec:ks-cap-small}.
+We have not searched specifically for symmetric periodic
+orbits of the learned vector fields, for instance through
+close half-period returns $X(t+T/2)\approx R_dX(t)$ with
+$(R_dX)_j=-X_{d+1-j}$; unless the learned vector field is
+itself equivariant, such a condition is not satisfied
+exactly by its periodic orbits, and the orbits found at the
+smallest domain length are not symmetric.
+
+\subsection{The coefficient space and smoothing operators}
+
+We write $\|v\|$ for the state component of the norm
+\eqref{main-eq:ksnorm}. When considering products of
+Fourier series, we use the corresponding space
+containing both sine and cosine spatial modes,
+including the constant spatial mode.
+
+The product-to-sum identities imply that
+\begin{equation}
+ \|vw\|\leq\|v\|\|w\|.
+ \label{eq:ks-algebra}
+\end{equation}
+Indeed, each product of elementary trigonometric
+functions can be written as a sum of elementary
+trigonometric functions with the absolute values
+of the coefficients summing to at most one.
+Applying this observation first to finite series
+and then passing to the limit gives
+\eqref{eq:ks-algebra}.
+
+Recall that the symbol of the smoothing operator
+$S_c$ is
+\[
+ in\bar f+\nu k^4-k^2+c,\qquad c=1/\nu.
+\]
+Writing
+\[
+ d_k=\nu k^4-k^2+c,
+\]
+we have $d_k\geq3/(4\nu)>0$. In particular,
+the following suprema are finite:
+\[
+ \sup_{n,k}
+ \frac1{|in\bar f+d_k|},\qquad
+ \sup_{n,k}
+ \frac{|n|}{|in\bar f+d_k|},\qquad
+ \sup_{n,k}
+ \frac{k}{|in\bar f+d_k|},
+\]
+where we assume $\bar f>0$.
+
+These give bounds in complex Fourier coordinates
+for $S_c^{-1}$, $S_c^{-1}\partial_\theta$, and
+$S_c^{-1}\partial_y$, respectively. In the real
+Fourier basis used in \eqref{main-eq:ks-real-fourier},
+the complex multipliers correspond to $2\times2$
+real blocks. For example, the induced $\ell^1$
+norm of the inverse block associated with
+$d_k+in\bar f$ is
+\begin{equation}
+ \frac{|d_k|+|n\bar f|}
+      {d_k^2+n^2\bar f^2}
+ \leq\frac{\sqrt{2}}
+ {|d_k+in\bar f|}.
+ \label{eq:ks-real-multiplier}
+\end{equation}
+One may therefore obtain bounds in the real
+coefficient norm from the corresponding complex
+multiplier estimates, or compute the real block
+norms directly.
+
+It follows that the terms in
+\eqref{main-eq:kszero} define a continuously
+differentiable map on the augmented coefficient
+space. In fact, the dependence on $f$ and $v$
+is polynomial of degree at most two after
+smoothing.
+
+The implementation works throughout with the real
+$2\times2$ blocks. In the scan of the finite and tail
+couplings, the inverse multipliers are applied to the
+cosine and sine coefficients exactly as in the formula
+preceding \eqref{eq:ks-real-multiplier}, and the column
+norms are those of the real coefficient vectors. The
+analytic tail estimates use the induced $\ell^1$ norm
+$(|d_k|+|n\bar f|)/(d_k^2+n^2\bar f^2)$ of the real block
+and the fact that, as a function of $z=n\bar f\geq z_0$,
+$(a+z)/(a^2+z^2)$ attains its maximum at
+$z=\max\{z_0,(\sqrt2-1)a\}$. The bound by $\sqrt2/|d_k+in\bar f|$ is valid pointwise.
+For fixed $a>0$, the maximum over $z\geq0$ is
+$(1+\sqrt2)/(2a)$. These are distinct bounds: the latter is
+a supremum with $a$ fixed and is not a pointwise estimate with
+$|d_k+in\bar f|$ in the denominator. The Python routines use the
+real blocks and fixed-variable maximizations described here;
+see Section~\ref{sec:ks-symbol-roundoff} for the associated
+arithmetic estimates.
+
+\subsection{The approximate inverse and the linear bound}
+
+Let $\Pi$ denote the projection onto the
+frequency variable and the temporal and spatial
+Fourier modes
+\[
+ 0\leq n\leq N_t,\qquad 1\leq k\leq N_x.
+\]
+When the symmetry
+\eqref{eq:ks-spatiotemporal-symmetry} is imposed,
+we retain only modes for which $n+k$ is even.
+In this case all the operators below are understood
+as acting on the symmetric coefficient space, and
+$I$ denotes the identity on this space. Otherwise,
+we work in the full coefficient space. Write
+$Q=I-\Pi$.
+
+Let $B$ be a numerical inverse of
+\[
+ \Pi DF_{\rm KS}(\bar f,\bar v)\Pi
+\]
+on the range of $\Pi$. 
+The approximate inverse on the coefficient space is
+\[
+ A=B\Pi+L_0^{-1}S_cQ.
+\]
+The truncation orders are chosen so that the
+symbol of $L_0$ is nonzero on the complementary
+modes. The tail inverse is thus well-defined.
+It is bounded since the multiplier
+\[
+ \frac{in\bar f+\nu k^4-k^2+c}
+      {in\bar f+\nu k^4-k^2}
+\]
+approaches one as the temporal or spatial
+Fourier indices tend to infinity.
+
+A finite inverse defect smaller than one
+establishes the invertibility of $B$ on the
+range of $\Pi$. Together with the diagonal
+tail construction, this implies the
+injectivity of $A$.
+
+For the linear bound $\alpha$, we estimate
+the operator
+\[
+ H=I-ADF_{\rm KS}(\bar f,\bar v).
+\]
+Its four finite/tail blocks are
+\begin{align*}
+ \Pi H\Pi&=\Pi-B\Pi DF_{\rm KS}\Pi,\\
+ \Pi HQ&=-B\Pi DF_{\rm KS}Q,\\
+ QH\Pi&=-L_0^{-1}S_cQDF_{\rm KS}\Pi,\\
+ QHQ&=Q-L_0^{-1}S_cQDF_{\rm KS}Q.
+\end{align*}
+Here and below the derivative is evaluated
+at $(\bar f,\bar v)$.
+
+The first of these operators is the usual
+finite inverse defect. The remaining blocks
+involve the frequency column and the
+convolution operator
+\[
+ g\mapsto S_c^{-1}\partial_y(\bar v g).
+\]
+In the last block the leading linear term
+is canceled by the choice of the tail inverse,
+so that, on the state coefficients,
+\begin{equation}
+ QHQ=-L_0^{-1}Q\partial_y(\bar v\,\cdot)Q.
+ \label{eq:ks-tail-linear}
+\end{equation}
+This cancellation is one of the main reasons
+for the choice of the approximate inverse
+on the infinite tail.
+
+Since $\bar v$ has finite Fourier support,
+multiplication by $\bar v$ couples each
+Fourier mode to only finitely many other
+modes. For example, if $\bar v$ has
+temporal order $\bar N_t$ and spatial
+order $\bar N_x$, then the output of
+$\Pi DF_{\rm KS}Q$ can receive contributions
+only from input modes with
+\[
+ |n|\leq N_t+\bar N_t,\qquad
+ k\leq N_x+\bar N_x.
+\]
+The frequency column also has finite
+support. Thus, the finite/tail couplings
+can be treated by finite computations.
+
+For the remaining tail, estimates such as
+\[
+ \|L_0^{-1}Q\partial_y(\bar v g)\|
+ \leq\|L_0^{-1}Q\partial_y\|
+       \|\bar v\|\|g\|
+\]
+follow from \eqref{eq:ks-algebra}. The
+operator on the right is bounded by
+estimates for the real Fourier blocks
+associated with the multiplier
+\[
+ \frac{ik}{in\bar f+\nu k^4-k^2}
+\]
+in the full complex Fourier representation.
+Equivalently, in the sine and cosine
+representation the spatial derivative
+contributes a factor of $k$ and changes
+the spatial parity.
+
+The resulting estimates tend to zero as
+the output modes move farther into the
+tail. Sharper bounds can be obtained by
+explicitly computing the columns associated
+with modes near the boundary of the finite
+projection and using the analytic estimates
+only for the remaining modes.
+
+The partition used in the implementation is as follows,
+for the proof at $\ell=22$ with inverse orders
+$(N_t,N_x)=(160,40)$ and an approximate solution of orders
+$(\bar N_t,\bar N_x)=(160,60)$; the other proofs use the
+same scheme with the orders of
+Table~\ref{tab:ks-proof-orders}. Each column of $H$ is a
+basis vector $\cos(n\theta)\sin(ky)$ or
+$\sin(n\theta)\sin(ky)$ (or the frequency), and its
+output is split into a finite part (modes in the finite
+block) and a tail part. The following numerical values are rounded
+illustrations of the historical scan at the two-step center; they are not outward-rounded
+bounds in their displayed precision.
+\begin{itemize}
+\item \item For every finite input column, including the
+frequency column, the finite output is the corresponding
+column of the finite inverse defect $\Pi-B\Pi DF_{\rm KS}\Pi$,
+whose computed $\ell^1$ norm is about $4.5\times10^{-12}$
+before rounding guards. For a state input column, the tail
+output, up to sign, is $L_0^{-1}Q\partial_y(\bar v\,\cdot)$
+applied to the basis vector. For the frequency column,
+the tail output is $L_0^{-1}Q\bar v_\theta$, up to sign.
+These are computed directly; the largest tail norm,
+$0.3227$, occurs for the input $(n,k)=(160,16)$ (cosine),
+and the frequency column contributes $1.5\times10^{-9}$.
+\item Every tail input column that can couple into the
+finite block, that is $n\leq N_t+\bar N_t=320$ and
+$k\leq N_x+\bar N_x=100$, is computed directly. Its
+finite output is first bounded by the triangle estimate
+$\sum_i\|B_{:,i}\|_1|(\Pi DF_{\rm KS}Q)_{i}|$; adding the
+tail output norm gives the total screening estimate. Its largest
+computed value is approximately $1.0648$, for the input $(161,17)$
+(sine). The $68$ columns whose computed total is at least $0.88$
+are recomputed with the full finite inverse, giving a largest
+refined total of approximately $0.8628$, again for $(161,17)$
+(finite part $0.3447$, tail part $0.5181$). The unrefined
+columns are bounded using the threshold and the rounding guard.
+\item Inputs with $321\leq n<360$ and $k\leq100$ cannot
+reach the finite block, and their raw columns
+$L_0^{-1}Q\partial_y(\bar v\,\cdot)$ are also computed
+directly; the largest norm is $0.5436$ at $(321,17)$.
+\item For $n\geq360$ every output harmonic is at least
+$n-\bar N_t\geq200$, and the column norm is bounded by
+\[
+ \sum_{k'=1}^{\bar N_x}\tfrac12\Bigl(
+ |k-k'|\,\sigma(|k-k'|)+(k+k')\,\sigma(k+k')\Bigr)
+ \|\bar v_{k'}\|,
+ \qquad
+ \sigma(m)=\sup_{z\geq200\bar f}
+ \frac{|d_m^0|+z}{(d_m^0)^2+z^2},
+\]
+where $d_m^0=\nu m^4-m^2$ and $\|\bar v_{k'}\|$ is the
+$\ell^1$ norm over time of the coefficients of the
+$k'$th spatial mode. The term with $|k-k'|=0$ is omitted
+(the constant spatial mode is annihilated by the derivative).
+The maximum over $k\leq100$ is
+$0.8730$, at $k=18$.
+\item For $k\geq101$ all products of the input with
+$\bar v$ remain outside the finite block, and the same
+formula with the supremum over all $z\geq0$ gives at most
+$5.1\times10^{-3}$ for $101\leq k\leq2100$; beyond this
+range $m/|d_m^0|$ decreases, so this value also bounds all
+larger $k$.
+\end{itemize}
+After adding the rounding guards of
+Section~\ref{sec:ks-arithmetic}, the three reported groups give
+approximately $0.3234$ (finite inputs), $0.8801$ (interface columns)
+and $0.8731$ (far tail). The reported bound for $\alpha$ is governed
+by the interface screening threshold plus its guard, rather than by
+the largest refined column alone; see the more precise values in
+Section~\ref{sec:ks-cap-large}. The frequency column
+is treated as a finite input column throughout; the
+columnwise estimates bound the induced $\ell^1$ norm of
+$H$ directly, without separating the four blocks.
+
+\subsection{The residual and nonlinear estimates}
+
+The computation of the residual is particularly
+straightforward for KS, since the nonlinearity
+is quadratic. If $\bar v$ has temporal order
+$\bar N_t$ and spatial order $\bar N_x$, then
+$E(\bar f,\bar v)$ has temporal order at most
+$2\bar N_t$ and spatial order at most
+$2\bar N_x$.
+
+Thus, although the proof concerns an equation
+in an infinite-dimensional space, the residual
+at the approximate solution is a finite Fourier
+series. The quantity
+\[
+ Y=\|AF_{\rm KS}(\bar f,\bar v)\|_X
+\]
+can therefore be bounded by finite computations
+using interval arithmetic.
+
+For the approximation of order $(160,60)$
+used in Theorem~\ref{thm:ksorbit-stations},
+the residual has temporal order at most
+$320$ and spatial order at most $120$.
+In particular, a temporal grid with $641$
+equally spaced points is sufficient to
+represent all the temporal Fourier coefficients
+of the quadratic nonlinearity without aliasing.
+
+No fast Fourier transform is used in the interval
+computation of the residual. The approximate solution is
+evaluated in time at the $4\bar N_t+1=641$ nodes
+$\theta_i$ by interval evaluation of $\cos(n\theta_i)$ and
+$\sin(n\theta_i)$, which gives, at each node, the interval
+vector of its $\bar N_x=60$ spatial sine coefficients. The
+spatial nonlinearity is then formed at each node by the
+exact product identities
+$\sin(jy)\sin(ky)=\tfrac12[\cos((j-k)y)-\cos((j+k)y)]$,
+differentiated in $y$, which produce the $2\bar N_x=120$
+output sine modes by a double loop over $j,k\leq60$ in
+interval arithmetic. The temporal projection back onto the
+harmonics $n\leq320$ is the exact trigonometric
+interpolation formula on $641$ nodes, again evaluated in
+interval arithmetic; since the quadratic has degree at
+most $320$ in $\theta$, it is exact for the polynomial.
+The linear terms are added coefficientwise. The finite part of the preconditioned residual is bounded by
+$\|B\|_1$ times the norm of the finite smoothed residual (including
+the phase residual, when present), and the raw tail inverse is
+applied outside the finite block.
+
+To estimate the variation of the derivative,
+we use the explicit quadratic remainder
+\eqref{eq:ks-nonlinear-remainder}. Let $C_t$
+and $C_y$ be bounds for the operators
+\[
+ g\mapsto
+ A\begin{pmatrix}0\\ S_c^{-1}\partial_\theta g\end{pmatrix},
+ \qquad
+ g\mapsto
+ A\begin{pmatrix}0\\ S_c^{-1}\partial_y g\end{pmatrix},
+\]
+respectively. The first operator acts on the
+space of functions which are odd in the
+spatial variable, while the second acts on
+the corresponding even functions.
+
+Writing $h=\delta v$, the variation of the
+derivative applied to a direction $(\eta,g)$
+is
+\[
+ A\bigl[
+ DF_{\rm KS}(\bar f+\delta f,\bar v+h)
+ -DF_{\rm KS}(\bar f,\bar v)
+ \bigr](\eta,g)
+ =
+ A\begin{pmatrix}
+ 0\\
+ S_c^{-1}\bigl(
+ \delta f\,\partial_\theta g
+ +\eta\,\partial_\theta h
+ +\partial_y(hg)\bigr)
+ \end{pmatrix}.
+\]
+By \eqref{eq:ks-algebra}, its norm is bounded by
+\[
+ C_t\bigl(|\delta f|\|g\|+|\eta|\|h\|\bigr)
+ +C_y\|h\|\|g\|.
+\]
+Consequently,
+\[
+ \|A[DF_{\rm KS}(\bar f+\delta f,\bar v+h)
+       -DF_{\rm KS}(\bar f,\bar v)]\|
+ \leq
+ \max\{C_t,C_y\}\|(\delta f,h)\|_X.
+\]
+This gives, for example, the choice
+\[
+ 2Z_2=\max\{C_t,C_y\}
+\]
+in Proposition~\ref{main-prop:radii}, whenever
+$C_t$ and $C_y$ are valid operator bounds.
+
+The bounds for $C_t$ and $C_y$ can again
+be obtained by separating the action of the
+finite inverse from the diagonal action on
+the tail. On the latter, the relevant
+operators reduce to
+\[
+ L_0^{-1}Q\partial_\theta,\qquad
+ L_0^{-1}Q\partial_y.
+\]
+The estimates therefore reduce to finite
+matrix calculations and bounds for Fourier
+multipliers.
+
+The implementation uses a more conservative
+grouping than $\max\{C_t,C_y\}$. It computes
+$C_t=\max\{C_t^{\rm fin},C_t^{\rm tail}\}$ and
+$C_y=\max\{C_y^{\rm fin},C_y^{\rm tail}\}$ separately on
+the finite block and on the tail, where
+$C_t^{\rm fin}=\|BS_c^{-1}\partial_\theta\|_1$ and
+$C_y^{\rm fin}=\|BS_c^{-1}k\|_1$ are induced $\ell^1$
+norms of finite matrices (the spatial derivative maps cosine
+modes to sine modes, up to sign, with multiplier $k$; the
+constant spatial mode contributes zero), and
+$C_t^{\rm tail}=(1+\sqrt2)/(2\bar f)$ and
+$C_y^{\rm tail}=\sup_{(n,k)\text{ in tail}} k\|R(p_k,n\bar f)\|_1$ are symbol bounds for
+$L_0^{-1}\partial_\theta$ and $L_0^{-1}\partial_y$ on the
+tail, where $R$ denotes the real inverse block of
+\eqref{eq:ks-real-multiplier} with $d_k$ replaced by $p_k=\nu k^4-k^2$.
+It then sets $Z_2=C_t+\tfrac12C_y$, that is,
+$2Z_2=2C_t+C_y\geq\max\{C_t,C_y\}$, which is a valid
+(though not optimal) constant for Proposition~\ref{main-prop:radii}.
+For illustration, the historical scan at $\ell=22$ gave $C_t^{\rm fin}=39.30$,
+$C_t^{\rm tail}=0.30$, $C_y^{\rm fin}=153.38$ and
+$C_y^{\rm tail}=0.02$, so that $Z_2=39.30+76.69=115.99$
+before the rounding guard, consistent with the fresh guarded bound in
+\eqref{eq:ks-method-bounds}. The finite blocks dominate
+in these examples; at the smallest domain length
+$C_t^{\rm fin}=726.8$ and $C_y^{\rm fin}=619.5$, which
+explains the much larger value $Z_2\approx1037$ there.
+
+\subsection{Regularity of the periodic solutions}
+
+The a posteriori argument establishes existence
+of a solution in the space of absolutely summable
+Fourier coefficients. For completeness, we
+explain why this gives a classical periodic
+solution of the PDE.
+
+Suppose that $(f,v)$ is a zero of
+\eqref{main-eq:kszero}, with $f>0$. Since the
+smoothing multiplier is nonzero, the Fourier
+coefficients satisfy the unsmoothed equation
+\eqref{main-eq:ksfourier}. Define
+\[
+ S_f=f\partial_\theta+\nu\partial_y^4
+       +\partial_y^2+c.
+\]
+The periodic equation can be written as
+\[
+ v=cS_f^{-1}v
+ -\tfrac12S_f^{-1}\partial_y(v^2).
+\]
+The symbol of $S_f$ is bounded below in
+modulus by a positive constant times
+$1+|n|+k^4$. Consequently, $S_f^{-1}$
+gains one power of the Fourier weight
+\[
+ W(n,k)=1+|n|+k^4,
+\]
+while $S_f^{-1}\partial_y$ gains three
+quarters of a power.
+
+For $s\geq0$, consider the corresponding
+weighted coefficient spaces with weight
+$W(n,k)^s$. The elementary inequality
+\[
+ W(n+n',k+k')
+ \leq C W(n,k)W(n',k')
+\]
+for a fixed constant $C$ implies the
+usual convolution estimate, up to a
+constant depending on $s$.
+
+Starting with $v$ in the unweighted
+coefficient space, the equation above
+therefore implies that $v$ belongs to
+the space with weight $W^{3/4}$.
+Repeating the argument gives membership
+in spaces with arbitrarily large
+polynomial Fourier weights.
+
+It follows that the Fourier series for
+$v$ can be differentiated term by term
+to any finite order, with uniform
+convergence of the differentiated series.
+Hence $v$ is a smooth periodic function
+satisfying \eqref{main-eq:ksfourier} and the
+boundary conditions. Undoing the
+scaling gives a classical periodic
+solution of \eqref{main-eq:ks}.
+
+
+\subsection{Symmetry}
+
+For completeness, we explain the Fourier
+description of the symmetry used in some
+of the proofs. The reflection
+\[
+ (\mathcal Rv)(y)=-v(\pi-y)
+\]
+is an involution and commutes with the
+KS flow. If a periodic orbit of minimal
+period $T$ is invariant under $\mathcal R$,
+then $\mathcal R$ acts on the orbit
+either as the identity or as translation
+by half a period.
+
+In the second case, expressing the
+solution in the temporal phase variable
+gives
+\[
+ v(\theta+\pi,y)=-v(\theta,\pi-y).
+\]
+Since
+\[
+ \sin(k(\pi-y))=(-1)^{k+1}\sin(ky),
+\]
+and both $\cos(n\theta)$ and $\sin(n\theta)$
+are multiplied by $(-1)^n$ under translation
+of $\theta$ by $\pi$, the symmetry is
+equivalent to
+\[
+ a_{0k}=0\quad\mbox{for $k$ odd},
+ \qquad
+ a^c_{nk}=a^s_{nk}=0
+ \quad\mbox{for $n+k$ odd}.
+\]
+The corresponding coefficient subspace
+is invariant under the periodic equation
+and the smoothing operators used above.
+
+Thus, the existence proof may be carried
+out entirely in this subspace. Existence
+in the subspace establishes existence
+for the original PDE, while uniqueness
+in the subspace need not imply uniqueness
+in the full coefficient space.
+
+When measuring the error in an approximation
+obtained from a learned vector field, we
+use the original coefficients before
+projection onto the symmetric subspace.
+In particular, let $P_{\rm sym}$ denote
+the projection which deletes coefficients
+with $n+k$ odd, leaving the frequency
+unchanged. If $z_*$ is a solution in the
+symmetric subspace, then in the norm
+\eqref{main-eq:ksnorm} we have
+\begin{equation}
+ \|z_*-\bar z^{(0)}\|_X
+ =
+ \|z_*-P_{\rm sym}\bar z^{(0)}\|_X
+ +\|(I-P_{\rm sym})\bar z^{(0)}\|_X.
+ \label{eq:ks-symmetry-projection-error}
+\end{equation}
+This follows from the disjoint supports
+of the two coefficient sequences. Thus,
+the symmetry projection error can be
+included directly in the rigorous
+estimate for the accuracy of the initial
+approximation.
+
+For the approximations used in the symmetric proofs, the
+absolute projection errors $\|(I-P_{\rm sym})\bar z^{(0)}\|_X$
+are $0.0776848$ at $\ell=22$ and $5.30096\times10^{-4}$ at
+$\ell=18.2$ 
+(interval enclosures with widths below
+$7\times10^{-15}$ at $\ell=22$ and
+$3\times10^{-17}$ at $\ell=18.2$), corresponding to relative symmetry defects
+of $4.0\times10^{-4}$ and $5.4\times10^{-6}$ in the
+Euclidean norm of the coefficients. These errors are
+included in the distances reported in
+Sections~\ref{sec:ks-cap-large} and~\ref{sec:ks-cap-small}.
+
+
+
+\section{Arithmetic and reproducibility of the KS bounds}\label{sec:ks-arithmetic}
+
+The residual and the final scalar inequalities are evaluated using
+interval arithmetic with INTLAB \cite{rump1999}, under GNU Octave
+in the final executions. For background on rigorous verification using
+floating-point arithmetic, including interval methods, see \cite{rump2010}. The large
+finite matrix calculations and the scan of the finite/tail couplings
+are performed in Python using binary64 arithmetic, with explicit
+bounds for the errors in these calculations. We describe these bounds
+in some detail, since the numerical inverse itself need not be
+computed in interval arithmetic. In particular, every entry of the
+stored matrix $B$ is regarded as an exact dyadic number. Its quality
+is established a posteriori by bounding the defect of the inverse.
+No error estimate for the numerical inversion algorithm is needed.
+
+The proof-relevant routines are
+\mbox{\path{diagnose_smooth_cap.py}},
+\mbox{\path{scan_block_proof.py}}, and
+\mbox{\path{proof_KS_general.m}}.
+All final KS validations use the general driver. The relative rounding
+guards retain their original factor of eight, with the enlarged
+subtraction guard and the absolute underflow allowance described below.
+The arithmetic hypotheses are checked for the three configurations of
+Table~\ref{tab:ks-proof-orders}; the scope of the argument is not an
+arbitrary choice of parameters or truncations.
+
+\subsection{Arithmetic model and physical parameters}
+\label{sec:ks-arithmetic-model}
+Let $u=2^{-53}$ denote the unit roundoff and write
+\[
+ \gamma_m=\frac{mu}{1-mu},\qquad
+ \varepsilon=8\gamma_{2^{20}}.
+\]
+In particular, $\varepsilon\approx9.31\times10^{-10}$. We use the
+standard model of arithmetic with rounding to nearest for IEEE~754
+binary64 \cite{ieee7542019}; see \cite[Chapters~2--3]{higham2002}
+and \cite[Sections~2.1--2.2]{boldo2023}. The basic real operations and square root obey the
+usual relative error bound $u$, in the absence of underflow and
+overflow. For the relative-only evaluation of dot products of length at most $m$
+we use the standard componentwise matrix-product bound
+\cite[Chapter~3]{higham2002}
+\begin{equation}
+ |\operatorname{fl}(BC)-BC|\leq\gamma_m|B||C|,
+ \label{eq:ks-matmul-roundoff}
+\end{equation}
+where the absolute values on the right are entrywise. The same
+estimate applies to summation, with a majorant given by the sum
+of the absolute values of the terms. We require that the arithmetic
+used by NumPy and its BLAS library satisfy these hypotheses, and
+that the intermediate values be finite. Absolute values of real
+binary64 numbers, sign changes, and comparisons of finite numbers
+introduce no rounding error. The standard product of rounding
+factors satisfies
+\[
+ \prod_{j=1}^m(1+\delta_j)=1+\theta_m,
+ \qquad |\delta_j|\leq u,\quad |\theta_m|\leq\gamma_m,
+\]
+when $mu<1$. For sums involving cancellation, the resulting error
+is bounded by $\gamma_m$ times the sum of the magnitudes of the
+individual contributions, not by the magnitude of the sum.
+
+For the relative estimates below we first use the model with no
+additive underflow error. To account for gradual underflow in the actual
+calculation, we use the mixed relative and absolute error model;
+see \cite[Section~2.2]{boldo2023} and the classical discussion of
+underflow and numerical reliability in \cite{demmel1984}.
+Each elementary real operation is written as $x(1+\delta)+e$,
+with $x$ its exact result and $|\delta|\leq u$. In normal range
+one can take $e=0$; in the subnormal range the spacing of binary64
+numbers is $2^{-1074}$, so rounding to nearest gives an absolute
+error at most $2^{-1075}$, with $\delta=0$. We use the conservative
+representable constant $\tau=2^{-1022}$ (the smallest positive
+normal binary64 number) and hence $|e|\leq\tau$. The absolute
+errors are propagated separately in the underflow analysis below.
+Overflow is excluded by range bounds. Thus the relative-only
+calculations below apply to a shadow evaluation, not necessarily to
+representable floating-point arrays.
+
+The parameters of the PDE are exact, whereas the Python code uses
+binary64 approximations. At $\ell=22$ and $\ell=18.2$ the exact
+values are $q=\pi/\ell$, $\nu=q^2$, with the lengths interpreted as
+exact decimals. At the smallest domain length the exact parameter
+is $\nu=0.1212$, whereas the numerical code uses the stored length
+$\widehat\ell=9.023989115$ rounded to binary64. The exact length is
+$\pi/\sqrt{0.1212}\approx9.023989114961404$. Thus the discrepancy
+in the third example is larger than the rounding of a single
+arithmetic operation and must be included in the error estimates.
+
+Let hats denote the numerical values of the parameters. The
+physical frequency and the physical sine coefficients stored in the
+candidate file are exact dyadic input data. The exact scaled
+frequency and coefficients are obtained by division by $\nu$ and
+$q$, respectively. For the three specified lengths, the following
+bounds suffice for the parameter errors:
+\begin{equation}
+ \frac{|\widehat q-q|}{q}\leq4.4\times10^{-12},\qquad
+ \frac{|\widehat\nu-\nu|}{\nu}\leq8.6\times10^{-12},\qquad
+ \frac{|\widehat f-\bar f|}{\bar f}\leq8.7\times10^{-12}.
+ \label{eq:ks-parameter-roundoff}
+\end{equation}
+For the first two lengths the bound for the relative error in
+$\nu$ can be sharpened to $8u$ by applying the relative error
+model to the representation of $\pi$ and the length, the division
+and the squaring. For the third length, a convenient way to establish the estimates
+is to start from the decimal length $L=9.023989115$. Using
+$3.14159265358979323846264338327950288<\pi<
+3.14159265358979323846264338327950289$ and $\nu=303/2500$, one
+obtains
+\[
+ 0<\frac{L-\ell}{\ell}<4.28\times10^{-12}.
+\]
+This comparison can be made by squaring positive rational bounds
+for $L\sqrt{\nu}/\pi$. The conversion of $L$ to binary64, the
+representation of $\pi$, and the division and squaring then contribute
+at most a few additional units roundoff. For example, if $e$ bounds
+the relative discrepancy of $\widehat q$ from $q$, the discrepancy
+of $\widehat\nu=\operatorname{fl}(\widehat q^2)$ is at most
+$(1+e)^2(1+u)-1$. Using the sharper bound obtained from the
+length comparison (rather than the rounded bound $4.4\times10^{-12}$)
+gives the stated $8.6\times10^{-12}$ bound for $\nu$. Finally,
+$\widehat f=\operatorname{fl}(\omega/\widehat\nu)$ and
+$\widehat c=\operatorname{fl}(1/\widehat\nu)$, for the same stored
+physical frequency $\omega$, satisfy
+\[
+ \max\left\{\frac{|\widehat f-\bar f|}{\bar f},
+             \frac{|\widehat c-c|}{c}\right\}
+ \leq \frac{1+u}{1-8.6\times10^{-12}}-1
+ <8.7\times10^{-12}.
+\]
+In particular, we use $9\times10^{-12}$ as an error budget for
+$c$. The numerical representation of $\pi$ is assumed to be its
+nearest binary64 value. The actual binary64 normalizations exported by the scan are compared
+with the exact interval parameters in the driver; all three inequalities
+in \eqref{eq:ks-parameter-roundoff} and the sharper $8u$ bound at the
+two larger lengths passed in the final runs.
+
+\subsection{Bounds for the Fourier multipliers}
+\label{sec:ks-symbol-roundoff}
+Write $p_k=\nu k^4-k^2$, $d_k=p_k+c$, $c=1/\nu$ and
+$z_n=n\bar f$. The cancellation factor for the raw symbol is
+\[
+ \kappa_k=\frac{\nu k^4+k^2}{|p_k|}
+         =\frac{\nu k^2+1}{|\nu k^2-1|}.
+\]
+As a function of $x=\nu k^2$, the last expression is increasing
+on $0<x<1$ and decreasing on $x>1$. Its maximum over the positive
+integers can therefore be bounded by checking the integers on
+either side of $1/\sqrt\nu$. For the parameters considered here
+we obtain the following conservative bounds (the integer at which
+the maximum occurs is indicated):
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ $\ell$ & $22$ & $18.2$ & $\pi/\sqrt{0.1212}$\\
+\midrule
+ upper bound for $\max_k\kappa_k$ & $2485$ & $29$ & $24$\\
+ maximizing mode & $7$ & $6$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval driver also checks a uniform upper bound of $4096$.
+For the shifted symbol the corresponding cancellation factor is
+bounded by three, since, with $x=\nu k^2$,
+\[
+ \frac{\nu k^4+k^2+c}{d_k}
+ =\frac{x^2+x+1}{x^2-x+1}\leq3.
+\]
+In particular, $d_k\geq3/(4\nu)$. These estimates are useful because
+a bound based only on the computed symbol after subtraction would
+not account for the cancellation.
+
+For the spatial indices used in the scans, $k\leq2160$; both
+$k^2$ and $k^4$ are exactly representable in binary64. The code forms these powers exactly by $k_2=k k$, $k_4=k_2 k_2$.
+Then the parameter error in $p_k$, before rounding the multiplication
+and subtraction, is at most
+\[
+ \frac{\nu k^4}{|p_k|}\frac{|\widehat\nu-\nu|}{\nu}
+ =\frac{\kappa_k+\operatorname{sign}(p_k)}{2}
+    \frac{|\widehat\nu-\nu|}{\nu}.
+\]
+More explicitly, let $e_\nu$ be a bound for the relative error
+in $\widehat\nu$. Forming $\widehat p_k$ by a multiplication
+followed by a subtraction yields
+\[
+ \frac{|\widehat p_k-p_k|}{|p_k|}
+ \leq (1+u)\frac{\kappa_k+\operatorname{sign}(p_k)}{2}
+       \bigl((1+e_\nu)(1+u)-1\bigr)+u.
+\]
+The separate values of $e_\nu$ and $\kappa_k$ must be used for each
+parameter, since their largest values occur in different examples.
+For $d_k$, the absolute contributions of the three terms in its
+construction are bounded by $3d_k$ before cancellation. The
+relative errors of the input parameters are at most $9\times10^{-12}$
+and the multiplication and two additions/subtractions contribute
+at most a further factor $1+\gamma_3$ to the individual terms.
+For $z_n$ only one multiplication follows the normalization of
+$\omega$. These estimates give, conservatively,
+\begin{equation}
+ |\widehat p_k-p_k|\leq\eta|p_k|,\quad
+ |\widehat d_k-d_k|\leq\eta d_k,\quad
+ |\widehat z_n-z_n|\leq\eta|z_n|,
+ \qquad \eta=1.2\times10^{-10}.
+ \label{eq:ks-symbol-eta}
+\end{equation}
+For instance, the parameter contribution to the error in the raw
+symbol at the smallest length is at most
+$12.5(8.6\times10^{-12})$, to which the rounding in forming the
+symbol must be added. At the two larger lengths the parameter
+errors are much smaller, even after multiplication by the
+respective cancellation factors. The bound for $z_0=0$ holds
+exactly. The sign of every nonzero raw symbol is preserved.
+
+For $p\ne0$ and $z\geq0$, the inverse of the corresponding real
+Fourier block is
+\[
+ R(p,z)=\frac1{p^2+z^2}
+ \begin{pmatrix}p&-z\\z&p\end{pmatrix},\qquad
+ \|R(p,z)\|_1=\frac{|p|+z}{p^2+z^2}.
+\]
+The same formula applies with $p=d_k$ for the shifted inverse.
+For perturbed symbols satisfying \eqref{eq:ks-symbol-eta}, we have
+\[
+ (1-\eta)^2(p^2+z^2)\leq\widehat p^{\,2}+\widehat z^{\,2}
+ \leq(1+\eta)^2(p^2+z^2).
+\]
+Thus the ratios of the magnitudes of the nonzero entries of the
+perturbed and exact inverse blocks are between
+$(1-\eta)/(1+\eta)^2$ and $(1+\eta)/(1-\eta)^2$. The larger
+of the two deviations from one is bounded by
+\[
+ \frac{1+\eta}{(1-\eta)^2}-1<3.61\times10^{-10}.
+\]
+For the rounded denominator, two squares and one addition give
+a relative error at most $\gamma_2$, since both summands are
+nonnegative. Including the divisions, a conservative bound for
+the inverse block entries is
+\[
+ \frac{(1+\eta)(1+u)}{(1-\eta)^2(1-\gamma_2)}-1
+ <4\times10^{-10}.
+\]
+The analogous lower-side deviation is smaller. The zero entries
+remain zero. In the constant temporal mode we use the scalar
+reciprocal, to which the same bound applies. When the block is
+applied directly to a vector, the two products and the addition
+or subtraction in each numerator are estimated before cancellation.
+For example, their error relative to the absolute numerator
+majorant $|p||x|+z|y|$ is at most $\gamma_2$ with the symbols held
+fixed. After division by the perturbed denominator and inclusion
+of the other rounding errors, the same conservative budget
+$4\times10^{-10}$ bounds the error by $|R(p,z)|$ applied to
+the absolute values of the input vector. The proof routines form the squares explicitly by multiplication.
+
+For the analytic tail estimates we maximize the real block norm
+over the appropriate range of temporal frequencies. If $a=(1+\sqrt2)/2$,
+then
+\[
+ \sup_{z\geq0}\frac{|p|+z}{p^2+z^2}=\frac{a}{|p|},\qquad
+ \sup_{p\in\R}\frac{|p|+z}{p^2+z^2}=\frac{a}{z}\quad(z>0).
+\]
+For a lower cutoff $z_0>0$ the maximum in the first formula is
+instead attained at $z=\max\{z_0,(\sqrt2-1)|p|\}$. In floating
+point, the arguments of this maximum are nonnegative, so if both
+arguments have relative error bounded by $\eta'$ then their maximum
+has relative error bounded by $\eta'$, even if the maximizing
+branch changes. The relative error in forming $\sqrt2-1$ is bounded
+by $5u$ under the stated model, since the relative conditioning of
+the subtraction with respect to $\sqrt2$ is $\sqrt2/(\sqrt2-1)$.
+The subsequent multiplication and the formation of $z_0$ allow us
+to take $\eta'=\eta+16u$. The positive numerator $|p|+z$ and the
+positive denominator are then bounded by the same relative factors
+as above, with the extra rounding of the numerator and quotient
+included. The resulting relative error is still less than
+$4\times10^{-10}$. Taking a maximum with $1/|p|$, as in the
+all-time spatial estimate, preserves this bound. The same argument
+applies to the scalar $a/\bar f$. These formulas, rather than a pointwise bound
+by $a/|p+iz|$, are used in the code.
+
+\subsection{Absolute majorants and direct Fourier columns}
+\label{sec:ks-majorants}
+Let $U=\|\bar v\|$, $V=\|\bar v_\theta\|$, and set
+\begin{equation}
+ S=\frac{4a\nu}{3},\qquad
+ D=\sup_{k\geq1}\frac{ak}{|\nu k^4-k^2|}.
+ \label{eq:ks-arithmetic-SD}
+\end{equation}
+These are bounds for the shifted inverse and the raw inverse followed
+by a spatial derivative, respectively, in the real coefficient norm.
+In the interval driver $D$ is bounded by evaluating the expression
+for $1\leq k\leq2100$; the expression decreases beyond this range,
+as follows from the monotonicity of $1/(\nu k^3-k)$ there. Similarly,
+$a/\bar f$ bounds the raw inverse followed by temporal differentiation.
+All these majorants are computed with outward rounding.
+
+For clarity, let $M=\Pi DF_{\rm KS}(\bar z)\Pi$, $d=\dim\Pi X$,
+and let $c_j$ and $t_j$ denote the finite and tail output vectors
+associated with a tail input basis vector. In the following, the
+phase row is taken to be the stored finite row interpreted as exact
+(this defines a legitimate phase condition). The construction
+majorants used in the code are
+\begin{align*}
+ M_*&=1+Sc+SN_xU+2V+SV,\\
+ C_*&=SN_xU,\qquad T_*=DU,\qquad F_*=aU/\bar f,\\
+ Z_*&=1+\|B\|_1S(N_t+N_x/2)+a/\bar f+D/2.
+\end{align*}
+Here $M_*$ bounds the absolute contributions to the finite matrix,
+including its phase and frequency rows/columns (for a common
+phase slice, $V$ is the maximum of the tangent norms of the
+center and reference center); $C_*$ bounds the
+finite output of a tail input; $T_*$ bounds the raw nonlinear
+column; $F_*$ bounds the frequency-to-tail column; and $Z_*$ is
+an absolute majorant for the computations entering the quadratic
+coefficient. In particular, $SN_xU$ follows by first projecting
+onto the spatial modes $k\leq N_x$ and then applying the shifted
+inverse. The diagonal term $-cS_c^{-1}$ has no finite output for a
+tail input. The raw nonlinear column bound follows directly from
+\eqref{eq:ks-algebra} and \eqref{eq:ks-arithmetic-SD}. These
+majorants bound absolute contributions before any cancellation
+and not merely the norm of the final, assembled operator.
+
+We explain the error budget used for the direct columns. The
+multiplication routine forms the temporal products by shifts of
+the stored complex Fourier coefficients, with multipliers $1/2$
+or $\pm i/2$, followed by the spatial product identities. For a
+fixed input spatial mode and a fixed output spatial mode there
+are at most three contributing spatial modes; for each there
+are at most two temporal shifts. Thus each real output coefficient
+is assembled from at most six shifted coefficients. Conversion
+between the complex and real coefficients only introduces signs,
+interchanges of real and imaginary parts, and factors of two.
+Equivalently, the sum of absolute contributions in each product-to-sum
+identity, before grouping equal output modes, is at most one.
+This is the same argument that gives \eqref{eq:ks-algebra}.
+Normalization of the stored physical coefficients by $q$ adds a
+relative error bounded by $5\times10^{-12}$ under
+\eqref{eq:ks-parameter-roundoff}, since the code divides the real and imaginary parts separately
+by $\widehat q$ in binary64.
+
+After the multiplier error is separated as in
+Section~\ref{sec:ks-symbol-roundoff}, the remaining operations in
+each direct coefficient path consist of these shifts and factors,
+spatial differentiation, the additions forming the coefficient and
+the application of a real block. A budget of $128$ basic arithmetic
+operations per such path is more than sufficient for the explicit
+formulas. Using the absolute product-to-sum majorants avoids any
+assumption that the relative error in a coefficient after cancellation
+is small. In the largest direct scan, the number of real entries
+in one column is at most $(2(359+160)+1)(100+60)=166240<2^{18}$.
+Summation of their absolute values therefore contributes at most
+$\gamma_{2^{18}}$. The analytic far-tail sums have fewer terms.
+The finite assembly includes the products by the smoothing blocks,
+the temporal derivative of the center and the shifted identity.
+The differentiation matrix has at most one nonzero entry per row
+and column and the inverse smoothing blocks have at most two.
+Thus products by these matrices do not involve long chains of
+nonzero contributions. We can nevertheless allow two additional
+length-$d$ matrix products, which cover the derivative followed
+by smoothing and the smoothing of the multiplication matrix.
+For the frequency-to-tail column the absolute majorant is
+$F_*=aU/\bar f$: the factor $n$ introduced by differentiation
+is canceled in the estimate for the raw inverse by the bound
+$a/(n\bar f)$ at each $n>0$, and the zero harmonic contributes
+nothing. The phase row is stored exactly; its absolute norm
+contribution is bounded by $2V$, which also allows for the
+normalization and computation of the tangent.
+
+Combining the elementary operations, symbol evaluation, coefficient
+normalization, and summation, we can use a single conservative
+factor $\varepsilon_*$ for the direct columns and matrix assembly,
+where
+\[
+\begin{aligned}
+ 1+\varepsilon_*={}&(1+4\times10^{-10})(1+5\times10^{-12})
+ (1+\gamma_{128})(1+\gamma_{2^{18}})\\
+ &\cdot(1+\gamma_d)^2(1+9\times10^{-12}).
+\end{aligned}
+\]
+The last factor includes the error in $c=1/\nu$. The factors are
+applied to the absolute contributions to each coefficient and to
+the subsequent absolute column sums; additions or subtractions
+of terms with different signs do not require relative accuracy
+of the result. When a scalar perturbation is estimated using a
+relative upper and lower bound, these factors bound the upper
+error, and the lower error is no larger. For $d\leq6421$, direct
+substitution of $u=2^{-53}$ gives
+\[
+ \varepsilon_*<6\times10^{-10}
+ <9.31\times10^{-10}<\varepsilon=8\gamma_{2^{20}}.
+\]
+In particular, for the relative-only evaluation we have the assembly and column estimates
+\begin{align*}
+ \|\widehat M-M\|_1&\leq 6\times10^{-10}M_*,\\
+ \|\widehat c_j-c_j\|_1&\leq\varepsilon C_*,\qquad
+ \|\widehat t_j-t_j\|_1\leq\varepsilon T_*.
+\end{align*}
+For the norms of directly computed columns, the same budget includes
+the rounding of the column sum. In particular the frequency-to-tail
+norm error is bounded by $\varepsilon F_*$, with the temporal
+multiplier majorant above. The far-tail scalar estimates are
+nonnegative sums of the spatial coefficient norms multiplied by
+the scalar symbol maximizations. Their absolute majorant is $DU$,
+and they have fewer operations than the budget above; the driver
+also adds a guard $\varepsilon(1+DU)$. Thus the guards used in the
+implementation accommodate the three specified configurations under
+the arithmetic hypotheses of Section~\ref{sec:ks-arithmetic-model}.
+
+\subsection{The finite inverse defect and the interface scan}
+\label{sec:ks-defect-roundoff}
+In the relative-only evaluation write $\widehat M$ for the assembly of
+$M$, and let $\widehat C=\operatorname{fl}(B\widehat M)$ and
+$\widehat H=\operatorname{fl}(I-\widehat C)$, where $\operatorname{fl}$
+stands here for the relative-only arithmetic. Then
+\begin{equation}
+ \|I-BM\|_1\leq\|\widehat H\|_1
+ +\gamma_d\|B\|_1\|\widehat M\|_1
+ +u(1+(1+\gamma_d)\|B\|_1\|\widehat M\|_1)
+ +\|B\|_1\|\widehat M-M\|_1.
+ \label{eq:ks-finite-defect-roundoff}
+\end{equation}
+Indeed, \eqref{eq:ks-matmul-roundoff} bounds the matrix product
+error and gives $\|\widehat C\|_1\leq(1+\gamma_d)\|B\|_1
+\|\widehat M\|_1$. The error in the subtraction is at most
+$u(1+\|\widehat C\|_1)$. The final term accounts for the assembly
+error before multiplication by $B$. The norms of $\widehat M$ and $\widehat H$ are obtained in the shadow
+calculation by summing nonnegative numbers with relative perturbations.
+Dividing those norm summaries by $1-\gamma_d$ bounds the exact
+norms of the corresponding shadow matrices.
+The norm of $B$ and the majorants in the right-hand side are
+computed using intervals.
+
+The final implementation uses the enlarged subtraction guard in
+\eqref{eq:ks-finite-defect-roundoff}. Let $A_{\rm up}$ and $H_{\rm up}$
+be the upper estimates for the norms of the shadow assembled matrix
+and defect, respectively, obtained from the computed scalar summaries
+as described in the underflow analysis below. The finite defect bound is
+\[
+ H_{\rm up}+\gamma_d\|B\|_1 A_{\rm up}
+ +u(1+(1+\gamma_d)\|B\|_1 A_{\rm up})
+ +\varepsilon\|B\|_1 M_*.
+\]
+The finite input bound is obtained by adding the larger of the guarded
+state-to-tail and frequency-to-tail norms to this bound.
+
+For a tail input $j$ in the coupling region, the relevant bound is
+$\|Bc_j\|_1+\|t_j\|_1$. The inexpensive screening estimate is
+\[
+ Q_j=\sum_i\|B_{:,i}\|_1|(c_j)_i|+\|t_j\|_1.
+\]
+In the code the screening is carried out with the computed finite
+and tail output vectors, $\widehat c_j,\widehat t_j$. If the
+computed value $\widehat Q_j$ is at least $\beta=0.88$, the
+column is recomputed using the full matrix-vector product. Let
+$Q_{\max}^{\rm fl}$ be the maximum screening value over
+\emph{all} interface columns, including the refined ones, and let
+$R_{\max}^{\rm fl}$ be the largest computed total for the refined
+columns. This distinction is important: a column is screened using
+the sum of its finite and tail contributions, not just its finite
+part.
+
+The construction errors in either estimate are bounded by
+$\|B\|_1\varepsilon C_*+\varepsilon T_*$. To bound the remaining
+arithmetic errors, apply the standard summation estimate first
+to the column norms of $B$, then to the nonnegative dot product
+in $Q_j$ and finally to the tail norm and sum. For the stored
+vectors, the exact absolute majorant
+$\sum_i\|B_{:,i}\|_1|(\widehat c_j)_i|+\|\widehat t_j\|_1$
+is at most $\widehat Q_j/(1-\gamma_{2^{20}})$: the products and
+sums in this calculation have error budgets of at most two
+length-$d$ sums and one length-$2^{18}$ sum, together with the
+scalar multiplication and final addition. For the refined estimate,
+\eqref{eq:ks-matmul-roundoff} bounds the matrix-vector product
+error by $\gamma_d\sum_i\|B_{:,i}\|_1|(\widehat c_j)_i|$;
+the subsequent summation and addition are bounded as above.
+More explicitly, put $g=\gamma_{2^{20}}$ and
+$W_j=\sum_i\|B_{:,i}\|_1|(\widehat c_j)_i|+\|\widehat t_j\|_1$.
+The nonnegative coarse evaluation satisfies
+$|\widehat Q_j-W_j|\leq gW_j$. In the refined evaluation, the
+matrix-vector product contributes at most $\gamma_d W_j$,
+while the subsequent norm and addition, including the tail norm,
+contribute at most $g(1+\gamma_d)W_j$. Hence the total error in
+that branch is at most
+\[
+ \frac{\gamma_d+g(1+\gamma_d)}{1-g}\,Q_{\max}^{\rm fl}.
+\]
+The coarse branch has an error at most
+$gQ_{\max}^{\rm fl}/(1-g)$. Both are bounded by the guard
+$8(g+\gamma_d)(1+Q_{\max}^{\rm fl})$ used in the code.
+It follows that the interface bound used in the code,
+\begin{align}
+ \alpha_{\rm int}\leq{}&\max\{\beta,R_{\max}^{\rm fl}\}
+ +\varepsilon(\|B\|_1C_*+T_*)\notag\\
+ &+8(\gamma_{2^{20}}+\gamma_d)(1+Q_{\max}^{\rm fl}),
+ \label{eq:ks-interface-guard}
+\end{align}
+is valid in the relative-only model (with the screening threshold
+interpreted as the exact stored binary64 number). In particular, it
+is not necessary to determine the screening decision itself in
+interval arithmetic: whichever branch is chosen, the rounding
+errors in that branch are included in the final bound. This
+permits us to avoid the dense multiplication for most of the
+interface columns without omitting any columns from the proof.
+The final bound for $\|I-ADF_{\rm KS}(\bar z)\|_1$ is the maximum
+of the finite input bound, the interface bound and the far-tail
+bound of Section~\ref{app:ks-estimates}, after applying the
+corresponding guards.
+
+\subsection{The quadratic coefficient and the interval residual}
+The finite derivative norms entering $Z_2$ are computed from the
+products of $B$ with $S_c^{-1}\partial_\theta$ and with the spatial
+multiplier $kS_c^{-1}$. The absolute majorants for these products
+are $\|B\|_1SN_t$ and $\|B\|_1SN_x$, respectively, since the
+norm of the derivative matrix on the core is at most $N_t$ and
+the largest spatial index is $N_x$. The analytic tail bounds are
+at most $a/\bar f$ and $D$. The maximum of the finite and tail
+bounds is Lipschitz with respect to perturbations of these bounds
+in the maximum norm. Combining the multiplier estimate with the
+matrix product and norm summation estimates yields the guard
+used in the code,
+\begin{equation}
+ Z_2\leq Z_2^{\rm fl}+8(\gamma_{2^{20}}+2\gamma_d)Z_*.
+ \label{eq:ks-quadratic-guard}
+\end{equation}
+For example, the relative multiplier and scalar-maximization
+errors described above, together with the two length-$d$ matrix
+products, a column sum, and the final scalar operations are covered
+by the budget
+\[
+ (1+4\times10^{-10})(1+\gamma_d)^3(1+\gamma_{128})-1
+ <6\times10^{-10}.
+\]
+For $d\leq6421$ this is smaller than the factor in
+\eqref{eq:ks-quadratic-guard}. To see how the maximum operations
+enter, if $A_t=\|B\|_1SN_t$ and $A_y=\|B\|_1SN_x$, the
+errors in the two computed maxima are bounded by the preceding
+budget times $A_t+a/\bar f$ and $A_y+D$, respectively. The final
+sum with the factor $1/2$ gives the majorant $Z_*$, which also
+includes the extra unit allowance. The final scalar operations
+can be included in the $128$-operation factor. This comparison
+is applied to the absolute majorants, not to the possibly much
+smaller norms of the products after cancellation.
+
+The bound $Y$ does not rely on the floating-point residual in the
+Python scan. As described in Section~\ref{app:ks-estimates}, the
+INTLAB driver independently forms the entire quadratic residual
+by interval trigonometric evaluation and projection, at the exact
+physical parameters. It bounds the finite part by the interval
+norm of $B$ multiplied by the sum of the absolute phase residual
+and the norm of the smoothed finite state residual; the complementary
+part is computed by applying the raw inverse to the interval
+residual. The resulting bounds, including all the guards above
+in $\alpha$ and $Z_2$, are then used in the interval tests of
+Proposition~\ref{main-prop:radii}.
+
+\paragraph{Absolute errors from underflow.}\label{sec:ks-underflow}
+We extend the standard relative dot-product analysis
+\cite[Chapter~3]{higham2002} to the mixed model just described.
+For a binary64 dot product of length $m$, this gives
+\[
+ |\operatorname{fl}(a^\top b)-a^\top b|
+ \leq\gamma_m\sum_i|a_i b_i|+\frac{2m\tau}{1-2mu}.
+\]
+Indeed there are at most $2m$ local additive errors, each propagated
+through at most $2m$ subsequent relative factors; the relative-only
+part is the usual dot-product estimate. Fused multiply-add operations, which round the exact product-plus-sum
+only once \cite{ieee7542019,boldo2023}, satisfy the same conservative
+budget. In particular, for a square
+matrix product of order $d\leq6421$ the additional induced $1$-norm
+error is bounded by $2d^2\tau/(1-2du)<2\times10^{-300}$. We use a single
+larger allowance covering the complete computational paths, as follows.
+The stage counts and the resulting allowance are specific to our
+implementation, rather than constants taken from these references.
+
+For each executed calculation fix the local relative perturbations and
+form a shadow evaluation in which all local additive errors are set to
+zero. The exact stored input arrays, including $B$ and the phase row,
+are the same in both evaluations. The scalar parameters and weights
+are evaluated in normal range, or are exactly zero. The shadow follows
+the actual branch of each screening decision, whether or not it would
+make that decision itself. All the preceding relative-only estimates
+apply to the shadow with that fixed branch.
+
+The following range and size bounds hold for the executed scans.
+The length of any reduction is at most $L=2^{20}$; the largest direct
+column lengths are $166240$, $68960$ and $37824$, respectively, for the
+three lengths in Table~\ref{tab:ks-proof-orders}. The indices satisfy
+$k\leq2160$ and $n\leq519$. The exact and computed values of $q$ and $f$
+lie in $[2^{-4},1]$ and $[2^{-20},2^{20}]$, respectively. The nonzero
+raw symbols satisfy $|p_k|\geq2^{-10}$, and the shifted symbols satisfy
+$d_k\geq3/(4\nu)$ for the exact parameters. These bounds and the
+parameter comparisons exclude subnormal denominators: the raw block
+denominators are at least $2^{-20}$. The scalar-only symbol, reciprocal
+and tail-weight calculations are normal or zero. All scalar multipliers
+on data have magnitude at most $2^{47}$; the actual coarse-dot operands
+are also bounded by $2^{47}$. For example the real inverse block norms
+are bounded by $2^{11}$, and the physical coefficient components by
+$2^{16}$, giving normalized components at most $2^{20}$. The direct
+product and real conversion keep pre-inverse components below $2^{31}$.
+The finite matrix entries are bounded by $2^{32}$, and the entries and
+computed column norms of $B$ by $2^{20}$. The norm of $B$ is independently
+bounded by intervals. All proof-relevant arrays and absolute
+accumulation sums are finite; the array cap $2^{100}$ and reduction
+length cap bound even a sum of products of two such arrays by $2^{220}$
+before the rounding factors. In particular overflow cannot occur in
+these accumulation paths. These bounds were checked or inferred from
+the checked inputs and the stated analytic bounds, not from the final
+certificate signs alone.
+
+Let $E_j$ be a uniform bound for the maximum entrywise difference
+between actual and shadow data after $j$ dependent arithmetic stages.
+A stage is a scalar multiplication or division by a fixed multiplier,
+a sum or difference, a dot product or reduction of length at most $L$,
+or an absolute value or maximum. For divisions the reciprocal of the
+fixed denominator is the multiplier for propagating incoming error.
+In a product with two data-dependent operands we use
+$|ab-a'b'|\leq |a||b-b'|+|b'||a-a'|$. The shadow operands in the coarse
+dot are at most $2^{48}$ if $E_j<1$. Since the rounding factors for a
+reduction contribute less than two, the amplification of incoming
+errors is bounded by $2\,2^{20}\,2\,2^{48}=2^{70}$. The additive
+perturbation is less than $2^{22}\tau$ by the dot-product estimate.
+Exact copies, signs and reindexing introduce no errors, and absolute
+values and maxima are nonexpansive in the maximum norm. With an extra
+factor in the local allowance, we may use
+\[
+ E_{j+1}\leq2^{70}E_j+2^{23}\tau,\qquad E_0=0.
+\]
+The executed routines admit the following stage counts, with the
+scalar-only weights evaluated separately in normal range.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Calculation & Maximum dependent stages\\\midrule
+Direct raw column norm & 10\\
+Direct shifted core column & 10\\
+Coarse interface total & 12\\
+Refined interface total & 13\\
+Matrix assembly, its norm, defect norm & 8, 9, 11\\
+Frequency-to-tail norm & 7\\
+Analytic far-tail bound & 6\\
+Quadratic coefficient & 7\\\bottomrule
+\end{tabular}
+\end{center}
+The direct column counts include normalization, temporal shift
+multiplications and sums, spatial products and sums, real conversion,
+inverse multiplication, addition and division, and norm reduction.
+The core column also includes the shifted diagonal subtraction.
+The coarse and refined totals include the inverse-column norm and
+nonnegative dot product or the matrix-vector product and norm,
+respectively, and the final addition. The matrix defect path includes
+smoothing, assembly, the product by $B$, subtraction and norm. The
+analytic far-tail accumulation is a nonnegative dot product, and the
+quadratic bound uses smoothing/derivative products, the inverse product,
+norms and scalar combination. Thus even fourteen stages give
+\[
+ E_{14}<2^{24+13\cdot70}\tau=2^{-88}.
+\]
+In particular $E_j<1$ throughout, as required in the operand estimate.
+The numerical inverse generation is not included, since $B$ is exact
+stored data, and the residual $Y$ is computed afresh by intervals.
+
+The driver uses the representable allowance $e_{\rm uf}=2^{-80}$,
+added in interval arithmetic to every complete floating-point summary
+used in the proof: the finite operator norm and defect norm, maximum
+finite-to-tail norm, frequency-to-tail norm, maximum coarse and refined
+interface totals, maximum temporal gap, temporal far and spatial far
+bounds, and the quadratic coefficient. For example, the finite norm
+upper estimates in the defect argument are
+\[
+ A_{\rm up}=\frac{m_{\rm fl}+e_{\rm uf}}{1-\gamma_d},\qquad
+ H_{\rm up}=\frac{h_{\rm fl}+e_{\rm uf}}{1-\gamma_d},
+\]
+where $m_{\rm fl}$ and $h_{\rm fl}$ are the actual computed norm
+summaries. They bound the exact norms of the respective shadow
+matrices. For an unrefined column, the shadow screening value is below
+$\beta+e_{\rm uf}$, since the actual comparison is with the exact stored
+threshold $\beta$ (the binary64 representation of $0.88$). For the
+refined branch and its guard, the actual maxima of the refined and
+coarse values are enlarged by $e_{\rm uf}$, respectively. Thus
+\eqref{eq:ks-interface-guard} applies with these enlarged arguments
+including the threshold; no shadow screening decision is required.
+Similarly the relative guard in \eqref{eq:ks-quadratic-guard} is applied
+with $Z_2^{\rm fl}+e_{\rm uf}$ in place of $Z_2^{\rm fl}$.
+For the far tail the driver takes the maximum of the three enlarged
+summaries for the direct gap and analytic temporal and spatial tails,
+then adds $\varepsilon DU+\varepsilon(1+DU)$. For finite state and
+frequency inputs it adds $\varepsilon T_*$ and $\varepsilon F_*$ to
+the corresponding enlarged summaries before taking their maximum.
+The exact interval majorants $M_*,C_*,T_*,F_*,Z_*$ and $\|B\|_1$
+need no Python underflow correction. This proves sufficiency of the
+combined relative and absolute guards for the checked arithmetic paths.
+
+\subsection{Common phase slices and scope of the computation}
+\label{sec:ks-common-phase}
+For the first successful proof at a given length, we use a finite
+phase functional $\varphi$ obtained from the temporal tangent of
+that center, treating the stored row as exact. The phase equation
+is $\varphi\Pi(v-v_{\rm ref})=0$, where $v_{\rm ref}$ is the
+first proof center. It vanishes at that center by construction.
+For the refined proof we use the same reference center and the
+same row; the nonzero residual of the refined approximation in
+this phase equation is included in $Y$. If the two phase rows
+and reference coefficients are identical, the containment test
+\[
+ \|\bar z^{\rm ref}-\bar z^{\rm first}\|_X+r_{\rm ref}
+ <r_{\rm first}
+\]
+and uniqueness on the phase slice of the larger ball identify
+the two solutions. Equality of the stored rows (and the finite
+index sets), not merely proximity of the reference waveforms,
+is the appropriate consistency check for the two computations.
+The final scan verifies exact equality of the stored phase rows before
+inverting the refined matrix. The interval driver independently checks
+these rows, reference coefficients, source frequency, allowed indices,
+symmetry and physical parameters. Both successful existence flags and
+strict interval containment are required. Although the fixed smoothing
+operator changes with the proof center, its nonzero multipliers imply
+that the phase-augmented equations have the same zeros.
+
+The arithmetic checks and the three specified configurations are part
+of the validation. For other parameters or orders, new checks of the
+symbol bounds, range bounds, operation counts and monotonicity estimates
+are required. The execution environment is described in
+Section~\ref{sec:verified-environment}.
+
+To indicate the sensitivity of the reported certificates to the
+rounding guards, let $p(r)=Y-(1-\alpha)r+Z_2r^2$. If only the
+bound for $\alpha$ is increased, then the two validation
+inequalities remain strict whenever
+\[
+ 0\leq\Delta\alpha<\min\{-p(r)/r,\,1-\alpha-2Z_2r\}.
+\]
+The following are rounded-down estimates of this margin, computed
+from the fresh certificates, holding $Y$, $Z_2$ and $r$ fixed.
+They illustrate the available slack, but are not a substitute
+for the rounding-error bounds or for a rerun of the proof.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ $\ell$ & First successful proof & Refined proof\\
+\midrule
+ $22$ & $0.0883$ & $0.1019$\\
+ $18.2$ & $0.1169$ & $0.1195$\\
+ $\pi/\sqrt{0.1212}$ & $0.0161$ & $0.0606$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the first proof at the smallest length has the
+smallest margin. 
+
+\section{Mackey--Glass certificates}\label{sec:mg-certificates}
+The following computations give the details underlying the combined
+Mackey--Glass theorem in the main paper. We retain the separate
+validation statements here to identify the corresponding proof centers.
+Recall that the approximation obtained in
+Section~\ref{main-sec:mg-encoding} is a scalar trigonometric
+polynomial with $40$ harmonics and physical period
+$\bar T\approx46.7310078183329$ (the exact input is the stored dyadic
+period). Writing this function as
+\[
+ \bar w(\theta)=\alpha_0+
+ \sum_{k=1}^{40}
+ \bigl(\alpha_k\cos(k\theta)+\beta_k\sin(k\theta)\bigr),
+\]
+we obtain its complex Fourier coefficients by setting
+\[
+ \bar u_0=\alpha_0,\qquad
+ \bar u_k=\frac{\alpha_k-i\beta_k}{2},\qquad
+ \bar u_{-k}=\overline{\bar u_k},\quad k\geq1.
+\]
+The coefficients are padded with zeros to the order
+used in the proof, and the scaled frequency is
+$\bar\omega=20\pi/\bar T$. Denote the stored dyadic frequency
+used by the first proof by $\omega_d$. Interval arithmetic gives
+$|\omega_d-\bar\omega|\leq4.45\times10^{-16}$.
+
+We apply Proposition~\ref{main-prop:radii} at the dyadic proof center,
+without carrying out any Newton corrections in the delay equation.
+The exact-period convention for the lifted approximation is handled
+by the auxiliary containment argument below.
+
+\begin{theorem}
+\label{thm:mgorbit}
+The Mackey--Glass equation \eqref{main-eq:mgphysical}
+has a nonstationary periodic solution whose scaled
+frequency and Fourier coefficients satisfy
+\begin{equation}
+ |\omega_*-\bar\omega|+\|u_*-\bar u\|_{1.01}
+ \leq6.00\times10^{-4}.
+ \label{eq:mgcertifiedradius}
+\end{equation}
+The solution is unique in this ball subject to the
+phase condition. Its physical period satisfies
+\begin{equation}
+ T\in[46.7101634894597,\;46.7518707590022].
+ \label{eq:mgperiodinterval}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first column of Table~\ref{tab:mgcap} gives the
+bounds obtained using interval arithmetic at $(\omega_d,\bar u)$. At
+$r=6\times10^{-4}$, the quantities $B_jr$ in
+Supplementary Section~\ref{app:mg-estimates} are all less than
+$0.003484$, so the reciprocals appearing in the
+partial fraction representation of $G$ are
+well-defined throughout the ball.
+
+Writing $\alpha=Z_0$ and $2Z_2=C$, as in
+Table~\ref{tab:mgcap}, the reported bounds give
+\begin{align*}
+ Y+(Z_0-1)r+\tfrac12Cr^2
+ &<-4.95\times10^{-5},\\
+ Z_0+Cr&<0.367<1.
+\end{align*}
+The defect of the finite inverse is bounded by
+$6.65\times10^{-12}$, and the tail of the approximate
+inverse is the identity. Hence $A$ is injective,
+and Proposition~\ref{main-prop:radii} establishes the
+existence and uniqueness of a zero of the
+phase-augmented Fourier equations in the dyadic-centered ball.
+
+The conjugate symmetry of the coefficients gives a
+real periodic solution. A nonconstant Fourier
+coefficient has modulus greater than $0.14895$
+throughout the ball, excluding an equilibrium.
+Finally, $\omega_d-r>0$, and outward-rounded evaluation of
+$20\pi/[\omega_d-r,\omega_d+r]$ gives the stated period enclosure.
+To transfer the result to the exact-period center without using
+Newton corrections, the fixed point estimate in the proof of
+Proposition~\ref{main-prop:radii} gives a distance at most
+$r+p(r)<r-4.95\times10^{-5}$ from the dyadic center. Adding
+$4.45\times10^{-16}$ gives a distance strictly below $r$
+from the exact-period center. The auxiliary interval
+validation at the dyadic center with radius $0.000600000000001$
+also passes (polynomial upper bound $-4.95778\times10^{-5}$,
+contraction bound $0.366507$). Both the principal dyadic ball and the
+exact-period ball of radius $6\times10^{-4}$ lie in this auxiliary
+ball, since $6\times10^{-4}+4.45\times10^{-16}<0.000600000000001$.
+Uniqueness there identifies their solutions. The auxiliary test uses the same center, reference frequency and
+phase condition; no Newton corrections are needed for this transfer.
+\end{proof}
+
+Theorem~\ref{thm:mgorbit} gives a quantitative estimate
+of the accuracy of the approximation obtained from
+the learned vector field. In particular, if
+$w_*$ and $\bar w$ denote the exact and approximate
+periodic functions, expressed in the common phase
+variable, then
+\[
+ \sup_{\theta\in[0,2\pi]}
+ |w_*(\theta)-\bar w(\theta)|
+ \leq\|u_*-\bar u\|_{1.01}
+ \leq6\times10^{-4}.
+\]
+
+Although no corrections in the delay equation are
+needed to establish existence, we can of course use
+Newton's method to obtain more accurate approximations.
+Keeping the physical parameters, the reference
+frequency $\omega_{\rm ref}$, and the phase condition
+fixed, we apply five Newton corrections in the
+phase-augmented Fourier equations. At the resulting
+approximation, we recompute the bounds of
+Proposition~\ref{main-prop:radii}.
+
+\begin{theorem}
+\label{thm:mgorbit-refined}
+Let $(\widetilde\omega,\widetilde u)$ denote the
+approximation obtained after five Newton corrections
+starting from the approximation of
+Theorem~\ref{thm:mgorbit}. The periodic solution
+$(\omega_*,u_*)$ established in that theorem satisfies
+\[
+ |\omega_*-\widetilde\omega|
+ +\|u_*-\widetilde u\|_{1.01}
+ \leq1.2\times10^{-12}.
+\]
+The solution is unique in this ball subject to the
+same phase condition, and its physical period satisfies
+\begin{equation}
+ T\in[46.72953965885938,\;46.72953965894285].
+ \label{eq:mgrefinedperiodinterval}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The second column of Table~\ref{tab:mgcap} gives
+the bounds obtained at the corrected approximation.
+At $r=1.2\times10^{-12}$, both inequalities in
+\eqref{main-eq:scalar-radii} are satisfied. The approximate
+inverse is injective and the reciprocals defining the
+nonlinearity are well-defined on the ball.
+
+The phase condition and reference frequency are identical to those used
+in Theorem~\ref{thm:mgorbit}. The refined existence test is independent
+of the containment argument. Moreover, interval
+arithmetic gives
+\[
+ |\widetilde\omega-\bar\omega|
+ +\|\widetilde u-\bar u\|_{1.01}
+ +r
+ \leq4.194907107\times10^{-4}.
+\]
+Since this is smaller than $6\times10^{-4}$, the
+new ball is contained in the ball of
+Theorem~\ref{thm:mgorbit}. Uniqueness in the larger
+ball establishes that the two proofs concern the
+same solution. The period enclosure follows as
+before.
+\end{proof}
+
+\begin{table}[htb]
+\centering\small
+\caption{Bounds for the computer-assisted proofs of
+Theorems~\ref{thm:mgorbit} and~\ref{thm:mgorbit-refined}.
+The radii and distances are measured in the norm
+\eqref{main-eq:mgnorm}. The first proof uses the dyadic frequency
+$\omega_d$. Bounds are rounded upward.}
+\label{tab:mgcap}
+\label{tab:mgcap-refined}
+\begin{tabular}{lcc}
+\toprule
+ & Initial approximation & Corrected approximation\\
+\midrule
+Newton corrections in the DDE & $0$ & $5$\\
+Approximate physical period
+ & $46.7310078183329$ & $46.7295396589011$\\
+$Y$ & $4.194761221\times10^{-4}$
+    & $1.026094\times10^{-12}$\\
+$Z_0$ & $0.069980673$ & $0.070006426$\\
+$C=2Z_2$ & $494.208949$ & $489.448453$\\
+Radius $r$ & $6\times10^{-4}$ & $1.2\times10^{-12}$\\
+Contraction bound
+ & $0.366506043$ & $0.070006427$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theorem~\ref{thm:mgorbit-refined} gives our best
+enclosure of the periodic solution. Combining the
+two theorems also improves our estimate of the
+accuracy of the approximation obtained from the
+proxy: the exact solution lies within
+$4.194907107\times10^{-4}$ of the initial
+approximation in the norm \eqref{main-eq:mgnorm}.
+
+The two proofs answer somewhat different questions.
+The first tells us that the learned vector field
+provides an approximation good enough to establish
+existence directly in the delay equation. The second
+tells us how accurately we can locate this solution
+if we are willing to carry out additional computations
+in the original system.
+
+The refined enclosure also gives a two-sided estimate.
+Interval arithmetic encloses the distance between the two
+centers,
+\[
+ D_5=|\widetilde\omega-\bar\omega|
+ +\|\widetilde u-\bar u\|_{1.01}
+ \in[4.1949070945898\times10^{-4},\;
+     4.1949070945944\times10^{-4}],
+\]
+so that, by \eqref{main-eq:two-sided-corrected-error} with
+$r=1.2\times10^{-12}$,
+\[
+ 4.19490708258\times10^{-4}\leq
+ |\omega_*-\bar\omega|+\|u_*-\bar u\|_{1.01}
+ \leq4.19490710660\times10^{-4}.
+\]
+Thus the distance from the approximation obtained from the
+proxy to the exact periodic solution is about $70\%$ of the radius of
+Theorem~\ref{thm:mgorbit}.
+
+Table~\ref{tab:mg-newton-steps} records the bounds obtained
+after each of the five Newton corrections, with the finite
+inverse and all bounds recomputed at each center. The first
+correction reduces the residual bound $Y$ by more than three orders of
+magnitude and the diagnostic lower root from about
+$5\times10^{-4}$ to about $2\times10^{-7}$; the second
+brings $Y$ to its floor of about $10^{-12}$, which is set
+not by the finite residual (about $10^{-13}$ from the
+third correction on) but by the error of the finite
+approximate reciprocals in the partial fraction
+representation of $G$ (the term $2\|A\|\|J\|e_G$ of
+Supplementary Section~\ref{app:mg-estimates}, about $9\times10^{-13}$).
+Further corrections do not systematically improve the certificate. Each
+Newton correction takes a fraction of a second, and each
+interval arithmetic validation about twenty seconds on a
+laptop.
+
+\begin{table}[htb]
+\centering\small
+\caption{Bounds for the Mackey--Glass proofs after $j$
+Newton corrections in the delay equation. The residual
+is the upper bound on the finite preconditioned residual, $r_-$ is
+an upper bound for the lower root of the radii polynomial (diagnostic),
+and $r$ is the radius actually verified. The displayed distances $D_j$
+are rounded for illustration, using the exact-period convention.}
+\label{tab:mg-newton-steps}
+\begin{tabular}{crrrrrr}
+\toprule
+$j$ & Residual & $Y$ & $C=2Z_2$ & $r_-$ & $r$ & $D_j$\\
+\midrule
+$0$ & $4.20\times10^{-4}$ & $4.195\times10^{-4}$ & $494.21$ & $5.25\times10^{-4}$ & $6.0\times10^{-4}$ & $0$\\
+$1$ & $1.47\times10^{-7}$ & $1.462\times10^{-7}$ & $489.46$ & $1.58\times10^{-7}$ & $2.4\times10^{-7}$ & $4.19476121\times10^{-4}$\\
+$2$ & $1.67\times10^{-13}$ & $1.056\times10^{-12}$ & $489.45$ & $1.15\times10^{-12}$ & $1.8\times10^{-12}$ & $4.19490709\times10^{-4}$\\
+$3$ & $1.38\times10^{-13}$ & $1.025\times10^{-12}$ & $489.45$ & $1.12\times10^{-12}$ & $1.7\times10^{-12}$ & $4.19490709\times10^{-4}$\\
+$4$ & $1.38\times10^{-13}$ & $1.019\times10^{-12}$ & $489.45$ & $1.11\times10^{-12}$ & $1.7\times10^{-12}$ & $4.19490709\times10^{-4}$\\
+$5$ & $1.38\times10^{-13}$ & $1.027\times10^{-12}$ & $489.45$ & $1.12\times10^{-12}$ & $1.2\times10^{-12}$ & $4.19490709\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, we return to the five-window cubic proxy of
+Section~\ref{main-sec:mg-results}. The uncorrected waveform fails the
+available radius test, with $Y\leq5.956\times10^{-3}$. After one Newton
+correction we obtain $Y\leq9.053\times10^{-5}$, $Z_0\leq0.070037$ and
+$C\leq490.454$, and the proof passes at $r=1.6\times10^{-4}$.
+The two- and three-step certificates pass at $3.3\times10^{-8}$ and
+$1.7\times10^{-12}$, respectively. Translating the three-step center
+to the degree-five phase slice and repeating the proof gives a ball of
+radius $1.7\times10^{-12}$ with center distance at most
+$4.194907094597\times10^{-4}$ from the degree-five dyadic center.
+The aligned ball lies strictly in the degree-five first ball, and the
+phase row and target are identical. The different positive reference
+frequencies in these two proofs merely rescale the nonzero Fourier
+rows, so uniqueness identifies the aligned solution with the
+solution of Theorem~\ref{thm:mgorbit}.
+
+To identify also the unaligned three-step solution, we use the cubic
+one-step ball, on its own phase slice. Let $a$ denote the aligned
+three-step center's state coefficients and $u^a$ the exact solution in
+its radius-$r_a$ ball, $r_a=1.7\times10^{-12}$. Write
+$(L_\sigma u)_k=e^{ik\sigma}u_k$. Translation is an isometry for the
+weighted norm and preserves the periodic equation and frequency. For
+the cubic phase functional $\varphi_c$ and target $b_c$ the function
+$g(\sigma)=\varphi_c L_\sigma u^a-b_c$ is continuous and real. Its
+difference from $\varphi_c L_\sigma a-b_c$ has absolute value at most
+$r_a\max_k|\varphi_{c,k}|/\nu^{|k|}$. Interval evaluation at the two
+endpoints of a bracket centered at $-0.004336106110930855$ with half
+width $10^{-7}$ gives, including this error, respectively
+$[-9.961,-9.959]\times10^{-8}$ and $[9.959,9.961]\times10^{-8}$.
+Hence a shift in the bracket places the aligned solution on the cubic
+phase slice. Evaluating the shifted center over the entire bracket
+and adding $r_a$ gives a distance to the cubic one-step center at
+most $9.060\times10^{-5}$. The unaligned three-step ball is also
+contained in that one-step ball, with center distance plus radius at
+most $9.054\times10^{-5}$. Both bounds are below $1.6\times10^{-4}$.
+The two cubic certificates have the same phase row, target and reference
+frequency. Uniqueness on that slice therefore identifies their solution
+with the translated degree-five solution. This establishes identification
+of the periodic orbit, not equality of the phase representatives.
+
+The distances to the original cubic approximation are evaluated on the
+unaligned cubic slice using its exact stored period. The first correction
+has size
+\[
+ D_1^{\rm cubic}\in[5.95530594434,5.95530594435]\times10^{-3},
+\]
+which gives the two-sided error $[5.79,6.12]\times10^{-3}$. The third
+center has distance
+\[
+ D_3^{\rm cubic}\in[6.03426081603,6.03426081604]\times10^{-3}.
+\]
+With its verified radius the resulting error lies in
+\[
+ [6.03426081433,6.03426081774]\times10^{-3},
+\]
+about fourteen times the error of the degree-five approximation.
+
+
+\section{Kuramoto--Sivashinsky certificates}\label{sec:ks-certificates}
+The following computations give the details underlying the three KS
+existence theorems in the main paper. The principal bounds are from the
+fresh computations. Failed radius tests are reported as such; they do
+not exclude solutions near the corresponding centers. No least-period
+test is used in the existence theorems.
+\subsection{Domain length \texorpdfstring{$\ell=22$}{ell=22}}\label{sec:ks-cap-large}
+We first consider an approximate periodic solution
+obtained from a quadratic vector field learned
+using $24$ measuring stations, second-order finite
+differences, and ridge regularization with
+$\lambda=10^{-10}$. The period of the approximation
+obtained from the proxy is $75.7558$, and the
+approximation has $32$ temporal harmonics and
+$24$ spatial sine modes.
+
+The approximation nearly satisfies the symmetry
+\eqref{eq:ks-spatiotemporal-symmetry}, with a
+relative error of approximately $4\times10^{-4}$.
+We project it onto the symmetric coefficient
+space before applying the proof methods of
+Section~\ref{main-sec:kscap}. In measuring the distance
+between the solution obtained from the proxy and
+the exact periodic solution of the PDE, we retain
+the coefficients before projection.
+
+In this example, we are unable to establish
+existence directly at the initial approximation
+using the available bounds. We therefore carry
+out Newton corrections in the phase-augmented
+Fourier equations of the PDE, recomputing the
+bounds needed for Proposition~\ref{main-prop:radii}
+after each correction.
+
+The Newton corrections are plain Newton steps for the
+collocation form of the phase-augmented equations with
+$160$ temporal harmonics and $60$ spatial modes, the
+truncation of the proof center. The Newton implementation solves
+the full collocation system of dimension $19261$, starting with
+the projected approximation and projecting the exported Fourier
+coefficients of each iterate onto the symmetric subspace. The
+symmetry-reduced finite inverse used in the validation has dimension
+$6421$ (at the smaller inverse truncation $(160,40)$). After each
+correction, the finite inverse is regenerated, the
+finite and tail couplings are scanned again, and all
+three bounds of Proposition~\ref{main-prop:radii} are
+recomputed at the new center. For the refined proof the first successful phase row and reference
+are retained exactly; the inverse and bounds are recomputed. The bounds obtained after
+the first three corrections are summarized in
+Table~\ref{tab:ks-newton-steps}. The bounds $\alpha$ and $Z_2$ change little across these centers;
+the finite inverse and phase row are also included in their computation.
+
+\begin{table}[htb]
+\centering\small
+\caption{Bounds obtained after successive Newton
+corrections in the Kuramoto--Sivashinsky equation
+at $\ell=22$. The residuals are numerical diagnostics; $Y$, $\alpha$ and $Z_2$
+are rounded upward. The last row uses the common phase.
+Each row corresponds to a new computation of the
+bounds in Proposition~\ref{main-prop:radii}.}
+\label{tab:ks-newton-steps}
+\begin{tabular}{ccccc}
+\toprule
+Newton step & Maximum residual & $Y$ & $\alpha$ & $Z_2$\\
+\midrule
+$0$ & $0.086$ & $112.4$ & $0.8801236$ & $115.984$\\
+$1$ & $6.3\times10^{-6}$ & $0.1434$ & $0.8801236$ & $115.994$\\
+$2$ & $5.5\times10^{-11}$ & $1.995\times10^{-6}$ & $0.8801236$ & $115.991$\\
+$3$ & $7.5\times10^{-13}$ & $1.676\times10^{-7}$ & $0.8801236$ & $115.991$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+The bounds $\alpha$ and $Z_2$ vary little at
+the displayed precision, while the bound $Y$
+decreases considerably with each correction.
+For the values of $\alpha$ and $Z_2$ reported
+in the table, the condition that the radii
+polynomial have two distinct real roots is
+approximately
+\[
+ Y<3.1\times10^{-5}.
+\]
+This condition is first satisfied after two
+Newton corrections, where the approximate roots of the radii
+polynomial are $[1.69\times10^{-5},
+1.02\times10^{-3}]$, while the contraction condition
+$\alpha+2Z_2r<1$ restricts the radius to values below
+$5.17\times10^{-4}$. We verify the inequalities at
+$r=10^{-4}$.
+
+\begin{theorem}
+\label{thm:ksorbit-step2}
+For $\ell=22$, the Kuramoto--Sivashinsky equation
+\eqref{main-eq:ks}, with boundary conditions $u=u_{xx}=0$
+at the endpoints, has a nonstationary periodic solution
+within distance $10^{-4}$, in the norm \eqref{main-eq:ksnorm},
+of the approximation obtained after two Newton
+corrections. It is unique in this ball subject to the
+phase condition and the symmetry
+\eqref{eq:ks-spatiotemporal-symmetry}. Its physical
+period satisfies
+\[
+ T\in[75.7220577677175,\;75.7257797188984].
+\]
+\end{theorem}
+
+\begin{proof}
+The fresh hybrid validation gives
+$Y\leq1.994346\times10^{-6}$, $\alpha\leq0.8801236$ and
+$Z_2\leq115.99072$. At $r=10^{-4}$, outward-rounded
+evaluation using the unrounded interval data gives
+\[
+ p(r)<-8.83339\times10^{-6},\qquad
+ \alpha+2Z_2r<0.903322<1.
+\]
+The finite inverse defect is at most $0.0007710$, and together with the diagonal tail inverse this
+establishes the injectivity of $A$, so
+Proposition~\ref{main-prop:radii} applies. A time-dependent
+Fourier coefficient has modulus greater than $2.715$
+throughout the ball, which excludes an equilibrium, the
+frequency is positive, and outward-rounded evaluation
+of $T=2\pi/(q^2f)$ gives the period enclosure.
+\end{proof}
+
+In the historical own-phase diagnostic the third correction gave
+a lower root of about $1.25\times10^{-6}$. With the phase condition
+of the first successful proof, the reported lower root is instead
+approximately $1.40\times10^{-6}$, and we obtain the following
+more accurate enclosure.
+
+\begin{theorem}
+\label{thm:ksorbit-stations}
+For $\ell=22$, the Kuramoto--Sivashinsky equation
+\eqref{main-eq:ks}, with boundary conditions
+$u=u_{xx}=0$ at the endpoints, has a
+nonstationary periodic solution within
+distance $10^{-5}$ of the approximation obtained
+after three Newton corrections, in the norm
+\eqref{main-eq:ksnorm}. It is unique in this ball subject
+to the phase condition of Theorem~\ref{thm:ksorbit-step2}
+and the symmetry \eqref{eq:ks-spatiotemporal-symmetry},
+and it is the solution of
+Theorem~\ref{thm:ksorbit-step2}.
+Its physical period satisfies
+\[
+ T\in[75.7237325983519,\;75.7241047934700].
+\]
+\end{theorem}
+
+\begin{proof}
+We use the phase functional and reference function of
+Theorem~\ref{thm:ksorbit-step2}, so that both proofs
+concern the same phase slice. The center does not lie
+exactly on this slice, and the phase residual, bounded
+by $1.7\times10^{-11}$, is included in $Y$. The bounds
+obtained using the methods of Section~\ref{main-sec:kscap} at
+this center are
+\begin{equation}
+ Y\leq1.675698\times10^{-7},\qquad
+ \alpha\leq0.8801236,\qquad
+ Z_2\leq115.99072.
+ \label{eq:ks-method-bounds}
+\end{equation}
+At $r=10^{-5}$, evaluation with the unrounded interval data gives
+\[
+ p(r)<-1.01959\times10^{-6},
+ \qquad
+ \alpha+2Z_2r<0.882444<1.
+\]
+The verified finite inverse and the diagonal
+tail inverse establish the injectivity of $A$.
+Hence Proposition~\ref{main-prop:radii} establishes
+the existence and uniqueness of a solution in
+the ball. The regularity of the solution follows
+as discussed in Supplementary Section~\ref{app:ks-estimates}.
+
+A time-dependent Fourier coefficient has modulus
+greater than $2.71$ throughout the ball, so the
+solution is nonstationary. Finally, the frequency
+is positive throughout the ball, and
+outward-rounded evaluation of $T=2\pi/(q^2f)$
+gives the stated period enclosure.
+
+Finally, interval arithmetic gives a distance between the
+two centers of at most $1.96\times10^{-8}$, so the ball of
+radius $10^{-5}$ is contained in the ball of radius
+$10^{-4}$ of Theorem~\ref{thm:ksorbit-step2}. Since both
+solutions lie on the same phase slice, uniqueness in
+Theorem~\ref{thm:ksorbit-step2} shows that they coincide.
+\end{proof}
+
+\begin{table}[htb]
+\centering\small
+\caption{Computer-assisted proof of
+Theorem~\ref{thm:ksorbit-stations} at $\ell=22$.
+The distance in the last row is rounded for display; the interval enclosure is given below.}
+\label{tab:kscap-stations}
+\begin{tabular}{lr}
+\toprule
+Number of measuring stations & $24$\\
+Polynomial degree & $2$\\
+Regularization parameter & $10^{-10}$\\
+Initial temporal/spatial orders & $32/24$\\
+Proof center temporal/spatial orders & $160/60$\\
+Finite inverse temporal/spatial orders & $160/40$\\
+Approximate physical period & $75.7239186954535$\\
+Certified radius & $10^{-5}$\\
+Distance from the initial approximation
+ to the proof center & $0.3154618885$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The centers of Theorems~\ref{thm:ksorbit-step2}
+and~\ref{thm:ksorbit-stations} are consecutive iterates
+of a single Newton sequence started from the lifted
+approximation, and the two theorems concern the same
+periodic solution. An earlier version of this proof used
+a center obtained by Newton iteration at successively
+increasing truncation orders $(32,32)$, $(48,36)$,
+$(64,40)$, $(96,44)$, $(128,52)$ and $(160,60)$; its
+period enclosure was numerically consistent with the fresh one.
+
+Since the coefficients in the proof correspond
+to the scaled velocity $v=u/q$, an estimate
+in the coefficient norm also gives a uniform
+estimate for the physical velocity at a common
+temporal phase, after multiplication by $q$.
+
+Interval arithmetic encloses the distance $D_j$ from
+the initial approximation obtained from the proxy to the
+proof centers, computed in the norm \eqref{main-eq:ksnorm} of
+the full coefficient space (before the symmetry
+projection) with $160$ temporal harmonics and $60$
+spatial modes and including the change of frequency:
+\[
+ D_2\in[0.3154618717,\,0.3154618718],\qquad
+ D_3\in[0.3154618884,\,0.3154618885].
+\]
+Of this distance, $0.0776848$ is the norm of the part of
+the initial approximation removed by the symmetry
+projection, $0.0017$ is the change in the scaled
+frequency, and the rest is the Newton correction. By
+\eqref{main-eq:two-sided-corrected-error}, the exact periodic
+solution of Theorem~\ref{thm:ksorbit-step2} lies at a
+distance between $0.31536$ and $0.31557$ from the initial
+approximation, and that of Theorem~\ref{thm:ksorbit-stations}
+at a distance between $0.31545$ and $0.31548$. For the
+corrected approximation truncated to the original
+resolution of $32$ temporal harmonics and $24$ spatial
+modes, the distance to the full center is $0.104$: thus
+about one third of the error of the initial approximation
+is the truncation of the Fourier series, and two thirds is
+the error in the modes which the proxy does represent.
+The initial approximation nevertheless provides a useful
+starting point for Newton iteration in the PDE.
+
+As noted in Section~\ref{main-sec:kscap}, the learned
+vector field which produced this initial approximation was
+fitted to a different realization of the reference
+trajectory than the representative model of
+Section~\ref{main-sec:ks-results}.
+
+An important consideration in this example is
+the resolution at which we carry out the Newton
+corrections. For comparison, we also apply
+Newton iteration using $96$ temporal harmonics
+and $44$ spatial modes. At this resolution the
+residual in the finite-dimensional equations
+decreases to approximately $10^{-15}$.
+However, when we evaluate the resulting
+approximation at the higher resolution used in
+the proof, the residual is approximately
+$7.3\times10^{-5}$ and the computed bound $Y$
+is $3.7\times10^{-4}$. This is too large for
+the contraction argument with the available
+estimates.
+
+Thus, convergence of Newton iteration in a
+finite-dimensional approximation of the PDE
+does not necessarily give an approximation
+accurate enough for an existence proof in
+the infinite-dimensional system. The resolution
+of the Newton corrections can be as important
+as the number of corrections.
+
+In this comparison the approximate inverse and the bounds
+$\alpha$ and $Z_2$ are recomputed at the lower-resolution
+approximation, padded with zeros to the orders of the
+proof; they agree with those of
+Table~\ref{tab:ks-newton-steps} to the displayed
+precision, and only $Y$ is affected. Regarding cost, each
+Newton correction at the proof resolution takes about one
+minute, the regeneration of the finite inverse and the
+scan of the tail couplings about two minutes, and the
+interval arithmetic validation about two minutes, so that
+each attempt costs about five minutes on a laptop; at
+the two smaller domain lengths, with the smaller
+truncations of Table~\ref{tab:ks-proof-orders}, an
+attempt takes about one minute. For a fixed validation strategy, the number of corrections provides
+information about the approximation; both this number and the cost
+also depend on the resolution and the estimates used.
+
+In the historical resolution comparison, the maximum residual of the
+initial approximation in the PDE is $8.59\times10^{-2}$, and that of the
+corrected approximation truncated to $32$ harmonics and
+$24$ modes is $8.59\times10^{-2}$ as well. In both cases
+the residual is dominated by the spatial mode $k=25$, the
+first mode not represented by the proxy, where it
+consists of the nonlinear term generated by the retained
+modes; this is why the two maximum norms agree. A mode-by-mode
+comparison shows that the two residuals are nevertheless
+different: in the norm \eqref{main-eq:ksnorm} they are $5.7$
+and $4.1$, and their difference is $1.9$, concentrated in
+the modes $k\leq24$, where the residual of the initial
+approximation is about twice that of the truncated
+corrected approximation. Thus only part of the initial
+residual is due to truncation, in agreement with the
+decomposition of the distance given above.
+
+\subsection{Computer-assisted proofs at smaller domain lengths}
+\label{sec:ks-cap-small}
+
+The numerical results in Table~\ref{tab:stations}
+suggest that accurate approximations can be
+obtained with fewer stations at the smaller
+domain lengths. This is especially interesting
+at $\ell=\pi/\sqrt{0.1212}$, where the chaotic
+dynamics have been studied using computer-assisted
+proofs in \cite{wilczak2020}.
+
+At this domain length, our best approximation
+obtained from a learned vector field, the lifted
+orbit of the cubic FD4 proxy with $12$ stations, is
+close to a numerically computed periodic solution of
+period approximately $51.62$. The numerical distance
+between the two approximations is $4.8\times10^{-4}$
+in the coefficient norm. Unlike the periodic solution
+considered in Theorem~\ref{thm:ksorbit-stations}, the lifted approximation is far from satisfying the symmetry
+\eqref{eq:ks-spatiotemporal-symmetry}: the relative
+symmetry defect of the lifted approximation, measured
+before any Newton correction as the Euclidean norm of
+the coefficients with $n+k$ odd divided by the norm of
+all coefficients, is $0.68$. We therefore apply the
+proof in the full space of Fourier coefficients
+satisfying the spatial boundary conditions, with the
+truncation orders of Table~\ref{tab:ks-proof-orders}.
+At $\ell=18.2$, the lifted approximation of the periodic
+solution of period $30.08$ obtained from the quadratic
+FD4 proxy with $16$ stations has a relative symmetry
+defect of $5.4\times10^{-6}$ (that of the $\ell=22$
+approximation is $4.0\times10^{-4}$), and we project it
+onto the symmetric subspace and carry out the proof
+there; the existence theorem in the subspace, rather
+than the small numerical defect, is what establishes
+the exact symmetry of the solution.
+
+At both domain lengths we proceed as at $\ell=22$: we
+attempt the proof at the lifted approximation, then
+apply plain Newton corrections at the truncation of the
+proof center and attempt the proof again after each
+correction, regenerating the finite inverse and all
+bounds every time. Table~\ref{tab:ks-small-steps}
+summarizes the results.
+
+\begin{table}[htb]
+\centering\small
+\caption{Bounds obtained before and after successive
+Newton corrections at the two smaller domain lengths.
+The last column gives approximate roots of the radii polynomial when they exist; the last row at each length uses the common phase. The residual is a numerical diagnostic, and $Y$ and $Z_2$ are rounded upward; the
+contraction condition further restricts the radius to
+$r<(1-\alpha)/(2Z_2)$, that is, $4.1\times10^{-3}$ at
+$\ell=18.2$ and $5.8\times10^{-5}$ at $\ell\approx9.024$.}
+\label{tab:ks-small-steps}
+\begin{tabular}{cccccc}
+\toprule
+$\ell$ & Newton step & Maximum residual & $Y$ & $Z_2$
+ & Roots of $p$\\
+\midrule
+$18.2$ & $0$ & $0.30$ & $25.64$ & $14.6657$ & ---\\
+$18.2$ & $1$ & $4.1\times10^{-5}$ & $8.754\times10^{-3}$ & $14.6586$ & ---\\
+$18.2$ & $2$ & $5.9\times10^{-11}$ & $1.605\times10^{-7}$ & $14.6589$ & $[1.4\times10^{-6},\;8.2\times10^{-3}]$\\
+$18.2$ & $3$ & $8.7\times10^{-14}$ & $3.007\times10^{-9}$ & $14.6589$ & $[2.6\times10^{-8},\;8.2\times10^{-3}]$\\
+\midrule
+$9.024$ & $0$ & $0.012$ & $1.018$ & $1.03668\times10^{3}$ & ---\\
+$9.024$ & $1$ & $2.9\times10^{-10}$ & $2.273\times10^{-6}$ & $1.03660\times10^{3}$ & $[2.4\times10^{-5},\;9.2\times10^{-5}]$\\
+$9.024$ & $2$ & $1.4\times10^{-13}$ & $4.885\times10^{-7}$ & $1.03660\times10^{3}$ & $[4.3\times10^{-6},\;1.2\times10^{-4}]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In both cases $\alpha\leq0.8802$ at every center. At
+$\ell=18.2$ the available estimates fail at the lifted approximation and its first
+correction (polynomial has two distinct real roots only if, and the
+proof succeeds after two corrections, as at $\ell=22$).
+At the smallest domain length the available estimates also fail at the lifted 
+approximation: its residual is small, but the preconditioned
+residual $Y$ is amplified by the norm of the finite
+inverse, which is about $2500$ here (compared with about
+$1000$ at $\ell=22$), while the required threshold
+$(1-\alpha)^2/(4Z_2)\approx3.5\times10^{-6}$ is much
+smaller than at the larger domain lengths because the
+smoothing operator is less effective when $\nu$ and the
+scaled frequency are of order one. One Newton correction
+suffices for a proof. In no KS example could the proof
+be completed at the lifted approximation itself.
+
+\begin{theorem}
+\label{thm:ks-small-182}
+For $\ell=18.2$, the Kuramoto--Sivashinsky equation
+\eqref{main-eq:ks}, with boundary conditions $u=u_{xx}=0$ at
+the endpoints, has a nonstationary periodic solution
+within distance $10^{-4}$, in the norm \eqref{main-eq:ksnorm},
+of the approximation obtained after two Newton
+corrections from the lifted orbit of the $16$-station
+proxy. It is unique in this ball subject to the phase
+condition and the symmetry
+\eqref{eq:ks-spatiotemporal-symmetry}. The same solution
+lies within distance $10^{-5}$ of the approximation
+obtained after three corrections, and its physical
+period satisfies
+\[
+ T\in[30.0793574816491,\;30.0794432931399].
+\]
+\end{theorem}
+
+\begin{proof}
+The fresh hybrid validation gives $Y\leq1.604443\times10^{-7}$,
+$\alpha\leq0.8800127$ and $Z_2\leq14.65890$ at the
+two-step center, and using the unrounded interval data at $r=10^{-4}$,
+\[
+ p(r)<-1.16916\times10^{-5},\qquad
+ \alpha+2Z_2r<0.882945<1.
+\]
+The finite inverse of dimension $1941$ is verified and
+$A$ is injective. A time-dependent Fourier coefficient
+has modulus greater than $4.83$ throughout the ball, and
+the frequency is positive. At the three-step center, with
+the phase functional and reference function of the
+two-step proof (phase residual below $5\times10^{-13}$,
+included in $Y$), we obtain $Y\leq3.006802\times10^{-9}$
+with the same displayed bounds on $\alpha$ and $Z_2$, and using the
+unrounded interval data at $r=10^{-5}$,
+$p(r)<-1.19540\times10^{-6}$ and $\alpha+2Z_2r<0.880306$.
+The two centers are at distance at most
+$6.41\times10^{-9}$, so the smaller ball lies in the
+larger one, and uniqueness on the common phase slice
+identifies the two solutions. Outward-rounded evaluation
+of $T=2\pi/(q^2f)$ on the smaller ball gives the period
+enclosure.
+\end{proof}
+
+\begin{theorem}
+\label{thm:ks-small-9}
+For $\ell=\pi/\sqrt{0.1212}$, the Kuramoto--Sivashinsky
+equation \eqref{main-eq:ks}, with boundary conditions
+$u=u_{xx}=0$ at the endpoints, has a nonstationary
+periodic solution within distance $5\times10^{-5}$, in
+the norm \eqref{main-eq:ksnorm}, of the approximation obtained
+after one Newton correction from the lifted orbit of the
+cubic $12$-station proxy. It is unique in this ball
+subject to the phase condition. The same solution lies
+within distance $10^{-5}$ of the approximation obtained
+after two corrections, and its physical period satisfies
+\[
+ T\in[51.6162442607737,\;51.6172721213223].
+\]
+\end{theorem}
+
+\begin{proof}
+In the proof the domain length is represented exactly
+through $\nu=q^2=0.1212$ in INTLAB; the Python scan uses a
+rounded domain length as described in Section~\ref{sec:ks-arithmetic-model}.
+After one correction, the fresh hybrid validation gives $Y\leq2.272515\times10^{-6}$,
+$\alpha\leq0.8801692$ and $Z_2\leq1036.600$, and using the unrounded interval data at
+$r=5\times10^{-5}$,
+\[
+ p(r)<-1.12753\times10^{-6},\qquad
+ \alpha+2Z_2r<0.983830<1.
+\]
+At the two-step center, using the phase functional and
+reference function of the one-step proof (phase residual
+below $2.688\times10^{-14}$, included in $Y$), we obtain
+$Y\leq4.884319\times10^{-7}$ with the same displayed bounds on $\alpha$ and
+$Z_2$, and using the unrounded interval data at $r=10^{-5}$,
+\[
+ p(r)<-6.06217\times10^{-7},\qquad
+ \alpha+2Z_2r<0.900902<1.
+\]
+In both cases the finite inverse of dimension $2065$ in
+the full coefficient space is verified, a time-dependent
+Fourier coefficient has modulus greater than $3.47$
+throughout the ball, and the frequency is positive. The
+two centers are at distance at most $3.40\times10^{-8}$,
+so the smaller ball lies in the larger one, and
+uniqueness on the common phase slice identifies the two
+solutions. The period enclosure is computed on the
+smaller ball.
+\end{proof}
+
+For clarity, the fresh center-distance enclosures (rounded outward)
+are
+\begin{align*}
+ D_2(18.2)&\in[0.1776119429355,0.1776119429357],\\
+ D_3(18.2)&\in[0.1776119411657,0.1776119411659],\\
+ D_1(9.024)&\in[4.8830405355,4.8830405358]\times10^{-4},\\
+ D_2(9.024)&\in[4.8827930600,4.8827930603]\times10^{-4}.
+\end{align*}
+The fresh interval computations also give the following rounded
+distances from the lifted approximations to the proof centers, in the norm
+\eqref{main-eq:ksnorm} of the full coefficient space:
+$0.17761194$ at $\ell=18.2$ (of which $5.3\times10^{-4}$
+is removed by the symmetry projection and
+$4.2\times10^{-5}$ is the change of frequency), and
+$4.8830405\times10^{-4}$ and $4.8827931\times10^{-4}$ for
+the one- and two-step centers at the smallest domain
+length. Using outward-rounded interval endpoints from the fresh computations
+in \eqref{main-eq:two-sided-corrected-error}, the distance from the lifted approximation to the
+exact periodic solution lies in $[0.17760,0.17763]$ at
+$\ell=18.2$, and in $[4.78\times10^{-4},4.99\times10^{-4}]$
+at the smallest domain length (using the two-step
+enclosure; the one-step enclosure gives
+$[4.3\times10^{-4},5.4\times10^{-4}]$). The
+width of the period enclosure at the smallest domain
+length is larger than at the other lengths because, with
+$f=\omega/q^2\approx1$, an absolute error $r$ in the scaled
+frequency yields a relative period error of order $r/f$.
+
+
+\subsection{Reproducibility}\label{sec:verified-environment}
+The repository associated with the paper is
+\url{https://github.com/Aloh5/learned-dynamics-cap}. The final verification
+was run from commit \path{b5c6486ad2a466e9e19113e39962caa97605c24f} with
+the arithmetic and consistency modifications described here. These
+modifications, the verification scripts, the archived models and
+trajectories, and the resulting certificates and logs (directory
+\path{results/verification_2026-11-29}) are included in commit
+\path{a67a0b5a85c12a9d6062fcd0026637753d3a9c9c}, which is the revision
+associated with the paper.
+The two principal Mackey--Glass centers are the committed dyadic arrays.
+The KS centers are regenerated from the committed frozen lifted
+approximations with the prescribed numbers of plain Newton corrections,
+so their binary coefficients can differ from the historical centers.
+For length $22$ the full Newton Jacobian is stored in column-major
+order and solved by LAPACK DGESV \cite{anderson1999}, the same pivoted
+dense LU method,
+to avoid a redundant matrix copy. No regression or orbit search was
+repeated for the final proofs. The historical lower-resolution and
+own-phase diagnostics are distinct from the fresh certificates.
+
+The verification ran on Debian 13, x86-64 (Intel Xeon Platinum 8573C),
+with Python 3.12.14, NumPy 2.3.5 \cite{harris2020}, SciPy 1.17.0
+\cite{virtanen2020} and GNU Octave 9.4.0 with INTLAB v13. NumPy and SciPy used OpenBLAS 0.3.30 with SkylakeX
+dispatch and one BLAS thread in the checked scans. Octave used the serial
+OpenBLAS 0.3.29 build with Cooperlake dispatch. INTLAB's shipped
+Octave-specific rounding MEX and initialization tests were used;
+its directed-rounding tests and verified elementary-function table
+generation passed. Independent exact-rational and decimal-bracket
+checks of 21 real and complex enclosures, including subnormal
+multiplication, elementary functions, matrix products, sums and norms,
+also passed. The only startup change to the private INTLAB installation
+was omission of the graphical logo after arithmetic initialization.
+The serial BLAS keeps the interval operations in the interpreter thread.
+
+For the Python scans a compiled probe checked rounding to nearest,
+subnormal arithmetic, and the MXCSR control register immediately before
+and after the scans (FTZ and DAZ disabled, MXCSR \texttt{0x1fa2}).
+Subnormal input/output tests for GEMM, GEMV and DOT and checks of the
+thread counts also passed. The selected OpenBLAS source paths and loaded
+kernel disassembly were examined: their binary64 products, sums and
+fused multiply-add operations, exact packing and disjoint partial-sum
+reductions satisfy the dot-product model used in
+Section~\ref{sec:ks-arithmetic}. NumPy trapped overflow, invalid
+operations and division by zero, allowing gradual underflow. These
+implementation checks complement rather than replace the mathematical
+range and error bounds. Arithmetic suitability must be checked anew
+when changing the environment or proof configuration.
+
+The verification archive records the input and proof-data hashes,
+exact binary64 endpoint encodings, interval endpoint MAT files, logs,
+and reproduction commands. The large finite inverse and interface
+scan files can be regenerated from the stored centers. In the distance
+calculations the exact real polynomial is defined by the constant real
+coefficient and the stored positive temporal frequencies with their
+conjugates, before symmetry projection. The frozen period is interpreted
+as an exact dyadic input and the corresponding physical frequency as
+$2\pi/T$; the proof centers use their stored dyadic physical frequencies.
+The alternative convention using the real part of the complete stored
+array is also enclosed in the archive. 
+The historical Mackey--Glass regularization-sweep waveforms
+and records are archived in the paper revision
+(see Section S1.2). The original training trajectory and
+fitted coefficients for the length-22 proof candidate were
+not saved. The frozen lifted approximation is the initial
+input for reproducing that validation with the archived code.
+
+\FloatBarrier
+\renewcommand{\bibfont}{\small}
+\begin{thebibliography}{99}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+
+
+
+
+
+\bibitem{abadie2025}
+M.~Abadie, P.~Beck, J.~P. Parker, and T.~M. Schneider,
+\newblock The topology of a chaotic attractor in the
+Kuramoto--Sivashinsky equation,
+\newblock {\em Chaos}, 35 (2025), 013123.
+\newblock \url{https://doi.org/10.1063/5.0237476}.
+
+\bibitem{anderson1999}
+E.~Anderson, Z.~Bai, C.~Bischof, S.~Blackford, J.~Demmel,
+J.~Dongarra, J.~Du~Croz, A.~Greenbaum, S.~Hammarling,
+A.~McKenney, and D.~Sorensen,
+\newblock {\em LAPACK Users' Guide}, 3rd ed.,
+\newblock SIAM, Philadelphia, 1999.
+\newblock \url{https://www.netlib.org/lapack/lug/}.
+
+\bibitem{berg2022}
+J.~B. van den Berg, C.~Groothedde, and J.-P. Lessard,
+\newblock A general method for computer-assisted proofs of
+periodic solutions in delay differential problems,
+\newblock {\em J. Dynam. Differential Equations}, 34 (2022),
+pp.~853--896.
+\newblock \url{https://doi.org/10.1007/s10884-020-09908-6}.
+
+\bibitem{boldo2023}
+S.~Boldo, C.-P. Jeannerod, G.~Melquiond, and J.-M. Muller,
+\newblock Floating-point arithmetic,
+\newblock {\em Acta Numer.}, 32 (2023), pp.~203--290.
+\newblock \url{https://doi.org/10.1017/S0962492922000101}.
+
+\bibitem{branch1999}
+M.~A. Branch, T.~F. Coleman, and Y.~Li,
+\newblock A subspace, interior, and conjugate gradient method
+for large-scale bound-constrained minimization problems,
+\newblock {\em SIAM J. Sci. Comput.}, 21 (1999), pp.~1--23.
+\newblock \url{https://doi.org/10.1137/S1064827595289108}.
+
+\bibitem{demmel1984}
+J.~Demmel,
+\newblock Underflow and the reliability of numerical software,
+\newblock {\em SIAM J. Sci. Statist. Comput.}, 5 (1984),
+pp.~887--919.
+\newblock \url{https://doi.org/10.1137/0905062}.
+
+\bibitem{figueras2017}
+J.-L. Figueras and R.~de~la Llave,
+\newblock Numerical computations and computer assisted proofs
+of periodic orbits of the Kuramoto--Sivashinsky equation,
+\newblock {\em SIAM J. Appl. Dyn. Syst.}, 16 (2017),
+pp.~834--852.
+\newblock \url{https://doi.org/10.1137/16M1073790}.
+
+\bibitem{framework2017}
+J.-L. Figueras, M.~Gameiro, J.-P. Lessard, and R.~de~la Llave,
+\newblock A framework for the numerical computation and
+a posteriori verification of invariant objects of evolution
+equations,
+\newblock {\em SIAM J. Appl. Dyn. Syst.}, 16 (2017),
+pp.~1070--1088.
+\newblock \url{https://doi.org/10.1137/16M1073777}.
+
+\bibitem{hairer1993}
+E.~Hairer, S.~P. N{\o}rsett, and G.~Wanner,
+\newblock {\em Solving Ordinary Differential Equations I:
+Nonstiff Problems}, 2nd ed.,
+\newblock Springer Ser. Comput. Math.~8, Springer, Berlin, 1993.
+\newblock \url{https://doi.org/10.1007/978-3-540-78862-1}.
+
+\bibitem{hairer1996}
+E.~Hairer and G.~Wanner,
+\newblock {\em Solving Ordinary Differential Equations II:
+Stiff and Differential-Algebraic Problems}, 2nd ed.,
+\newblock Springer Ser. Comput. Math.~14, Springer, Berlin, 1996.
+\newblock \url{https://doi.org/10.1007/978-3-642-05221-7}.
+
+\bibitem{harris2020}
+C.~R. Harris, K.~J. Millman, S.~J. van der Walt, et~al.,
+\newblock Array programming with NumPy,
+\newblock {\em Nature}, 585 (2020), pp.~357--362.
+\newblock \url{https://doi.org/10.1038/s41586-020-2649-2}.
+
+\bibitem{higham2002}
+N.~J. Higham,
+\newblock {\em Accuracy and Stability of Numerical
+Algorithms}, 2nd ed.,
+\newblock SIAM, Philadelphia, 2002.
+\newblock \url{https://doi.org/10.1137/1.9780898718027}.
+
+\bibitem{ieee7542019}
+IEEE,
+\newblock {\em IEEE Standard for Floating-Point Arithmetic},
+\newblock IEEE Std 754-2019, 2019.
+\newblock \url{https://doi.org/10.1109/IEEESTD.2019.8766229}.
+
+\bibitem{kassam2005}
+A.-K. Kassam and L.~N. Trefethen,
+\newblock Fourth-order time-stepping for stiff PDEs,
+\newblock {\em SIAM J. Sci. Comput.}, 26 (2005),
+pp.~1214--1233.
+\newblock \url{https://doi.org/10.1137/S1064827502410633}.
+
+\bibitem{rump1999}
+S.~M. Rump,
+\newblock INTLAB---INTerval LABoratory,
+\newblock in {\em Developments in Reliable Computing},
+T.~Csendes, ed., Kluwer Academic Publishers, Dordrecht,
+1999, pp.~77--104.
+\newblock \url{https://www.tuhh.de/ti3/intlab/}.
+
+\bibitem{rump2010}
+S.~M. Rump,
+\newblock Verification methods: rigorous results using
+floating-point arithmetic,
+\newblock {\em Acta Numer.}, 19 (2010), pp.~287--449.
+\newblock \url{https://doi.org/10.1017/S096249291000005X}.
+
+\bibitem{virtanen2020}
+P.~Virtanen, R.~Gommers, T.~E. Oliphant, et~al.,
+\newblock SciPy 1.0: fundamental algorithms for scientific
+computing in Python,
+\newblock {\em Nature Methods}, 17 (2020), pp.~261--272.
+\newblock \url{https://doi.org/10.1038/s41592-019-0686-2}.
+
+\bibitem{wilczak2020}
+D.~Wilczak and P.~Zgliczy\'nski,
+\newblock A geometric method for infinite-dimensional chaos:
+symbolic dynamics for the Kuramoto--Sivashinsky PDE on the
+line,
+\newblock {\em J. Differential Equations}, 269 (2020),
+pp.~8509--8548.
+\newblock \url{https://doi.org/10.1016/j.jde.2020.06.020}.
+
+
+\end{thebibliography}
+\end{document}

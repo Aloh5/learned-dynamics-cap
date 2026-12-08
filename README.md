@@ -78,6 +78,10 @@ proof continues to use its documented frozen candidate in
 Infinite-Dimensional Dynamical Systems", Aaron Loh and J. D. Mireles James.
 arXiv link: TBA.
 
+The current manuscript ([paper/lowDimProxy_CAP_finalDraft.pdf](paper/lowDimProxy_CAP_finalDraft.pdf)),
+its supplement ([paper/CAP_Regression_Supplement.pdf](paper/CAP_Regression_Supplement.pdf)) and
+the LaTeX sources are in [paper/](paper/).
+
 ## Reproducing the theorems
 
 Paths below are relative to the repository root. Run shell entry points with `bash`.
